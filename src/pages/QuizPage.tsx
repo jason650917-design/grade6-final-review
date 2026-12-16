@@ -9,6 +9,7 @@ import {
   Flame,
   HelpCircle,
   Lightbulb,
+  Lock,
   Play,
   RotateCcw,
   Star,
@@ -95,14 +96,18 @@ export const QuizPage: React.FC<QuizPageProps> = ({
   // Active session state
   const [phase, setPhase] = useState<QuizPhase>('setup');
   const [sessionTitle, setSessionTitle] = useState<string | null>(null);
+  const [sessionPaperId, setSessionPaperId] = useState<string | null>(null);
+  const [sessionIsFullPaper, setSessionIsFullPaper] = useState<boolean>(false);
   const [sessionQuestions, setSessionQuestions] = useState<Question[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [selfDrafts, setSelfDrafts] = useState<Record<string, string>>({});
+  const [selfReadyIds, setSelfReadyIds] = useState<Set<string>>(new Set());
   const [revealedSelfIds, setRevealedSelfIds] = useState<Set<string>>(new Set());
   const [checkedMap, setCheckedMap] = useState<Record<string, boolean>>({});
   const [flaggedIds, setFlaggedIds] = useState<Set<string>>(new Set());
   const [showHint, setShowHint] = useState(false);
+  const [showExitConfirm, setShowExitConfirm] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(0);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [currentCombo, setCurrentCombo] = useState(0);
@@ -140,7 +145,13 @@ export const QuizPage: React.FC<QuizPageProps> = ({
             .filter((q): q is Question => Boolean(q))
         : activeQuestions.filter((q) => launchConfig.customQuestionIds!.includes(q.id));
       if (picked.length > 0) {
-        startQuizWithQuestions(picked, launchConfig.mode, launchConfig.paperTitle ?? null);
+        startQuizWithQuestions(
+          picked,
+          launchConfig.mode,
+          launchConfig.paperTitle ?? null,
+          launchConfig.paperId ?? null,
+          Boolean(launchConfig.isFullPaperRun),
+        );
       }
     } else if (launchConfig.autoStart) {
       const picked = selectQuestions(activeQuestions, {
@@ -152,7 +163,13 @@ export const QuizPage: React.FC<QuizPageProps> = ({
         preserveOrder: launchConfig.preserveOrder,
       });
       if (picked.length > 0) {
-        startQuizWithQuestions(picked, launchConfig.mode, launchConfig.paperTitle ?? null);
+        startQuizWithQuestions(
+          picked,
+          launchConfig.mode,
+          launchConfig.paperTitle ?? null,
+          launchConfig.paperId ?? null,
+          Boolean(launchConfig.isFullPaperRun),
+        );
       }
     }
 
@@ -185,17 +202,23 @@ export const QuizPage: React.FC<QuizPageProps> = ({
     questions: Question[],
     targetMode: 'practice' | 'mock' | 'mistake',
     title: string | null = null,
+    paperId: string | null = null,
+    isFullPaperRun = false,
   ) => {
     setSessionTitle(title);
+    setSessionPaperId(paperId);
+    setSessionIsFullPaper(isFullPaperRun);
     setSessionQuestions(questions);
     setMode(targetMode);
     setCurrentIndex(0);
     setAnswers({});
     setSelfDrafts({});
+    setSelfReadyIds(new Set());
     setRevealedSelfIds(new Set());
     setCheckedMap({});
     setFlaggedIds(new Set());
     setShowHint(false);
+    setShowExitConfirm(false);
     setCurrentCombo(0);
     setMaxCombo(0);
     setElapsedSeconds(0);
@@ -218,15 +241,28 @@ export const QuizPage: React.FC<QuizPageProps> = ({
     startQuizWithQuestions(picked, mode);
   };
 
-  const finishQuiz = () => {
+  const finishQuiz = (onlyChecked = false) => {
+    const targetQuestions =
+      onlyChecked && mode !== 'mock'
+        ? sessionQuestions.filter((q) => Boolean(checkedMap[q.id]))
+        : sessionQuestions;
+    if (targetQuestions.length === 0) {
+      setShowExitConfirm(false);
+      setPhase('setup');
+      return;
+    }
+
     let correctCount = 0;
+    let firstTryCorrectCount = 0;
     let runningCombo = 0;
     let bestSessionCombo = maxCombo;
     const unitBreakdown: Record<string, { correct: number; total: number }> = {};
 
-    sessionQuestions.forEach((q) => {
+    targetQuestions.forEach((q) => {
       const userAns = answers[q.id] ?? '';
       const isRight = checkAnswer(q, userAns);
+      const prevStat = state.questionStats?.[q.id];
+      const willBeFirstTryCorrect = prevStat ? prevStat.firstTryCorrect && isRight : isRight;
 
       if (!unitBreakdown[q.unitId]) {
         unitBreakdown[q.unitId] = { correct: 0, total: 0 };
@@ -235,6 +271,9 @@ export const QuizPage: React.FC<QuizPageProps> = ({
 
       if (isRight) {
         correctCount += 1;
+        if (willBeFirstTryCorrect) {
+          firstTryCorrectCount += 1;
+        }
         unitBreakdown[q.unitId].correct += 1;
         runningCombo += 1;
         if (runningCombo > bestSessionCombo) bestSessionCombo = runningCombo;
@@ -246,14 +285,18 @@ export const QuizPage: React.FC<QuizPageProps> = ({
       if (mode === 'mock') {
         recordAnswer(q.id, userAns, isRight);
       } else if (!checkedMap[q.id]) {
-        // In practice/mistake mode, record any unsubmitted answer on early finish
+        // In practice/mistake mode, record any unsubmitted answer on finish
         recordAnswer(q.id, userAns, isRight);
       }
     });
 
+    const wrongCount = targetQuestions.length - correctCount;
+    const isPerfectSinglePass =
+      wrongCount === 0 && targetQuestions.length === sessionQuestions.length;
+
     const rewards = calculateQuizRewards({
       mode,
-      totalQuestions: sessionQuestions.length,
+      totalQuestions: targetQuestions.length,
       correctCount,
       maxCombo: bestSessionCombo,
     });
@@ -262,8 +305,8 @@ export const QuizPage: React.FC<QuizPageProps> = ({
       id: `quiz-${Date.now()}`,
       mode,
       subjectId,
-      unitIds: Array.from(new Set(sessionQuestions.map((q) => q.unitId))),
-      totalQuestions: sessionQuestions.length,
+      unitIds: Array.from(new Set(targetQuestions.map((q) => q.unitId))),
+      totalQuestions: targetQuestions.length,
       correctCount,
       score: rewards.score,
       durationSeconds: elapsedSeconds,
@@ -272,9 +315,19 @@ export const QuizPage: React.FC<QuizPageProps> = ({
       maxCombo: bestSessionCombo,
       completedAt: Date.now(),
       unitBreakdown,
+      paperId: sessionPaperId ?? undefined,
+      paperTitle: sessionTitle ?? undefined,
+      firstTryCorrectCount,
+      wrongCount,
+      isFullPaperRun: sessionIsFullPaper && !onlyChecked,
+      isPerfectSinglePass,
     };
 
+    if (onlyChecked) {
+      setSessionQuestions(targetQuestions);
+    }
     completeQuizSession(attempt);
+    setShowExitConfirm(false);
     setLastResult(attempt);
     setPhase('summary');
   };
@@ -331,8 +384,8 @@ export const QuizPage: React.FC<QuizPageProps> = ({
     if (!currentQuestion || isCurrentChecked) return;
     const token = passed ? SELF_PASS_TOKEN : SELF_FAIL_TOKEN;
     setAnswers((prev) => ({ ...prev, [currentQuestion.id]: token }));
+    setCheckedMap((prev) => ({ ...prev, [currentQuestion.id]: true }));
     if (mode !== 'mock') {
-      setCheckedMap((prev) => ({ ...prev, [currentQuestion.id]: true }));
       recordAnswer(currentQuestion.id, token, passed);
       if (passed) {
         setCurrentCombo((prev) => {
@@ -676,20 +729,42 @@ export const QuizPage: React.FC<QuizPageProps> = ({
                 <span className="text-xs font-bold mt-1">分</span>
               </div>
               <div className="space-y-1">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">
-                  <Trophy className="w-3.5 h-3.5" />
-                  {lastResult.score === 100
-                    ? '滿分大滿貫！太強了！'
-                    : lastResult.score >= 80
-                      ? '表現很穩健，繼續保持！'
-                      : '錯題就是進步的起點，再衝一次！'}
+                <span
+                  className={`inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-0.5 rounded-full ${
+                    (lastResult.wrongCount ?? 0) === 0
+                      ? 'bg-emerald-100 text-emerald-800'
+                      : 'bg-rose-100 text-rose-800'
+                  }`}
+                >
+                  {(lastResult.wrongCount ?? 0) === 0 ? (
+                    <>
+                      <Trophy className="w-3.5 h-3.5" />
+                      單次作答一次全對通關！
+                    </>
+                  ) : (
+                    <>
+                      <AlertCircle className="w-3.5 h-3.5" />
+                      本次答錯 {lastResult.wrongCount} 題（每題僅限一次機會，成績已鎖定紀錄）
+                    </>
+                  )}
                 </span>
                 <h2 className="text-2xl font-extrabold text-slate-900">
-                  答對 {lastResult.correctCount} / {lastResult.totalQuestions} 題
+                  {lastResult.paperTitle ? `${lastResult.paperTitle}・` : ''}
+                  一次答對 {lastResult.correctCount} / {lastResult.totalQuestions} 題
                 </h2>
                 <p className="text-xs text-slate-500">
                   耗時 {formatTimer(lastResult.durationSeconds)} ・最高連對{' '}
                   <span className="font-mono-num font-bold">{lastResult.maxCombo}</span> 題
+                  {typeof lastResult.firstTryCorrectCount === 'number' && (
+                    <>
+                      {' '}
+                      ・本場屬首刷一次答對{' '}
+                      <span className="font-mono-num font-bold text-emerald-700">
+                        {lastResult.firstTryCorrectCount}
+                      </span>{' '}
+                      題
+                    </>
+                  )}
                 </p>
               </div>
             </div>
@@ -746,7 +821,7 @@ export const QuizPage: React.FC<QuizPageProps> = ({
             </div>
           </div>
 
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             {wrongQuestions.length > 0 && (
               <button
                 type="button"
@@ -754,7 +829,7 @@ export const QuizPage: React.FC<QuizPageProps> = ({
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" />
-                立即重練本次錯題 ({wrongQuestions.length} 題)
+                進入錯題訂正特訓 ({wrongQuestions.length} 題)
               </button>
             )}
             <button
@@ -771,6 +846,11 @@ export const QuizPage: React.FC<QuizPageProps> = ({
             >
               返回總覽
             </button>
+            {wrongQuestions.length > 0 && (
+              <span className="text-xs text-slate-500">
+                ※ 訂正紀錄會與「首刷一次答對」分開計算
+              </span>
+            )}
           </div>
         </div>
 
@@ -907,7 +987,14 @@ export const QuizPage: React.FC<QuizPageProps> = ({
         <div className="flex items-center gap-3">
           <button
             type="button"
-            onClick={() => setPhase('setup')}
+            onClick={() => {
+              const checkedCount = Object.values(checkedMap).filter(Boolean).length;
+              if (checkedCount > 0 || (mode === 'mock' && answeredCount > 0)) {
+                setShowExitConfirm((v) => !v);
+              } else {
+                setPhase('setup');
+              }
+            }}
             className="p-2 rounded-xl hover:bg-slate-100 text-slate-500 cursor-pointer"
             title="離開測驗"
           >
@@ -956,7 +1043,7 @@ export const QuizPage: React.FC<QuizPageProps> = ({
           {mode === 'mock' && (
             <button
               type="button"
-              onClick={finishQuiz}
+              onClick={() => finishQuiz(false)}
               className="px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer"
             >
               交卷 ({answeredCount}/{sessionQuestions.length})
@@ -964,6 +1051,54 @@ export const QuizPage: React.FC<QuizPageProps> = ({
           )}
         </div>
       </div>
+
+      {/* Early Exit Confirmation & Strict Single-Attempt Rule Banner */}
+      {showExitConfirm && (
+        <div className="animate-pop-in bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-start gap-2 text-xs text-amber-900">
+            <Lock className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+            <span>
+              {mode === 'mock' ? (
+                <>
+                  目前已作答 <strong>{answeredCount}</strong> 題，提前離開會直接交卷結算目前作答並寫入紀錄。確定要離開嗎？
+                </>
+              ) : (
+                <>
+                  已作答鎖定 <strong>{Object.values(checkedMap).filter(Boolean).length}</strong> 題，提前離開會直接結算已作答題目並寫入紀錄（未作答題目不計入）。確定離開？
+                </>
+              )}
+            </span>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => finishQuiz(mode !== 'mock')}
+              className="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer"
+            >
+              確定結算並離開
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowExitConfirm(false)}
+              className="px-3.5 py-1.5 rounded-xl bg-white border border-amber-300 text-amber-900 text-xs font-bold cursor-pointer"
+            >
+              繼續作答
+            </button>
+          </div>
+        </div>
+      )}
+
+      {mode !== 'mock' && (
+        <div className="bg-slate-900 text-slate-100 rounded-2xl px-4 py-2.5 flex items-center justify-between gap-2 text-xs">
+          <span className="inline-flex items-center gap-2 font-bold">
+            <Lock className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+            單次作答模式：每題僅限作答一次，送出後立即鎖定計分，不可更改答案。
+          </span>
+          <span className="hidden sm:inline text-slate-400 font-mono-num shrink-0">
+            已鎖定 {Object.values(checkedMap).filter(Boolean).length} / {sessionQuestions.length} 題
+          </span>
+        </div>
+      )}
 
       {/* Question Navigator Strip */}
       <div className="bg-white rounded-2xl border border-[#E7E2D8] p-3 flex items-center gap-1.5 w-full min-w-0 overflow-x-auto">
@@ -1036,6 +1171,12 @@ export const QuizPage: React.FC<QuizPageProps> = ({
             <span className="text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">
               {TYPE_LABELS[currentQuestion.type]}
             </span>
+            {isCurrentChecked && (
+              <span className="inline-flex items-center gap-1 text-xs font-extrabold text-slate-700 bg-slate-200/80 px-2.5 py-1 rounded-lg">
+                <Lock className="w-3 h-3" />
+                已鎖定
+              </span>
+            )}
           </div>
 
           <div className="flex items-center gap-2">
@@ -1273,15 +1414,42 @@ export const QuizPage: React.FC<QuizPageProps> = ({
             </div>
 
             {!revealedSelfIds.has(currentQuestion.id) && !isCurrentChecked ? (
-              <button
-                type="button"
-                onClick={() =>
-                  setRevealedSelfIds((prev) => new Set([...prev, currentQuestion.id]))
-                }
-                className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold cursor-pointer"
-              >
-                核對官方參考解答
-              </button>
+              <div className="space-y-3">
+                {!(selfDrafts[currentQuestion.id] ?? '').trim() && (
+                  <label className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer bg-[#FAF8F4] px-3 py-2 rounded-xl border border-[#E7E2D8]">
+                    <input
+                      type="checkbox"
+                      checked={selfReadyIds.has(currentQuestion.id)}
+                      onChange={(e) => {
+                        const checked = e.target.checked;
+                        setSelfReadyIds((prev) => {
+                          const next = new Set(prev);
+                          if (checked) next.add(currentQuestion.id);
+                          else next.delete(currentQuestion.id);
+                          return next;
+                        });
+                      }}
+                      className="w-4 h-4 accent-indigo-600 rounded"
+                    />
+                    我已在紙上／心中完成本題作答（或先於上方練習區輸入算式／想法）
+                  </label>
+                )}
+                <div>
+                  <button
+                    type="button"
+                    disabled={
+                      !(selfDrafts[currentQuestion.id] ?? '').trim() &&
+                      !selfReadyIds.has(currentQuestion.id)
+                    }
+                    onClick={() =>
+                      setRevealedSelfIds((prev) => new Set([...prev, currentQuestion.id]))
+                    }
+                    className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white text-sm font-bold cursor-pointer disabled:cursor-not-allowed"
+                  >
+                    核對官方參考解答
+                  </button>
+                </div>
+              </div>
             ) : (
               !isCurrentChecked && (
                 <div className="animate-pop-in p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-3">
@@ -1347,9 +1515,9 @@ export const QuizPage: React.FC<QuizPageProps> = ({
                 </>
               ) : (
                 <>
-                  <AlertCircle className="w-5 h-5 text-rose-600" />
+                  <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />
                   <span className="text-rose-800">
-                    差一點！正確答案是：{currentQuestion.answer}（已收錄至錯題本）
+                    答錯（本題已鎖定無法修改，正確答案：{currentQuestion.answer}，已收入錯題本）
                   </span>
                 </>
               )}
@@ -1389,7 +1557,7 @@ export const QuizPage: React.FC<QuizPageProps> = ({
             ) : (
               <button
                 type="button"
-                onClick={finishQuiz}
+                onClick={() => finishQuiz(false)}
                 className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold cursor-pointer"
               >
                 完成並交卷
@@ -1402,14 +1570,19 @@ export const QuizPage: React.FC<QuizPageProps> = ({
                 請先核對上方解答並點選自評結果
               </span>
             ) : (
-              <button
-                type="button"
-                disabled={!currentAnswer.trim()}
-                onClick={handleSubmitCurrentPractice}
-                className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-40 text-white text-sm font-bold cursor-pointer"
-              >
-                送出對答案
-              </button>
+              <div className="flex items-center gap-3">
+                <span className="hidden sm:inline text-xs font-semibold text-slate-400">
+                  送出後即鎖定，無法修改
+                </span>
+                <button
+                  type="button"
+                  disabled={!currentAnswer.trim()}
+                  onClick={handleSubmitCurrentPractice}
+                  className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-40 text-white text-sm font-bold cursor-pointer"
+                >
+                  送出對答案
+                </button>
+              </div>
             )
           ) : (
             <button

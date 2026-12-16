@@ -71,6 +71,22 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       ? Math.round((state.totalCorrect / state.totalAnswered) * 100)
       : null;
 
+  const statValues = Object.values(state.questionStats ?? {});
+  const firstTryAccuracy =
+    statValues.length > 0
+      ? Math.round(
+          (statValues.filter((s) => s.firstTryCorrect).length / statValues.length) * 100,
+        )
+      : null;
+
+  const paperCountSummary = subjectsWithOverrides
+    .map((s) => {
+      const cnt = EXAM_PAPERS.filter((p) => p.subjectId === s.id).length;
+      return cnt > 0 ? `${s.name} ${cnt} 份` : null;
+    })
+    .filter(Boolean)
+    .join('、');
+
   const handleSaveProfile = (e: React.FormEvent) => {
     e.preventDefault();
     const parsedGoal = Math.max(5, Math.min(100, Number(goalInput) || 15));
@@ -196,6 +212,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               </p>
               <p className="text-xs text-slate-300">
                 累計正確率：{overallAccuracy !== null ? `${overallAccuracy}%` : '尚無紀錄'}
+                {firstTryAccuracy !== null ? `・首刷一次對 ${firstTryAccuracy}%` : ''}
               </p>
             </div>
           </div>
@@ -272,7 +289,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             安博安筑雲端期末考卷全刷專區
           </h3>
           <p className="text-xs text-slate-600">
-            依原考卷順序逐題作答，包含國語 8 份、數學 10 份（含升私中）、自然 4 份、社會 2 份。{state.studentName} 目前已完成{' '}
+            依原考卷順序逐題作答，包含{paperCountSummary}。{state.studentName} 目前已完成{' '}
             <strong className="font-mono-num text-blue-700">
               {masteredPaperCount} / {PAPER_QUESTIONS.length} 題 ({paperPct}%)
             </strong>
@@ -552,7 +569,22 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                       {subjectMeta ? `${subjectMeta.name} (${subjectMeta.publisher})` : '五科綜合'}
                     </span>
                     <div>
-                      <p className="font-semibold text-slate-800">{modeLabel}</p>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <p className="font-semibold text-slate-800">
+                          {attempt.paperTitle ? `${modeLabel}｜${attempt.paperTitle}` : modeLabel}
+                        </p>
+                        {typeof attempt.wrongCount === 'number' && (
+                          <span
+                            className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
+                              attempt.wrongCount === 0
+                                ? 'bg-emerald-50 text-emerald-700'
+                                : 'bg-rose-50 text-rose-700'
+                            }`}
+                          >
+                            {attempt.wrongCount === 0 ? '🏆 一次全對' : `錯 ${attempt.wrongCount} 題`}
+                          </span>
+                        )}
+                      </div>
                       <p className="text-xs text-slate-400">
                         {new Date(attempt.completedAt).toLocaleString('zh-TW', {
                           month: 'numeric',

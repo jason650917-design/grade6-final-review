@@ -190,5 +190,61 @@
     "category": "期末考卷",
     "rangeLabel": "第3～4單元",
     "questionCount": 30
+  },
+  {
+    "id": "math-115-p1",
+    "subjectId": "math",
+    "title": "115數學綜合測驗（一）選擇・是非・看圖・填空",
+    "category": "綜合測驗",
+    "rangeLabel": "比與比值・扇形・速率・規律",
+    "questionCount": 67
+  },
+  {
+    "id": "math-115-p2",
+    "subjectId": "math",
+    "title": "115數學綜合測驗（二）應用題（上：第1～40題）",
+    "category": "綜合測驗",
+    "rangeLabel": "應用題 #1～40",
+    "questionCount": 51
+  },
+  {
+    "id": "math-115-p3",
+    "subjectId": "math",
+    "title": "115數學綜合測驗（三）應用題（下：第41～80題）",
+    "category": "綜合測驗",
+    "rangeLabel": "應用題 #41～80",
+    "questionCount": 42
+  },
+  {
+    "id": "math-115-p4",
+    "subjectId": "math",
+    "title": "115數學綜合測驗（四）教用課本補充題（上：第1～24題）",
+    "category": "補充挑戰",
+    "rangeLabel": "課本補充 #1～24",
+    "questionCount": 25
+  },
+  {
+    "id": "math-115-p5",
+    "subjectId": "math",
+    "title": "115數學綜合測驗（五）教用課本補充題（下：第25～48題）",
+    "category": "補充挑戰",
+    "rangeLabel": "課本補充 #25～48",
+    "questionCount": 31
+  },
+  {
+    "id": "math-115-p6",
+    "subjectId": "math",
+    "title": "115數學綜合測驗（六）國際題・歷屆考題・PIRLS",
+    "category": "素養挑戰",
+    "rangeLabel": "國際題・歷屆・PIRLS",
+    "questionCount": 20
+  },
+  {
+    "id": "math-115-p7",
+    "subjectId": "math",
+    "title": "115數學綜合測驗（七）多餘條件布題",
+    "category": "素養挑戰",
+    "rangeLabel": "多餘條件判讀 #1～23",
+    "questionCount": 30
   }
 ]

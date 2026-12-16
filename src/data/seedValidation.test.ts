@@ -26,12 +26,12 @@ describe('seedValidation', () => {
     });
   });
 
-  it('validates all 24 exam papers and all built-in questions & figures', () => {
-    expect(EXAM_PAPERS).toHaveLength(24);
+  it('validates all exam papers and all built-in questions & figures', () => {
+    expect(EXAM_PAPERS.length).toBeGreaterThanOrEqual(24);
     expect(PAPER_QUESTIONS.length).toBeGreaterThanOrEqual(700);
 
     const paperIds = new Set(EXAM_PAPERS.map((p) => p.id));
-    expect(paperIds.size).toBe(24);
+    expect(paperIds.size).toBe(EXAM_PAPERS.length);
 
     const qIds = new Set<string>();
     const fcIds = new Set<string>();

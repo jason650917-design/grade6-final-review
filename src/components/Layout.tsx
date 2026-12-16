@@ -11,6 +11,7 @@ import {
   Settings2,
   Star,
 } from 'lucide-react';
+import { EXAM_PAPERS } from '../data';
 import { useStudy } from '../context/StudyContext';
 import { getLevelInfo } from '../utils/gamification';
 
@@ -56,7 +57,7 @@ export const Layout: React.FC<LayoutProps> = ({ activeTab, onSelectTab, children
     },
     {
       id: 'papers',
-      label: '24份考卷全刷',
+      label: `${EXAM_PAPERS.length}份考卷全刷`,
       shortLabel: '考卷',
       icon: <ClipboardList className="w-5 h-5" />,
     },

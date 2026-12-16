@@ -221,27 +221,31 @@ export const MistakePage: React.FC<MistakePageProps> = ({ onStartMistakeDrill })
                     </span>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => toggleMistakeMastered(question.id, !record.mastered)}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-colors ${
-                      record.mastered
-                        ? 'bg-slate-100 hover:bg-slate-200 text-slate-700'
-                        : 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                    }`}
-                  >
-                    {record.mastered ? (
-                      <>
-                        <RotateCcw className="w-3.5 h-3.5" />
-                        放回待克服
-                      </>
-                    ) : (
-                      <>
-                        <CheckCircle2 className="w-3.5 h-3.5" />
-                        標記已學會
-                      </>
-                    )}
-                  </button>
+                  {record.mastered ? (
+                    <button
+                      type="button"
+                      onClick={() => toggleMistakeMastered(question.id, false)}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-colors bg-slate-100 hover:bg-slate-200 text-slate-700"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      放回待克服
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onStartMistakeDrill({
+                          mode: 'mistake',
+                          subjectId: question.subjectId,
+                          customQuestionIds: [question.id],
+                        })
+                      }
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-colors bg-rose-600 hover:bg-rose-700 text-white"
+                    >
+                      <Play className="w-3.5 h-3.5 fill-current" />
+                      重測這題（答對才消錯）
+                    </button>
+                  )}
                 </div>
 
                 {question.passage && (

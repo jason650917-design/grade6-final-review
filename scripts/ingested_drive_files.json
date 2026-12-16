@@ -1,0 +1,40 @@
+{
+  "rootFolderId": "10UqVbxvkIM8od4739E9O4s6RU_8BCt0b",
+  "rootFolderName": "安博安筑／期末考",
+  "ignoredFolderIds": [
+    "1xCZ24OgJflMX6NEax3jUR-v3CkiOSK24",
+    "1jkRI_QsWm29cDQvHJRYOyExREo9ZT4EX"
+  ],
+  "ignoredFolderNotes": {
+    "1xCZ24OgJflMX6NEax3jUR-v3CkiOSK24": "題目卷資料夾（與答案卷重複）",
+    "1jkRI_QsWm29cDQvHJRYOyExREo9ZT4EX": "題目卷資料夾（與答案卷重複）"
+  },
+  "ingestedFiles": [
+    { "id": "1mSmXCgn8vvqHAukyR8UjwHGGNXwrjrz4", "paperId": "so-final-a", "name": "康軒社會 6上 期末考 A卷" },
+    { "id": "1hRXQFYMHYgOe1FL4VH9Clh9ItvbwjvHQ", "paperId": "so-final-b", "name": "康軒社會 6上 期末考 B卷" },
+    { "id": "1bbF8rYcjiv0AjRbIeiE5Z_ff1L30wgr8", "paperId": "sc-m3-a", "name": "康軒自然 6上 第三次月考 A卷" },
+    { "id": "1HwW6XZLn7CxLCICsoDUAcxZ9LA16Vzgj", "paperId": "sc-m3-b", "name": "康軒自然 6上 第三次月考 B卷" },
+    { "id": "1q34Q01h31NtV8G7_3iC_aFt0e4ciewT-", "paperId": "sc-final-a", "name": "康軒自然 6上 期末考 A卷" },
+    { "id": "1IVkG4xRkDKu25NMFHpemzt1T99q9t6Dj", "paperId": "sc-final-b", "name": "康軒自然 6上 期末考 B卷" },
+    { "id": "1b5UYS30b98OOVr8eyDEcpR_Re4n5TCR4", "paperId": "zh-u7", "name": "翰林國語 6上 第7課" },
+    { "id": "1lRi5gSLL4JkMOMqACNGdMVX9XQZsl0X5", "paperId": "zh-u8", "name": "翰林國語 6上 第8課" },
+    { "id": "1sE7bFtwnglZ0kB3jy6zqNiSqjwnPqx2y", "paperId": "zh-u9", "name": "翰林國語 6上 第9課" },
+    { "id": "13mUqsBtlZc4VwosfHm-B2QhAeLpqn--Q", "paperId": "zh-u10", "name": "翰林國語 6上 第10課" },
+    { "id": "1ykCxaInkNFLe3RyY5oMp4FW9Vw_Zb_J3", "paperId": "zh-u11", "name": "翰林國語 6上 第11課" },
+    { "id": "18JkWlgqqQqDGzPQQ1Nx7i8u3iXxLhTWF", "paperId": "zh-u12", "name": "翰林國語 6上 第12課" },
+    { "id": "1Kdghm0BGpKA3qPROYjJrsAy09VNI37F_", "paperId": "zh-final-a", "name": "翰林國語 6上 期末考 甲卷" },
+    { "id": "1DV_ff2C6J2f472bXSDYgujcjfe9VH4nP", "paperId": "zh-final-b", "name": "翰林國語 6上 期末考 乙卷" },
+    { "id": "1QYogJkmK0WF1sbZfA6MIwAccA5HJ8gwK", "paperId": "ma-q5", "name": "南一數學 6上 第5單元 隨堂卷" },
+    { "id": "1kR9VjwlQ_rONWlII1Vx8qWPS9DYs7j_g", "paperId": "ma-q6", "name": "南一數學 6上 第6單元 隨堂卷" },
+    { "id": "1dxPAd-CdZBbKIeV2uW0lZol_-ZTilbXS", "paperId": "ma-q7", "name": "南一數學 6上 第7單元 隨堂卷" },
+    { "id": "19qQF9714v5SnjSlm7-HVf-Hsfllyfbj0", "paperId": "ma-q8", "name": "南一數學 6上 第8單元 隨堂卷" },
+    { "id": "1Dr5-kZKiVJDuG5wOFylXRqrX7S2-LzIa", "paperId": "ma-m46", "name": "南一數學 6上 月考卷 第4-6單元" },
+    { "id": "1kiDIYydyaR14AJTDFjt4a9BTD6A_eKdv", "paperId": "ma-m78", "name": "南一數學 6上 月考卷 第7-8單元" },
+    { "id": "1JbVz8qusGWxAGl5rDiLrSOATz6pteYNB", "paperId": "ma-m58", "name": "南一數學 6上 期末月考卷 第5-8單元" },
+    { "id": "1UpaQq7WEUuzl-aNblt-ymYuWDdQPuEKq", "paperId": "ma-priv-1", "name": "南一版 升私中考題（一）" },
+    { "id": "1IuqyTiBy5t9aozuSJoecnVRLqyGP3sJS", "paperId": "ma-priv-2", "name": "南一版 升私中考題（二）" },
+    { "id": "1YljbvlGI6jP0MBGfAKC73D6inEDDk2J1", "paperId": "ma-priv-3", "name": "南一版 升私中考題（三）" },
+    { "id": "1u5l1IxCtuZ1qO4TNyCxy0sHp0-Oi3UN5", "paperId": "math-115-p1..p7", "name": "20261216125939_115學年度國小數學測驗題目卷.docx" },
+    { "id": "1SRB_QdyWzFSVGaFrqTVEyzMGiOqy7m7r", "paperId": "math-115-p1..p7", "name": "20261216125943_115學年度國小數學測驗解析卷(全).docx" }
+  ]
+}

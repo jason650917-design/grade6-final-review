@@ -1,4 +1,4 @@
-import { MistakeRecord, Question, QuestionType, SubjectId } from '../types/study';
+import { MistakeRecord, Question, QuestionAttemptStat, QuestionType, SubjectId } from '../types/study';
 
 /** Convert full-width ASCII characters & full-width space to half-width. */
 export function toHalfWidth(str: string): string {
@@ -178,4 +178,34 @@ export function calculateQuizRewards(params: QuizRewardParams): {
   }
 
   return { score, earnedXp, earnedStars };
+}
+
+/** Update per-question attempt stats while permanently preserving the very first-try result. */
+export function updateQuestionAttemptStat(
+  prev: QuestionAttemptStat | undefined,
+  isCorrect: boolean,
+  now = Date.now(),
+): QuestionAttemptStat {
+  if (!prev) {
+    return {
+      attempts: 1,
+      correctCount: isCorrect ? 1 : 0,
+      wrongCount: isCorrect ? 0 : 1,
+      firstTryCorrect: isCorrect,
+      lastCorrect: isCorrect,
+      consecutiveCorrect: isCorrect ? 1 : 0,
+      firstAttemptAt: now,
+      lastAttemptAt: now,
+    };
+  }
+  return {
+    attempts: prev.attempts + 1,
+    correctCount: prev.correctCount + (isCorrect ? 1 : 0),
+    wrongCount: prev.wrongCount + (isCorrect ? 0 : 1),
+    firstTryCorrect: prev.firstTryCorrect,
+    lastCorrect: isCorrect,
+    consecutiveCorrect: isCorrect ? prev.consecutiveCorrect + 1 : 0,
+    firstAttemptAt: prev.firstAttemptAt,
+    lastAttemptAt: now,
+  };
 }

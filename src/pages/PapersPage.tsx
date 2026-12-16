@@ -1,11 +1,13 @@
 import React, { useMemo, useState } from 'react';
 import {
+  Award,
   CheckCircle2,
   ClipboardList,
   Layers,
   Play,
   RotateCcw,
   Sparkles,
+  Trophy,
 } from 'lucide-react';
 import { EXAM_PAPERS, PAPER_QUESTIONS } from '../data';
 import { useStudy } from '../context/StudyContext';
@@ -16,7 +18,13 @@ interface PapersPageProps {
 }
 
 export const PapersPage: React.FC<PapersPageProps> = ({ onStartQuiz }) => {
-  const { state, subjectsWithOverrides, masteredQuestionSet } = useStudy();
+  const {
+    state,
+    subjectsWithOverrides,
+    masteredQuestionSet,
+    firstTryCorrectSet,
+    perfectPaperSet,
+  } = useStudy();
   const [subjectFilter, setSubjectFilter] = useState<SubjectId | 'all'>('all');
 
   const questionsByPaper = useMemo(() => {
@@ -31,14 +39,32 @@ export const PapersPage: React.FC<PapersPageProps> = ({ onStartQuiz }) => {
   }, []);
 
   const totalPaperQuestions = PAPER_QUESTIONS.length;
-  const totalMasteredPaperQuestions = useMemo(() => {
-    let count = 0;
-    for (const q of PAPER_QUESTIONS) {
-      if (masteredQuestionSet.has(q.id)) count += 1;
-    }
-    return count;
-  }, [masteredQuestionSet]);
+  const { totalFirstTryPaperQuestions, totalCorrectedOnlyPaperQuestions, totalMasteredPaperQuestions } =
+    useMemo(() => {
+      let firstTry = 0;
+      let correctedOnly = 0;
+      for (const q of PAPER_QUESTIONS) {
+        if (firstTryCorrectSet.has(q.id)) {
+          firstTry += 1;
+        } else if (masteredQuestionSet.has(q.id)) {
+          correctedOnly += 1;
+        }
+      }
+      return {
+        totalFirstTryPaperQuestions: firstTry,
+        totalCorrectedOnlyPaperQuestions: correctedOnly,
+        totalMasteredPaperQuestions: firstTry + correctedOnly,
+      };
+    }, [firstTryCorrectSet, masteredQuestionSet]);
 
+  const firstTryOverallPct =
+    totalPaperQuestions > 0
+      ? Math.round((totalFirstTryPaperQuestions / totalPaperQuestions) * 100)
+      : 0;
+  const correctedOnlyOverallPct =
+    totalPaperQuestions > 0
+      ? Math.round((totalCorrectedOnlyPaperQuestions / totalPaperQuestions) * 100)
+      : 0;
   const overallPct =
     totalPaperQuestions > 0
       ? Math.round((totalMasteredPaperQuestions / totalPaperQuestions) * 100)
@@ -68,31 +94,43 @@ export const PapersPage: React.FC<PapersPageProps> = ({ onStartQuiz }) => {
               {state.studentName} 專屬全刷進度追蹤
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              24 份雲端期末考卷全刷專區
+              {EXAM_PAPERS.length} 份雲端期末考卷全刷專區
             </h2>
             <p className="text-sm text-slate-300 leading-relaxed">
-              完整收錄雲端硬碟「安博安筑／期末考」全部 24 份試卷共{' '}
+              完整收錄雲端硬碟「安博安筑／期末考」全部 {EXAM_PAPERS.length} 份試卷共{' '}
               <strong className="font-mono-num text-white">{totalPaperQuestions}</strong>{' '}
-              道題目，按原卷順序逐題作答、一題都不漏！
+              道題目，每題僅限作答一次、按原卷順序逐題作答！
             </p>
           </div>
 
-          <div className="bg-white/10 border border-white/15 rounded-2xl p-4 sm:p-5 min-w-[230px] space-y-2">
+          <div className="bg-white/10 border border-white/15 rounded-2xl p-4 sm:p-5 min-w-[260px] space-y-2">
             <div className="flex items-center justify-between text-xs font-bold">
-              <span className="text-slate-200">全卷累積答對</span>
-              <span className="font-mono-num text-emerald-300">{overallPct}%</span>
+              <span className="text-slate-200">首刷一次答對率</span>
+              <span className="font-mono-num text-emerald-300">
+                {firstTryOverallPct}%（合計 {overallPct}%）
+              </span>
             </div>
             <p className="text-2xl font-black font-mono-num">
-              {totalMasteredPaperQuestions}{' '}
+              {totalFirstTryPaperQuestions}{' '}
               <span className="text-sm font-semibold text-slate-300">
                 / {totalPaperQuestions} 題
               </span>
             </p>
-            <div className="h-2.5 bg-white/15 rounded-full overflow-hidden">
+            <div className="h-2.5 bg-white/15 rounded-full overflow-hidden flex">
               <div
-                className="h-full bg-emerald-400 rounded-full transition-all duration-500"
-                style={{ width: `${overallPct}%` }}
+                className="h-full bg-emerald-400 transition-all duration-500"
+                style={{ width: `${firstTryOverallPct}%` }}
+                title={`一次答對 ${totalFirstTryPaperQuestions} 題`}
               />
+              <div
+                className="h-full bg-amber-400 transition-all duration-500"
+                style={{ width: `${correctedOnlyOverallPct}%` }}
+                title={`錯後訂正 ${totalCorrectedOnlyPaperQuestions} 題`}
+              />
+            </div>
+            <div className="flex items-center justify-between text-[11px] text-slate-300 pt-0.5">
+              <span>🟢 一次對 {totalFirstTryPaperQuestions} 題</span>
+              <span>🟡 訂正對 {totalCorrectedOnlyPaperQuestions} 題</span>
             </div>
           </div>
         </div>
@@ -135,9 +173,21 @@ export const PapersPage: React.FC<PapersPageProps> = ({ onStartQuiz }) => {
         {filteredPapers.map((paper) => {
           const sub = subjectsWithOverrides.find((s) => s.id === paper.subjectId);
           const qIds = questionsByPaper.get(paper.id) ?? [];
+          const firstTryCount = qIds.filter((id) => firstTryCorrectSet.has(id)).length;
+          const correctedOnlyCount = qIds.filter(
+            (id) => !firstTryCorrectSet.has(id) && masteredQuestionSet.has(id),
+          ).length;
           const unmasteredIds = qIds.filter((id) => !masteredQuestionSet.has(id));
-          const masteredCount = qIds.length - unmasteredIds.length;
-          const pct = qIds.length > 0 ? Math.round((masteredCount / qIds.length) * 100) : 0;
+          const pendingCorrectionCount = qIds.filter((id) => {
+            const m = state.mistakes[id];
+            return Boolean(m && !m.mastered);
+          }).length;
+          const firstTryPct =
+            qIds.length > 0 ? Math.round((firstTryCount / qIds.length) * 100) : 0;
+          const correctedOnlyPct =
+            qIds.length > 0 ? Math.round((correctedOnlyCount / qIds.length) * 100) : 0;
+          const isAllFirstTry = qIds.length > 0 && firstTryCount === qIds.length;
+          const isSinglePassPerfect = perfectPaperSet.has(paper.id);
           const isComplete = qIds.length > 0 && unmasteredIds.length === 0;
 
           return (
@@ -166,10 +216,20 @@ export const PapersPage: React.FC<PapersPageProps> = ({ onStartQuiz }) => {
                       </span>
                     </div>
 
-                    {isComplete ? (
+                    {isAllFirstTry ? (
                       <span className="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">
+                        <Trophy className="w-3.5 h-3.5" />
+                        首刷一次全對制霸
+                      </span>
+                    ) : isSinglePassPerfect ? (
+                      <span className="inline-flex items-center gap-1 text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full">
+                        <Award className="w-3.5 h-3.5" />
+                        整卷一次全對通關
+                      </span>
+                    ) : isComplete ? (
+                      <span className="inline-flex items-center gap-1 text-xs font-extrabold text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-full">
                         <CheckCircle2 className="w-3.5 h-3.5" />
-                        全卷制霸
+                        已訂正完成（首刷 {firstTryCount}/{qIds.length}）
                       </span>
                     ) : (
                       <span className="text-xs font-mono-num font-bold text-slate-500">
@@ -185,19 +245,28 @@ export const PapersPage: React.FC<PapersPageProps> = ({ onStartQuiz }) => {
 
                   <div className="space-y-1.5 pt-1">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="text-slate-500 font-medium">已答對進度</span>
+                      <span className="text-slate-500 font-medium">首刷一次答對</span>
                       <span className="font-mono-num font-bold text-slate-800">
-                        {masteredCount} / {qIds.length} 題 ({pct}%)
+                        {firstTryCount} / {qIds.length} 題 ({firstTryPct}%)
                       </span>
                     </div>
-                    <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div className="h-2 bg-slate-100 rounded-full overflow-hidden flex">
                       <div
-                        className="h-full rounded-full transition-all duration-500"
-                        style={{
-                          width: `${pct}%`,
-                          backgroundColor: isComplete ? '#10B981' : (sub?.color ?? '#2563EB'),
-                        }}
+                        className="h-full bg-emerald-500 transition-all duration-500"
+                        style={{ width: `${firstTryPct}%` }}
                       />
+                      <div
+                        className="h-full bg-amber-400 transition-all duration-500"
+                        style={{ width: `${correctedOnlyPct}%` }}
+                      />
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 font-mono-num">
+                      <span>一次對 {firstTryCount} 題</span>
+                      <span>錯後訂正 {correctedOnlyCount} 題</span>
+                      <span>
+                        待完成 {unmasteredIds.length} 題
+                        {pendingCorrectionCount > 0 ? `（含待訂正 ${pendingCorrectionCount}）` : ''}
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -213,6 +282,7 @@ export const PapersPage: React.FC<PapersPageProps> = ({ onStartQuiz }) => {
                         customQuestionIds: qIds,
                         paperId: paper.id,
                         paperTitle: paper.title,
+                        isFullPaperRun: true,
                         preserveOrder: true,
                         autoStart: true,
                       })
@@ -232,7 +302,8 @@ export const PapersPage: React.FC<PapersPageProps> = ({ onStartQuiz }) => {
                           subjectId: paper.subjectId,
                           customQuestionIds: qIds,
                           paperId: paper.id,
-                          paperTitle: `${paper.title}（複習重刷）`,
+                          paperTitle: `${paper.title}（整卷重考挑戰）`,
+                          isFullPaperRun: true,
                           preserveOrder: true,
                           autoStart: true,
                         })
@@ -240,7 +311,7 @@ export const PapersPage: React.FC<PapersPageProps> = ({ onStartQuiz }) => {
                       className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold cursor-pointer transition-colors"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
-                      再刷一次複習
+                      整卷重考挑戰
                     </button>
                   ) : (
                     <button

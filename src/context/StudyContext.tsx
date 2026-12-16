@@ -10,6 +10,7 @@ import {
   ClassContentPayload,
   Flashcard,
   Question,
+  QuestionAttemptStat,
   QuizAttempt,
   StudyState,
   SubjectId,
@@ -29,6 +30,7 @@ import {
   mergeClassContent,
   normalizeClassContent,
 } from '../utils/githubSync';
+import { updateQuestionAttemptStat } from '../utils/quizEngine';
 
 export const STORAGE_KEY = 'g6_review_v1';
 export const ACTIVE_PROFILE_KEY = 'g6_active_profile_v1';
@@ -69,6 +71,8 @@ export function createInitialState(defaultName = '安博'): StudyState {
     deletedRemoteFlashcardIds: [],
     deletedRemoteUnitIds: [],
     mistakes: {},
+    questionStats: {},
+    perfectPaperIds: [],
     masteredQuestionIds: [],
     masteredFlashcardIds: [],
     quizHistory: [],
@@ -104,6 +108,44 @@ function loadStateFromStorage(profileId = loadActiveProfileId()): StudyState {
     const today = getTodayDateString();
     const isSameDay = parsed.todayDate === today;
 
+    const masteredList = Array.isArray(parsed.masteredQuestionIds)
+      ? parsed.masteredQuestionIds
+      : [];
+    const rawMistakes = parsed.mistakes ?? {};
+    let migratedQuestionStats = parsed.questionStats;
+    if (!migratedQuestionStats || typeof migratedQuestionStats !== 'object') {
+      const builtStats: Record<string, QuestionAttemptStat> = {};
+      const now = Date.now();
+      for (const qId of masteredList) {
+        if (!rawMistakes[qId]) {
+          builtStats[qId] = {
+            attempts: 1,
+            correctCount: 1,
+            wrongCount: 0,
+            firstTryCorrect: true,
+            lastCorrect: true,
+            consecutiveCorrect: 1,
+            firstAttemptAt: now,
+            lastAttemptAt: now,
+          };
+        }
+      }
+      for (const m of Object.values(rawMistakes)) {
+        if (!m || !m.questionId) continue;
+        builtStats[m.questionId] = {
+          attempts: m.wrongCount + (m.mastered ? 1 : 0),
+          correctCount: m.mastered ? 1 : 0,
+          wrongCount: m.wrongCount,
+          firstTryCorrect: false,
+          lastCorrect: Boolean(m.mastered),
+          consecutiveCorrect: m.mastered ? Math.max(1, m.correctStreak) : 0,
+          firstAttemptAt: m.lastWrongAt || now,
+          lastAttemptAt: m.lastWrongAt || now,
+        };
+      }
+      migratedQuestionStats = builtStats;
+    }
+
     return {
       ...fallback,
       ...parsed,
@@ -129,10 +171,10 @@ function loadStateFromStorage(profileId = loadActiveProfileId()): StudyState {
       deletedRemoteUnitIds: Array.isArray(parsed.deletedRemoteUnitIds)
         ? parsed.deletedRemoteUnitIds
         : [],
-      mistakes: parsed.mistakes ?? {},
-      masteredQuestionIds: Array.isArray(parsed.masteredQuestionIds)
-        ? parsed.masteredQuestionIds
-        : [],
+      mistakes: rawMistakes,
+      questionStats: migratedQuestionStats,
+      perfectPaperIds: Array.isArray(parsed.perfectPaperIds) ? parsed.perfectPaperIds : [],
+      masteredQuestionIds: masteredList,
       masteredFlashcardIds: Array.isArray(parsed.masteredFlashcardIds)
         ? parsed.masteredFlashcardIds
         : [],
@@ -178,6 +220,8 @@ interface StudyContextValue {
   profiles: StudentProfileMeta[];
   switchProfile: (profileId: string) => void;
   masteredQuestionSet: Set<string>;
+  firstTryCorrectSet: Set<string>;
+  perfectPaperSet: Set<string>;
   subjectsWithOverrides: SubjectMeta[];
   allUnits: Unit[];
   allQuestions: Question[];
@@ -351,13 +395,14 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       const prevTodayAnswered = prev.todayDate === today ? prev.todayAnswered : 0;
       const existingMistake = prev.mistakes[questionId];
       const nextMistakes = { ...prev.mistakes };
+      const now = Date.now();
 
       if (!isCorrect) {
         nextMistakes[questionId] = {
           questionId,
           wrongCount: (existingMistake?.wrongCount ?? 0) + 1,
           correctStreak: 0,
-          lastWrongAt: Date.now(),
+          lastWrongAt: now,
           lastUserAnswer: userAnswer,
           mastered: false,
           note: existingMistake?.note,
@@ -369,10 +414,16 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         };
       }
 
-      const nextMasteredQuestions =
-        isCorrect && !prev.masteredQuestionIds.includes(questionId)
-          ? [...prev.masteredQuestionIds, questionId]
-          : prev.masteredQuestionIds;
+      const nextQuestionStats: Record<string, QuestionAttemptStat> = {
+        ...(prev.questionStats ?? {}),
+        [questionId]: updateQuestionAttemptStat(prev.questionStats?.[questionId], isCorrect, now),
+      };
+
+      const nextMasteredQuestions = isCorrect
+        ? prev.masteredQuestionIds.includes(questionId)
+          ? prev.masteredQuestionIds
+          : [...prev.masteredQuestionIds, questionId]
+        : prev.masteredQuestionIds.filter((id) => id !== questionId);
 
       return {
         ...prev,
@@ -381,6 +432,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         totalAnswered: prev.totalAnswered + 1,
         totalCorrect: prev.totalCorrect + (isCorrect ? 1 : 0),
         mistakes: nextMistakes,
+        questionStats: nextQuestionStats,
         masteredQuestionIds: nextMasteredQuestions,
       };
     });
@@ -391,6 +443,15 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setState((prev) => {
         const today = getTodayDateString();
         const streakUpdate = updateDailyStreak(prev.lastStudyDate, prev.dailyStreak, today);
+        const prevPerfectPapers = prev.perfectPaperIds ?? [];
+        const nextPerfectPapers =
+          attempt.paperId &&
+          attempt.isFullPaperRun &&
+          attempt.isPerfectSinglePass &&
+          !prevPerfectPapers.includes(attempt.paperId)
+            ? [...prevPerfectPapers, attempt.paperId]
+            : prevPerfectPapers;
+
         const nextState: StudyState = {
           ...prev,
           xp: prev.xp + attempt.earnedXp,
@@ -398,6 +459,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           bestCombo: Math.max(prev.bestCombo, attempt.maxCombo),
           dailyStreak: streakUpdate.dailyStreak,
           lastStudyDate: streakUpdate.lastStudyDate,
+          perfectPaperIds: nextPerfectPapers,
           quizHistory: [attempt, ...prev.quizHistory].slice(0, 60),
         };
         return applyBadgeAndLevelCheck(prev.xp, nextState, attempt);
@@ -511,8 +573,60 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     [pushInfoToast],
   );
 
+  const remoteContentRef = useRef<ClassContentPayload | null>(remoteContent);
+  remoteContentRef.current = remoteContent;
+  const lastAutoSyncCheckRef = useRef<number>(0);
+
+  const checkRemoteSilentUpdate = useCallback(async () => {
+    const now = Date.now();
+    if (now - lastAutoSyncCheckRef.current < 60_000) return;
+    lastAutoSyncCheckRef.current = now;
+    const fetched = await fetchClassContent();
+    if (!fetched) return;
+    const current = remoteContentRef.current;
+    const hasNew =
+      !current ||
+      fetched.updatedAt > current.updatedAt ||
+      fetched.customQuestions.length !== current.customQuestions.length ||
+      fetched.customFlashcards.length !== current.customFlashcards.length;
+    if (hasNew) {
+      setRemoteContent(fetched);
+      setSyncStatus('synced');
+      setLastSyncedAt(now);
+      try {
+        window.localStorage.setItem(REMOTE_CACHE_STORAGE_KEY, JSON.stringify(fetched));
+      } catch {
+        // Ignore storage errors
+      }
+      if (current && (fetched.customQuestions.length > current.customQuestions.length || fetched.customFlashcards.length > current.customFlashcards.length)) {
+        pushInfoToast(
+          '發現老師新題目，已自動同步最新題庫！',
+          `最新班級題庫共 ${fetched.customQuestions.length} 題・閃卡 ${fetched.customFlashcards.length} 張`,
+        );
+      }
+    }
+  }, [pushInfoToast]);
+
   useEffect(() => {
+    lastAutoSyncCheckRef.current = Date.now();
     void refreshRemoteContent(false);
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        void checkRemoteSilentUpdate();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    const intervalId = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        void checkRemoteSilentUpdate();
+      }
+    }, 300_000);
+
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.clearInterval(intervalId);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -882,12 +996,29 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     [state.masteredQuestionIds],
   );
 
+  const firstTryCorrectSet = useMemo(() => {
+    const set = new Set<string>();
+    for (const [qId, stat] of Object.entries(state.questionStats ?? {})) {
+      if (stat.firstTryCorrect) {
+        set.add(qId);
+      }
+    }
+    return set;
+  }, [state.questionStats]);
+
+  const perfectPaperSet = useMemo(
+    () => new Set(state.perfectPaperIds ?? []),
+    [state.perfectPaperIds],
+  );
+
   const value: StudyContextValue = {
     state,
     activeProfileId,
     profiles: STUDENT_PROFILES,
     switchProfile,
     masteredQuestionSet,
+    firstTryCorrectSet,
+    perfectPaperSet,
     subjectsWithOverrides,
     allUnits,
     allQuestions,

@@ -7,6 +7,7 @@ import {
   encodeMultiSelection,
   normalizeAnswer,
   selectQuestions,
+  updateQuestionAttemptStat,
 } from './quizEngine';
 import { Question } from '../types/study';
 
@@ -139,5 +140,32 @@ describe('quizEngine', () => {
     expect(mockPerfect.earnedXp).toBe(200);
     // 3 base + 1 mock perfect bonus
     expect(mockPerfect.earnedStars).toBe(4);
+  });
+
+  it('tracks first-try mastery strictly without overwriting a failed first attempt', () => {
+    const firstRight = updateQuestionAttemptStat(undefined, true, 100);
+    expect(firstRight.firstTryCorrect).toBe(true);
+    expect(firstRight.lastCorrect).toBe(true);
+    expect(firstRight.consecutiveCorrect).toBe(1);
+
+    const firstWrong = updateQuestionAttemptStat(undefined, false, 200);
+    expect(firstWrong.firstTryCorrect).toBe(false);
+    expect(firstWrong.lastCorrect).toBe(false);
+    expect(firstWrong.wrongCount).toBe(1);
+    expect(firstWrong.consecutiveCorrect).toBe(0);
+
+    const correctedLater = updateQuestionAttemptStat(firstWrong, true, 300);
+    expect(correctedLater.firstTryCorrect).toBe(false);
+    expect(correctedLater.lastCorrect).toBe(true);
+    expect(correctedLater.attempts).toBe(2);
+    expect(correctedLater.correctCount).toBe(1);
+    expect(correctedLater.wrongCount).toBe(1);
+    expect(correctedLater.consecutiveCorrect).toBe(1);
+
+    const failedAgain = updateQuestionAttemptStat(firstRight, false, 400);
+    expect(failedAgain.firstTryCorrect).toBe(true);
+    expect(failedAgain.lastCorrect).toBe(false);
+    expect(failedAgain.consecutiveCorrect).toBe(0);
+    expect(failedAgain.wrongCount).toBe(1);
   });
 });

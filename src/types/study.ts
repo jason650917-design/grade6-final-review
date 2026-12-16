@@ -75,6 +75,17 @@ export interface MistakeRecord {
   note?: string;
 }
 
+export interface QuestionAttemptStat {
+  attempts: number;
+  correctCount: number;
+  wrongCount: number;
+  firstTryCorrect: boolean;
+  lastCorrect: boolean;
+  consecutiveCorrect: number;
+  firstAttemptAt: number;
+  lastAttemptAt: number;
+}
+
 export interface QuizAttempt {
   id: string;
   mode: 'practice' | 'mock' | 'mistake';
@@ -89,6 +100,12 @@ export interface QuizAttempt {
   maxCombo: number;
   completedAt: number;
   unitBreakdown: Record<string, { correct: number; total: number }>;
+  paperId?: string;
+  paperTitle?: string;
+  firstTryCorrectCount?: number;
+  wrongCount?: number;
+  isFullPaperRun?: boolean;
+  isPerfectSinglePass?: boolean;
 }
 
 export interface BadgeDef {
@@ -151,6 +168,8 @@ export interface StudyState {
   deletedRemoteFlashcardIds: string[];
   deletedRemoteUnitIds: string[];
   mistakes: Record<string, MistakeRecord>;
+  questionStats: Record<string, QuestionAttemptStat>;
+  perfectPaperIds: string[];
   masteredQuestionIds: string[];
   masteredFlashcardIds: string[];
   quizHistory: QuizAttempt[];
@@ -163,6 +182,7 @@ export interface QuizLaunchConfig {
   customQuestionIds?: string[];
   paperId?: string;
   paperTitle?: string;
+  isFullPaperRun?: boolean;
   preserveOrder?: boolean;
   autoStart?: boolean;
 }
