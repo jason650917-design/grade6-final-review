@@ -24,8 +24,12 @@ import {
   SubjectId,
 } from '../types/study';
 import {
+  SELF_FAIL_TOKEN,
+  SELF_PASS_TOKEN,
   calculateQuizRewards,
   checkAnswer,
+  encodeMultiSelection,
+  parseMultiSelection,
   selectQuestions,
 } from '../utils/quizEngine';
 
@@ -40,8 +44,23 @@ type QuizPhase = 'setup' | 'active' | 'summary';
 const TYPE_LABELS: Record<QuestionType, string> = {
   single: '單選題',
   boolean: '是非題',
+  multi: '複選題',
   fill: '填空題',
+  selfcheck: '手寫自評',
 };
+
+function formatUserAnswer(q: Question, raw: string): string {
+  if (!raw || !raw.trim()) return '（未作答）';
+  if (q.type === 'selfcheck') {
+    if (raw === SELF_PASS_TOKEN) return '自我檢核：已學會 ✓';
+    if (raw === SELF_FAIL_TOKEN) return '自我檢核：待加強 ✗';
+  }
+  if (q.type === 'multi') {
+    const items = parseMultiSelection(raw);
+    return items.length > 0 ? items.join('、') : '（未作答）';
+  }
+  return raw;
+}
 
 export const QuizPage: React.FC<QuizPageProps> = ({
   launchConfig,
@@ -65,7 +84,9 @@ export const QuizPage: React.FC<QuizPageProps> = ({
   const [selectedTypes, setSelectedTypes] = useState<QuestionType[]>([
     'single',
     'boolean',
+    'multi',
     'fill',
+    'selfcheck',
   ]);
   const [questionCount, setQuestionCount] = useState<number>(10);
   const [mockMinutes, setMockMinutes] = useState<number>(15);
@@ -73,9 +94,12 @@ export const QuizPage: React.FC<QuizPageProps> = ({
 
   // Active session state
   const [phase, setPhase] = useState<QuizPhase>('setup');
+  const [sessionTitle, setSessionTitle] = useState<string | null>(null);
   const [sessionQuestions, setSessionQuestions] = useState<Question[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [selfDrafts, setSelfDrafts] = useState<Record<string, string>>({});
+  const [revealedSelfIds, setRevealedSelfIds] = useState<Set<string>>(new Set());
   const [checkedMap, setCheckedMap] = useState<Record<string, boolean>>({});
   const [flaggedIds, setFlaggedIds] = useState<Set<string>>(new Set());
   const [showHint, setShowHint] = useState(false);
@@ -109,10 +133,14 @@ export const QuizPage: React.FC<QuizPageProps> = ({
     }
 
     if (launchConfig.customQuestionIds && launchConfig.customQuestionIds.length > 0) {
-      const idSet = new Set(launchConfig.customQuestionIds);
-      const picked = activeQuestions.filter((q) => idSet.has(q.id));
+      const qMap = new Map(activeQuestions.map((q) => [q.id, q]));
+      const picked = launchConfig.preserveOrder
+        ? launchConfig.customQuestionIds
+            .map((id) => qMap.get(id))
+            .filter((q): q is Question => Boolean(q))
+        : activeQuestions.filter((q) => launchConfig.customQuestionIds!.includes(q.id));
       if (picked.length > 0) {
-        startQuizWithQuestions(picked, launchConfig.mode);
+        startQuizWithQuestions(picked, launchConfig.mode, launchConfig.paperTitle ?? null);
       }
     } else if (launchConfig.autoStart) {
       const picked = selectQuestions(activeQuestions, {
@@ -121,9 +149,10 @@ export const QuizPage: React.FC<QuizPageProps> = ({
         count: 10,
         mistakes: state.mistakes,
         prioritizeWeak: true,
+        preserveOrder: launchConfig.preserveOrder,
       });
       if (picked.length > 0) {
-        startQuizWithQuestions(picked, launchConfig.mode);
+        startQuizWithQuestions(picked, launchConfig.mode, launchConfig.paperTitle ?? null);
       }
     }
 
@@ -155,11 +184,15 @@ export const QuizPage: React.FC<QuizPageProps> = ({
   const startQuizWithQuestions = (
     questions: Question[],
     targetMode: 'practice' | 'mock' | 'mistake',
+    title: string | null = null,
   ) => {
+    setSessionTitle(title);
     setSessionQuestions(questions);
     setMode(targetMode);
     setCurrentIndex(0);
     setAnswers({});
+    setSelfDrafts({});
+    setRevealedSelfIds(new Set());
     setCheckedMap({});
     setFlaggedIds(new Set());
     setShowHint(false);
@@ -280,6 +313,40 @@ export const QuizPage: React.FC<QuizPageProps> = ({
     if (!currentQuestion) return;
     if (mode !== 'mock' && isCurrentChecked) return;
     setAnswers((prev) => ({ ...prev, [currentQuestion.id]: value }));
+  };
+
+  const handleToggleMultiOption = (opt: string) => {
+    if (!currentQuestion) return;
+    if (mode !== 'mock' && isCurrentChecked) return;
+    const current = parseMultiSelection(currentAnswer);
+    const exists = current.includes(opt);
+    const next = exists ? current.filter((x) => x !== opt) : [...current, opt];
+    setAnswers((prev) => ({
+      ...prev,
+      [currentQuestion.id]: encodeMultiSelection(next),
+    }));
+  };
+
+  const handleSelfGrade = (passed: boolean) => {
+    if (!currentQuestion || isCurrentChecked) return;
+    const token = passed ? SELF_PASS_TOKEN : SELF_FAIL_TOKEN;
+    setAnswers((prev) => ({ ...prev, [currentQuestion.id]: token }));
+    if (mode !== 'mock') {
+      setCheckedMap((prev) => ({ ...prev, [currentQuestion.id]: true }));
+      recordAnswer(currentQuestion.id, token, passed);
+      if (passed) {
+        setCurrentCombo((prev) => {
+          const next = prev + 1;
+          setMaxCombo((m) => Math.max(m, next));
+          return next;
+        });
+        if (mode === 'mistake' && state.mistakes[currentQuestion.id]) {
+          toggleMistakeMastered(currentQuestion.id, true);
+        }
+      } else {
+        setCurrentCombo(0);
+      }
+    }
   };
 
   const handleSubmitCurrentPractice = () => {
@@ -475,7 +542,7 @@ export const QuizPage: React.FC<QuizPageProps> = ({
             <div className="space-y-2">
               <label className="block text-sm font-bold text-slate-800">題型篩選</label>
               <div className="flex flex-wrap gap-2">
-                {(['single', 'boolean', 'fill'] as QuestionType[]).map((t) => {
+                {(['single', 'boolean', 'multi', 'fill', 'selfcheck'] as QuestionType[]).map((t) => {
                   const active = selectedTypes.includes(t);
                   return (
                     <button
@@ -779,10 +846,24 @@ export const QuizPage: React.FC<QuizPageProps> = ({
                         </span>
                       )}
                     </div>
+                    {q.passage && (
+                      <div className="mt-2.5 p-3 rounded-xl bg-white/80 border border-slate-200 text-xs text-slate-700 whitespace-pre-line leading-relaxed">
+                        {q.passage}
+                      </div>
+                    )}
+                    {q.imageUrl && (
+                      <div className="mt-2.5 p-2 rounded-xl bg-white border border-slate-200 inline-block">
+                        <img
+                          src={q.imageUrl}
+                          alt="題目附圖"
+                          className="max-h-44 object-contain"
+                        />
+                      </div>
+                    )}
                     <p className="mt-2 font-bold text-slate-900 whitespace-pre-line">{q.prompt}</p>
                     <div className="mt-2.5 flex flex-wrap gap-4 text-xs">
                       <span className={isRight ? 'text-emerald-700 font-bold' : 'text-rose-700 font-bold'}>
-                        你的作答：{userAns || '（未作答）'}
+                        你的作答：{formatUserAnswer(q, userAns)}
                       </span>
                       {!isRight && (
                         <span className="text-emerald-700 font-bold">
@@ -820,7 +901,7 @@ export const QuizPage: React.FC<QuizPageProps> = ({
   const answeredCount = sessionQuestions.filter((q) => (answers[q.id] ?? '').trim() !== '').length;
 
   return (
-    <div className="max-w-4xl mx-auto space-y-5">
+    <div className="max-w-4xl w-full min-w-0 mx-auto space-y-5">
       {/* Top Bar */}
       <div className="bg-white rounded-2xl border border-[#E7E2D8] p-4 flex flex-wrap items-center justify-between gap-3 shadow-xs">
         <div className="flex items-center gap-3">
@@ -833,10 +914,15 @@ export const QuizPage: React.FC<QuizPageProps> = ({
             <ArrowLeft className="w-5 h-5" />
           </button>
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-extrabold px-2 py-0.5 rounded-md bg-slate-900 text-white">
                 {mode === 'mock' ? '計時模擬考' : mode === 'mistake' ? '錯題特訓' : '單元練習'}
               </span>
+              {sessionTitle && (
+                <span className="text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md truncate max-w-[240px]">
+                  {sessionTitle}
+                </span>
+              )}
               <span className="text-xs font-mono-num font-bold text-slate-500">
                 第 {currentIndex + 1} / {sessionQuestions.length} 題
               </span>
@@ -880,7 +966,7 @@ export const QuizPage: React.FC<QuizPageProps> = ({
       </div>
 
       {/* Question Navigator Strip */}
-      <div className="bg-white rounded-2xl border border-[#E7E2D8] p-3 flex items-center gap-1.5 overflow-x-auto">
+      <div className="bg-white rounded-2xl border border-[#E7E2D8] p-3 flex items-center gap-1.5 w-full min-w-0 overflow-x-auto">
         {sessionQuestions.map((q, idx) => {
           const isCurr = idx === currentIndex;
           const isAnswered = (answers[q.id] ?? '').trim() !== '';
@@ -940,6 +1026,13 @@ export const QuizPage: React.FC<QuizPageProps> = ({
                 {currentUnit.title}
               </span>
             )}
+            {(currentQuestion.section || currentQuestion.paperQuestionNo) && (
+              <span className="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">
+                {[currentQuestion.section, currentQuestion.paperQuestionNo]
+                  .filter(Boolean)
+                  .join(' ・ ')}
+              </span>
+            )}
             <span className="text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">
               {TYPE_LABELS[currentQuestion.type]}
             </span>
@@ -970,6 +1063,22 @@ export const QuizPage: React.FC<QuizPageProps> = ({
             </button>
           </div>
         </div>
+
+        {currentQuestion.passage && (
+          <div className="p-4 rounded-2xl bg-[#FAF8F4] border-l-4 border-amber-400 text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+            {currentQuestion.passage}
+          </div>
+        )}
+
+        {currentQuestion.imageUrl && (
+          <div className="p-3 rounded-2xl bg-white border border-[#E7E2D8] flex justify-center">
+            <img
+              src={currentQuestion.imageUrl}
+              alt="考卷題目圖形"
+              className="max-h-72 w-auto object-contain rounded-lg"
+            />
+          </div>
+        )}
 
         <h3 className="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed whitespace-pre-line">
           {currentQuestion.prompt}
@@ -1091,6 +1200,131 @@ export const QuizPage: React.FC<QuizPageProps> = ({
           </div>
         )}
 
+        {currentQuestion.type === 'multi' && currentQuestion.options && (
+          <div className="space-y-2.5">
+            <p className="text-xs font-bold text-indigo-700">
+              本題為複選題，請點選所有符合題意的選項（可多選）：
+            </p>
+            {currentQuestion.options.map((opt, idx) => {
+              const selectedList = parseMultiSelection(currentAnswer);
+              const selected = selectedList.includes(opt);
+              const isExpected = (currentQuestion.answers ?? []).includes(opt);
+              const letter = ['A', 'B', 'C', 'D', 'E', 'F'][idx] ?? String(idx + 1);
+              let optionClass =
+                'border-[#E7E2D8] bg-[#FAF8F4]/50 hover:border-blue-400 hover:bg-blue-50/40 text-slate-800';
+
+              if (mode !== 'mock' && isCurrentChecked) {
+                if (isExpected && selected) {
+                  optionClass = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-bold';
+                } else if (isExpected && !selected) {
+                  optionClass = 'border-amber-400 bg-amber-50 text-amber-900 font-bold';
+                } else if (!isExpected && selected) {
+                  optionClass = 'border-rose-400 bg-rose-50 text-rose-900 animate-shake';
+                } else {
+                  optionClass = 'border-slate-200 bg-slate-50/50 text-slate-400 opacity-70';
+                }
+              } else if (selected) {
+                optionClass = 'border-blue-600 bg-blue-50 text-blue-900 font-bold ring-2 ring-blue-600/20';
+              }
+
+              return (
+                <button
+                  key={opt}
+                  type="button"
+                  disabled={mode !== 'mock' && isCurrentChecked}
+                  onClick={() => handleToggleMultiOption(opt)}
+                  className={`w-full text-left p-4 rounded-2xl border-2 flex items-center gap-3.5 transition-all cursor-pointer disabled:cursor-default ${optionClass}`}
+                >
+                  <span
+                    className={`w-8 h-8 rounded-xl flex items-center justify-center text-sm font-mono-num font-bold shrink-0 ${
+                      selected
+                        ? 'bg-blue-600 text-white'
+                        : 'bg-white border border-slate-200 text-slate-600'
+                    }`}
+                  >
+                    {selected ? '✓' : letter}
+                  </span>
+                  <span className="text-base leading-snug">{opt}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {currentQuestion.type === 'selfcheck' && (
+          <div className="space-y-4">
+            <div className="space-y-1.5">
+              <label className="block text-xs font-bold text-slate-500">
+                先在心裡作答或於下方練習區寫下你的造句／算式／想法：
+              </label>
+              <textarea
+                rows={3}
+                value={selfDrafts[currentQuestion.id] ?? ''}
+                disabled={mode !== 'mock' && isCurrentChecked}
+                onChange={(e) =>
+                  setSelfDrafts((prev) => ({
+                    ...prev,
+                    [currentQuestion.id]: e.target.value,
+                  }))
+                }
+                placeholder="輸入你的造詞、造句或計算過程（選填，方便對照參考答案）..."
+                className="w-full px-4 py-3 rounded-2xl border-2 border-[#E7E2D8] focus:border-blue-600 focus:outline-none text-sm text-slate-900 bg-[#FAF8F4]/50"
+              />
+            </div>
+
+            {!revealedSelfIds.has(currentQuestion.id) && !isCurrentChecked ? (
+              <button
+                type="button"
+                onClick={() =>
+                  setRevealedSelfIds((prev) => new Set([...prev, currentQuestion.id]))
+                }
+                className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold cursor-pointer"
+              >
+                核對官方參考解答
+              </button>
+            ) : (
+              !isCurrentChecked && (
+                <div className="animate-pop-in p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-3">
+                  <div className="text-sm text-slate-800 space-y-1">
+                    <p className="font-extrabold text-indigo-900">參考解答：</p>
+                    <p className="font-bold whitespace-pre-line">{currentQuestion.answer}</p>
+                    <p className="text-xs text-slate-600 pt-1">
+                      <strong>重點說明：</strong>
+                      {currentQuestion.explanation}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-2.5 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => handleSelfGrade(true)}
+                      className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-bold text-xs cursor-pointer ${
+                        currentAnswer === SELF_PASS_TOKEN
+                          ? 'bg-emerald-700 text-white ring-2 ring-emerald-400'
+                          : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                      }`}
+                    >
+                      <CheckCircle2 className="w-4 h-4" />
+                      我寫對／會了
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleSelfGrade(false)}
+                      className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-bold text-xs cursor-pointer ${
+                        currentAnswer === SELF_FAIL_TOKEN
+                          ? 'bg-rose-700 text-white ring-2 ring-rose-400'
+                          : 'bg-rose-600 hover:bg-rose-700 text-white'
+                      }`}
+                    >
+                      <XCircle className="w-4 h-4" />
+                      還不熟，收入錯題本
+                    </button>
+                  </div>
+                </div>
+              )
+            )}
+          </div>
+        )}
+
         {/* Instant Practice Feedback */}
         {mode !== 'mock' && isCurrentChecked && (
           <div
@@ -1163,14 +1397,20 @@ export const QuizPage: React.FC<QuizPageProps> = ({
               </button>
             )
           ) : !isCurrentChecked ? (
-            <button
-              type="button"
-              disabled={!currentAnswer.trim()}
-              onClick={handleSubmitCurrentPractice}
-              className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-40 text-white text-sm font-bold cursor-pointer"
-            >
-              送出對答案
-            </button>
+            currentQuestion.type === 'selfcheck' ? (
+              <span className="text-xs font-semibold text-slate-400">
+                請先核對上方解答並點選自評結果
+              </span>
+            ) : (
+              <button
+                type="button"
+                disabled={!currentAnswer.trim()}
+                onClick={handleSubmitCurrentPractice}
+                className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-40 text-white text-sm font-bold cursor-pointer"
+              >
+                送出對答案
+              </button>
+            )
           ) : (
             <button
               type="button"

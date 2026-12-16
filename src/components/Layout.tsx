@@ -2,6 +2,7 @@ import React from 'react';
 import {
   AlertCircle,
   Award,
+  ClipboardList,
   FileText,
   Flame,
   GraduationCap,
@@ -15,6 +16,7 @@ import { getLevelInfo } from '../utils/gamification';
 
 export type NavTab =
   | 'dashboard'
+  | 'papers'
   | 'quiz'
   | 'mistakes'
   | 'flashcards'
@@ -28,7 +30,14 @@ interface LayoutProps {
 }
 
 export const Layout: React.FC<LayoutProps> = ({ activeTab, onSelectTab, children }) => {
-  const { state, activeMistakeCount, hasUnpublishedChanges } = useStudy();
+  const {
+    state,
+    activeProfileId,
+    profiles,
+    switchProfile,
+    activeMistakeCount,
+    hasUnpublishedChanges,
+  } = useStudy();
   const levelInfo = getLevelInfo(state.xp);
 
   const navItems: {
@@ -46,8 +55,14 @@ export const Layout: React.FC<LayoutProps> = ({ activeTab, onSelectTab, children
       icon: <LayoutDashboard className="w-5 h-5" />,
     },
     {
+      id: 'papers',
+      label: '24份考卷全刷',
+      shortLabel: '考卷',
+      icon: <ClipboardList className="w-5 h-5" />,
+    },
+    {
       id: 'quiz',
-      label: '測驗與模擬考',
+      label: '自由測驗／模擬考',
       shortLabel: '測驗',
       icon: <FileText className="w-5 h-5" />,
     },
@@ -95,8 +110,29 @@ export const Layout: React.FC<LayoutProps> = ({ activeTab, onSelectTab, children
           </div>
         </div>
 
+        {/* Profile Switcher: 安博 / 安筑 */}
+        <div className="mx-4 mt-4 p-1 rounded-xl bg-[#FAF8F4] border border-[#E7E2D8] grid grid-cols-2 gap-1">
+          {profiles.map((p) => {
+            const active = activeProfileId === p.id;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => switchProfile(p.id)}
+                className={`py-1.5 px-2 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${
+                  active
+                    ? 'bg-slate-900 text-white shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                {p.name}
+              </button>
+            );
+          })}
+        </div>
+
         {/* Gamification Mini Card */}
-        <div className="mx-4 mt-4 p-3.5 rounded-2xl bg-[#FAF8F4] border border-[#E7E2D8]">
+        <div className="mx-4 mt-3 p-3.5 rounded-2xl bg-[#FAF8F4] border border-[#E7E2D8]">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
               Lv.{levelInfo.level} {levelInfo.title}
@@ -171,7 +207,7 @@ export const Layout: React.FC<LayoutProps> = ({ activeTab, onSelectTab, children
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex-1 md:pl-64 lg:pl-72 flex flex-col min-h-screen">
+      <div className="flex-1 min-w-0 md:pl-64 lg:pl-72 flex flex-col min-h-screen">
         {/* Mobile Top Header */}
         <header className="no-print md:hidden sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#E7E2D8] px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
@@ -187,14 +223,24 @@ export const Layout: React.FC<LayoutProps> = ({ activeTab, onSelectTab, children
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800 font-mono-num">
+          <div className="flex items-center gap-1.5">
+            <div className="inline-flex p-0.5 rounded-lg bg-[#FAF8F4] border border-[#E7E2D8]">
+              {profiles.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => switchProfile(p.id)}
+                  className={`px-2 py-1 rounded-md text-[11px] font-extrabold cursor-pointer ${
+                    activeProfileId === p.id ? 'bg-slate-900 text-white' : 'text-slate-500'
+                  }`}
+                >
+                  {p.name}
+                </button>
+              ))}
+            </div>
+            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800 font-mono-num">
               <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
               {state.stars}
-            </span>
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-orange-50 border border-orange-200 text-xs font-bold text-orange-700 font-mono-num">
-              <Flame className="w-3.5 h-3.5 text-orange-500 fill-orange-400" />
-              {state.dailyStreak}
             </span>
           </div>
         </header>
@@ -213,7 +259,7 @@ export const Layout: React.FC<LayoutProps> = ({ activeTab, onSelectTab, children
               key={item.id}
               type="button"
               onClick={() => onSelectTab(item.id)}
-              className={`relative flex flex-col items-center justify-center px-2 py-1 rounded-xl min-w-[52px] transition-colors ${
+              className={`relative flex-1 min-w-0 flex flex-col items-center justify-center px-1 py-1 rounded-xl transition-colors ${
                 isActive ? 'text-blue-600 font-bold' : 'text-slate-500'
               }`}
             >

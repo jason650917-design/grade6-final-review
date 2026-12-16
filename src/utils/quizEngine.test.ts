@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
+  SELF_FAIL_TOKEN,
+  SELF_PASS_TOKEN,
   calculateQuizRewards,
   checkAnswer,
+  encodeMultiSelection,
   normalizeAnswer,
   selectQuestions,
 } from './quizEngine';
@@ -63,6 +66,44 @@ describe('quizEngine', () => {
     expect(checkAnswer(sampleFill, '78.5平方公分')).toBe(true);
     expect(checkAnswer(sampleFill, '31.4')).toBe(false);
     expect(checkAnswer(sampleFill, '')).toBe(false);
+  });
+
+  it('checks multi-choice and selfcheck questions accurately', () => {
+    const sampleMulti: Question = {
+      id: 'qm',
+      subjectId: 'science',
+      unitId: 'sc-u4',
+      type: 'multi',
+      difficulty: 'medium',
+      prompt: '哪些方法可增強電磁鐵磁力？',
+      options: ['增加串聯電池數', '增加線圈圈數', '改放木棒', '電池正負極反接'],
+      answers: ['增加串聯電池數', '增加線圈圈數'],
+      answer: '增加串聯電池數、增加線圈圈數',
+      explanation: '串聯電池與線圈圈數可增強磁力',
+      source: 'builtin',
+    };
+    expect(checkAnswer(sampleMulti, encodeMultiSelection(['增加線圈圈數', '增加串聯電池數']))).toBe(true);
+    expect(checkAnswer(sampleMulti, encodeMultiSelection(['增加串聯電池數']))).toBe(false);
+    expect(
+      checkAnswer(
+        sampleMulti,
+        encodeMultiSelection(['增加串聯電池數', '增加線圈圈數', '改放木棒']),
+      ),
+    ).toBe(false);
+
+    const sampleSelf: Question = {
+      id: 'qs',
+      subjectId: 'chinese',
+      unitId: 'zh-l7',
+      type: 'selfcheck',
+      difficulty: 'medium',
+      prompt: '用「若……就必須……」造句。',
+      answer: '若想要擁有強健身體，就必須養成運動習慣。',
+      explanation: '條件句練習',
+      source: 'builtin',
+    };
+    expect(checkAnswer(sampleSelf, SELF_PASS_TOKEN)).toBe(true);
+    expect(checkAnswer(sampleSelf, SELF_FAIL_TOKEN)).toBe(false);
   });
 
   it('prioritizes weak questions when prioritizeWeak is true', () => {

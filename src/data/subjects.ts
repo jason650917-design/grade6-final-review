@@ -70,16 +70,18 @@ export const BUILTIN_UNITS: Unit[] = [
   // 國語 (翰林六上 第7~12課)
   { id: 'zh-l7', subjectId: 'chinese', title: '第七課：跟著公共藝術去旅行', subtitle: '記敘文・公共藝術與空間美感' },
   { id: 'zh-l8', subjectId: 'chinese', title: '第八課：街頭藝術家', subtitle: '記敘文・堅持夢想與生活觀察' },
-  { id: 'zh-l9', subjectId: 'chinese', title: '第九課：孫翠鳳和歌仔戲', subtitle: '人物傳記・傳統戲曲的創新精神' },
+  { id: 'zh-l9', subjectId: 'chinese', title: '第九課：戲臺上的她與他', subtitle: '人物傳記・歌仔戲與傳統戲曲創新' },
   { id: 'zh-l10', subjectId: 'chinese', title: '第十課：過故人莊', subtitle: '孟浩然五言律詩・田園友情' },
-  { id: 'zh-l11', subjectId: 'chinese', title: '第十一課：走一段海岸', subtitle: '寫景散文・海洋環境關懷' },
+  { id: 'zh-l11', subjectId: 'chinese', title: '第十一課：來一碗溫暖的羹湯', subtitle: '生活散文・溫暖人情與感恩' },
   { id: 'zh-l12', subjectId: 'chinese', title: '第十二課：存根', subtitle: '生活隨筆・語文統整與修辭成語' },
 
-  // 數學 (南一六上 第5~8單元)
+  // 數學 (南一六上 第4~8單元 + 升私中)
+  { id: 'ma-u4', subjectId: 'math', title: '第四單元：圓周長和圓面積', subtitle: '圓周率・圓面積・複合圖形' },
   { id: 'ma-u5', subjectId: 'math', title: '第五單元：比和比值', subtitle: '相等的比・最簡整數比・比例應用' },
   { id: 'ma-u6', subjectId: 'math', title: '第六單元：扇形的弧長和面積', subtitle: '圓心角・幾分之幾圓・複合圖形' },
   { id: 'ma-u7', subjectId: 'math', title: '第七單元：速率', subtitle: '秒速／分速／時速換算・平均速率' },
   { id: 'ma-u8', subjectId: 'math', title: '第八單元：數量關係', subtitle: '間隔與植樹・年齡差・圖形規律' },
+  { id: 'ma-priv', subjectId: 'math', title: '南一版升私中挑戰題', subtitle: '升私中考題（一）～（三）綜合實戰' },
 
   // 自然 (康軒六上 第3~4單元)
   { id: 'sc-u3', subjectId: 'science', title: '第三單元：動物大解密', subtitle: '運動方式與構造・呼吸器官・生態保育' },

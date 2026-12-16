@@ -31,12 +31,23 @@ import {
 } from '../utils/githubSync';
 
 export const STORAGE_KEY = 'g6_review_v1';
+export const ACTIVE_PROFILE_KEY = 'g6_active_profile_v1';
 
-export function createInitialState(): StudyState {
+export interface StudentProfileMeta {
+  id: string;
+  name: string;
+}
+
+export const STUDENT_PROFILES: StudentProfileMeta[] = [
+  { id: 'anbo', name: '安博' },
+  { id: 'anzhu', name: '安筑' },
+];
+
+export function createInitialState(defaultName = '安博'): StudyState {
   const today = getTodayDateString();
   return {
     version: 1,
-    studentName: '小六衝刺王',
+    studentName: defaultName,
     examDate: '2027-01-14',
     dailyGoalQuestions: 15,
     xp: 0,
@@ -58,27 +69,36 @@ export function createInitialState(): StudyState {
     deletedRemoteFlashcardIds: [],
     deletedRemoteUnitIds: [],
     mistakes: {},
+    masteredQuestionIds: [],
     masteredFlashcardIds: [],
     quizHistory: [],
   };
 }
 
-function loadRemoteCache(): ClassContentPayload | null {
-  if (typeof window === 'undefined') return null;
-  try {
-    const raw = window.localStorage.getItem(REMOTE_CACHE_STORAGE_KEY);
-    if (!raw) return null;
-    return normalizeClassContent(JSON.parse(raw));
-  } catch {
-    return null;
-  }
+function getProfileStorageKey(profileId: string): string {
+  return `${STORAGE_KEY}_${profileId}`;
 }
 
-function loadStateFromStorage(): StudyState {
-  const fallback = createInitialState();
+function loadActiveProfileId(): string {
+  if (typeof window === 'undefined') return 'anbo';
+  try {
+    const saved = window.localStorage.getItem(ACTIVE_PROFILE_KEY);
+    if (saved && STUDENT_PROFILES.some((p) => p.id === saved)) return saved;
+  } catch {
+    // ignore
+  }
+  return 'anbo';
+}
+
+function loadStateFromStorage(profileId = loadActiveProfileId()): StudyState {
+  const profileName = STUDENT_PROFILES.find((p) => p.id === profileId)?.name ?? '安博';
+  const fallback = createInitialState(profileName);
   if (typeof window === 'undefined') return fallback;
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    let raw = window.localStorage.getItem(getProfileStorageKey(profileId));
+    if (!raw && profileId === 'anbo') {
+      raw = window.localStorage.getItem(STORAGE_KEY);
+    }
     if (!raw) return fallback;
     const parsed = JSON.parse(raw) as Partial<StudyState>;
     const today = getTodayDateString();
@@ -87,6 +107,10 @@ function loadStateFromStorage(): StudyState {
     return {
       ...fallback,
       ...parsed,
+      studentName:
+        parsed.studentName && parsed.studentName !== '小六衝刺王'
+          ? parsed.studentName
+          : profileName,
       todayDate: today,
       todayAnswered: isSameDay ? (parsed.todayAnswered ?? 0) : 0,
       customPublisherOverrides: parsed.customPublisherOverrides ?? {},
@@ -106,6 +130,9 @@ function loadStateFromStorage(): StudyState {
         ? parsed.deletedRemoteUnitIds
         : [],
       mistakes: parsed.mistakes ?? {},
+      masteredQuestionIds: Array.isArray(parsed.masteredQuestionIds)
+        ? parsed.masteredQuestionIds
+        : [],
       masteredFlashcardIds: Array.isArray(parsed.masteredFlashcardIds)
         ? parsed.masteredFlashcardIds
         : [],
@@ -114,6 +141,17 @@ function loadStateFromStorage(): StudyState {
     };
   } catch {
     return fallback;
+  }
+}
+
+function loadRemoteCache(): ClassContentPayload | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(REMOTE_CACHE_STORAGE_KEY);
+    if (!raw) return null;
+    return normalizeClassContent(JSON.parse(raw));
+  } catch {
+    return null;
   }
 }
 
@@ -136,6 +174,10 @@ export interface WeakUnitSuggestion {
 
 interface StudyContextValue {
   state: StudyState;
+  activeProfileId: string;
+  profiles: StudentProfileMeta[];
+  switchProfile: (profileId: string) => void;
+  masteredQuestionSet: Set<string>;
   subjectsWithOverrides: SubjectMeta[];
   allUnits: Unit[];
   allQuestions: Question[];
@@ -196,7 +238,8 @@ interface StudyContextValue {
 const StudyContext = createContext<StudyContextValue | null>(null);
 
 export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [state, setState] = useState<StudyState>(loadStateFromStorage);
+  const [activeProfileId, setActiveProfileId] = useState<string>(loadActiveProfileId);
+  const [state, setState] = useState<StudyState>(() => loadStateFromStorage(loadActiveProfileId()));
   const [remoteContent, setRemoteContent] = useState<ClassContentPayload | null>(loadRemoteCache);
   const [syncStatus, setSyncStatus] = useState<'idle' | 'syncing' | 'synced' | 'error'>('idle');
   const [lastSyncedAt, setLastSyncedAt] = useState<number | null>(null);
@@ -204,11 +247,12 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      window.localStorage.setItem(ACTIVE_PROFILE_KEY, activeProfileId);
+      window.localStorage.setItem(getProfileStorageKey(activeProfileId), JSON.stringify(state));
     } catch {
       // Ignore storage quota errors gracefully
     }
-  }, [state]);
+  }, [state, activeProfileId]);
 
   const dismissToast = useCallback((id: string) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
@@ -325,6 +369,11 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         };
       }
 
+      const nextMasteredQuestions =
+        isCorrect && !prev.masteredQuestionIds.includes(questionId)
+          ? [...prev.masteredQuestionIds, questionId]
+          : prev.masteredQuestionIds;
+
       return {
         ...prev,
         todayDate: today,
@@ -332,6 +381,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         totalAnswered: prev.totalAnswered + 1,
         totalCorrect: prev.totalCorrect + (isCorrect ? 1 : 0),
         mistakes: nextMistakes,
+        masteredQuestionIds: nextMasteredQuestions,
       };
     });
   }, []);
@@ -675,8 +725,10 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, []);
 
   const resetAllData = useCallback(() => {
-    setState(createInitialState());
-  }, []);
+    const profileName =
+      STUDENT_PROFILES.find((p) => p.id === activeProfileId)?.name ?? '安博';
+    setState(createInitialState(profileName));
+  }, [activeProfileId]);
 
   const merged = useMemo(
     () => mergeClassContent(remoteContent, state),
@@ -810,8 +862,32 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     return bestCandidate;
   }, [activeQuestions, state.mistakes, state.quizHistory, allUnits, subjectsWithOverrides]);
 
+  const switchProfile = useCallback(
+    (nextProfileId: string) => {
+      if (nextProfileId === activeProfileId) return;
+      const nextState = loadStateFromStorage(nextProfileId);
+      prevUnlockedRef.current = new Set(nextState.unlockedBadges);
+      prevLevelRef.current = getLevelInfo(nextState.xp).level;
+      setActiveProfileId(nextProfileId);
+      setState(nextState);
+      const profileName =
+        STUDENT_PROFILES.find((p) => p.id === nextProfileId)?.name ?? nextState.studentName;
+      pushInfoToast(`已切換至「${profileName}」`, '各自獨立記錄刷題進度與錯題本。');
+    },
+    [activeProfileId, pushInfoToast],
+  );
+
+  const masteredQuestionSet = useMemo(
+    () => new Set(state.masteredQuestionIds),
+    [state.masteredQuestionIds],
+  );
+
   const value: StudyContextValue = {
     state,
+    activeProfileId,
+    profiles: STUDENT_PROFILES,
+    switchProfile,
+    masteredQuestionSet,
     subjectsWithOverrides,
     allUnits,
     allQuestions,

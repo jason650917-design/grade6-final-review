@@ -5,14 +5,29 @@ import { MATH_FLASHCARDS, MATH_QUESTIONS } from './math';
 import { SCIENCE_FLASHCARDS, SCIENCE_QUESTIONS } from './science';
 import { SOCIAL_FLASHCARDS, SOCIAL_QUESTIONS } from './social';
 import { ENGLISH_FLASHCARDS, ENGLISH_QUESTIONS } from './english';
-import { Flashcard, Question } from '../types/study';
+import paperManifestJson from './papers/manifest.json';
+import paperChineseJson from './papers/chinese.json';
+import paperMathJson from './papers/math.json';
+import paperScienceJson from './papers/science.json';
+import paperSocialJson from './papers/social.json';
+import { ExamPaper, Flashcard, Question } from '../types/study';
+
+export const EXAM_PAPERS: ExamPaper[] = paperManifestJson as ExamPaper[];
+
+export const PAPER_QUESTIONS: Question[] = [
+  ...(paperChineseJson as Question[]),
+  ...(paperMathJson as Question[]),
+  ...(paperScienceJson as Question[]),
+  ...(paperSocialJson as Question[]),
+];
 
 export const BUILTIN_QUESTIONS: Question[] = [
+  ...PAPER_QUESTIONS,
+  ...ENGLISH_QUESTIONS,
   ...CHINESE_QUESTIONS,
   ...MATH_QUESTIONS,
   ...SCIENCE_QUESTIONS,
   ...SOCIAL_QUESTIONS,
-  ...ENGLISH_QUESTIONS,
 ];
 
 export const BUILTIN_FLASHCARDS: Flashcard[] = [

@@ -3,8 +3,16 @@ import {
   BUILTIN_FLASHCARDS,
   BUILTIN_QUESTIONS,
   BUILTIN_UNITS,
+  EXAM_PAPERS,
+  PAPER_QUESTIONS,
   SUBJECTS,
 } from './index';
+
+const FIGURE_FILES = new Set(
+  Object.keys(import.meta.glob('../../public/figures/*.png')).map((p) =>
+    p.replace(/^.*\//, ''),
+  ),
+);
 
 describe('seedValidation', () => {
   it('has all 5 subjects with exact requested publishers', () => {
@@ -18,10 +26,22 @@ describe('seedValidation', () => {
     });
   });
 
-  it('contains >= 20 questions and >= 12 flashcards per subject with unique IDs', () => {
+  it('validates all 24 exam papers and all built-in questions & figures', () => {
+    expect(EXAM_PAPERS).toHaveLength(24);
+    expect(PAPER_QUESTIONS.length).toBeGreaterThanOrEqual(700);
+
+    const paperIds = new Set(EXAM_PAPERS.map((p) => p.id));
+    expect(paperIds.size).toBe(24);
+
     const qIds = new Set<string>();
     const fcIds = new Set<string>();
     const unitIds = new Set(BUILTIN_UNITS.map((u) => u.id));
+
+    for (const paper of EXAM_PAPERS) {
+      const qs = PAPER_QUESTIONS.filter((q) => q.paperId === paper.id);
+      expect(qs.length).toBe(paper.questionCount);
+      expect(qs.length).toBeGreaterThan(0);
+    }
 
     for (const q of BUILTIN_QUESTIONS) {
       expect(qIds.has(q.id)).toBe(false);
@@ -29,13 +49,25 @@ describe('seedValidation', () => {
       expect(unitIds.has(q.unitId)).toBe(true);
       expect(q.prompt.trim().length).toBeGreaterThan(0);
       expect(q.explanation.trim().length).toBeGreaterThan(0);
-      expect(q.answer.trim().length).toBeGreaterThan(0);
 
       if (q.type === 'single') {
-        expect(q.options?.length).toBeGreaterThanOrEqual(4);
+        expect(q.options?.length).toBeGreaterThanOrEqual(2);
         expect(q.options).toContain(q.answer);
+      } else if (q.type === 'multi') {
+        expect(q.options?.length).toBeGreaterThanOrEqual(2);
+        expect(q.answers?.length).toBeGreaterThanOrEqual(1);
+        for (const ans of q.answers ?? []) {
+          expect(q.options).toContain(ans);
+        }
       } else if (q.type === 'boolean') {
         expect(['O', 'X']).toContain(q.answer);
+      } else {
+        expect(q.answer.trim().length).toBeGreaterThan(0);
+      }
+
+      if (q.imageUrl) {
+        const filename = q.imageUrl.replace(/^.*\//, '');
+        expect(FIGURE_FILES.has(filename)).toBe(true);
       }
     }
 

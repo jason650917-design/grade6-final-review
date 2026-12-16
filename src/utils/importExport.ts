@@ -17,7 +17,7 @@ const CSV_HEADERS = [
 ] as const;
 
 const VALID_SUBJECTS: Set<string> = new Set(['chinese', 'math', 'science', 'social', 'english']);
-const VALID_TYPES: Set<string> = new Set(['single', 'boolean', 'fill']);
+const VALID_TYPES: Set<string> = new Set(['single', 'boolean', 'multi', 'fill', 'selfcheck']);
 const VALID_DIFFICULTIES: Set<string> = new Set(['easy', 'medium', 'hard']);
 
 function escapeCsvCell(value: string): string {

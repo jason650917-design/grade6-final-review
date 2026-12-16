@@ -1,5 +1,5 @@
 export type SubjectId = 'chinese' | 'math' | 'science' | 'social' | 'english';
-export type QuestionType = 'single' | 'boolean' | 'fill';
+export type QuestionType = 'single' | 'boolean' | 'multi' | 'fill' | 'selfcheck';
 export type Difficulty = 'easy' | 'medium' | 'hard';
 
 export interface Unit {
@@ -26,16 +26,31 @@ export interface Question {
   id: string;
   subjectId: SubjectId;
   unitId: string;
+  paperId?: string;
+  paperQuestionNo?: string;
+  section?: string;
   type: QuestionType;
   difficulty: Difficulty;
+  passage?: string;
+  imageUrl?: string;
   prompt: string;
   options?: string[];
   answer: string;
+  answers?: string[];
   acceptedAnswers?: string[];
   explanation: string;
   hint?: string;
   source: 'builtin' | 'custom';
   createdAt?: number;
+}
+
+export interface ExamPaper {
+  id: string;
+  subjectId: SubjectId;
+  title: string;
+  category: string;
+  rangeLabel: string;
+  questionCount: number;
 }
 
 export interface Flashcard {
@@ -136,6 +151,7 @@ export interface StudyState {
   deletedRemoteFlashcardIds: string[];
   deletedRemoteUnitIds: string[];
   mistakes: Record<string, MistakeRecord>;
+  masteredQuestionIds: string[];
   masteredFlashcardIds: string[];
   quizHistory: QuizAttempt[];
 }
@@ -145,6 +161,9 @@ export interface QuizLaunchConfig {
   subjectId: SubjectId | 'all';
   unitIds?: string[];
   customQuestionIds?: string[];
+  paperId?: string;
+  paperTitle?: string;
+  preserveOrder?: boolean;
   autoStart?: boolean;
 }
 

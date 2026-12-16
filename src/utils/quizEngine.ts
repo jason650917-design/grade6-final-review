@@ -23,9 +23,51 @@ function normalizeBooleanAnswer(input: string): string {
   return norm;
 }
 
+export const MULTI_DELIM = '|||';
+export const SELF_PASS_TOKEN = '__SELF_PASS__';
+export const SELF_FAIL_TOKEN = '__SELF_FAIL__';
+
+export function parseMultiSelection(userAnswer: string): string[] {
+  if (!userAnswer || !userAnswer.trim()) return [];
+  const trimmed = userAnswer.trim();
+  if (trimmed.startsWith('[')) {
+    try {
+      const parsed = JSON.parse(trimmed);
+      if (Array.isArray(parsed)) return parsed.map(String);
+    } catch {
+      // fall back to delimiter split
+    }
+  }
+  return trimmed
+    .split(MULTI_DELIM)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+export function encodeMultiSelection(items: string[]): string {
+  return items.join(MULTI_DELIM);
+}
+
 /** Check whether userAnswer matches the question's answer or acceptedAnswers. */
 export function checkAnswer(question: Question, userAnswer: string): boolean {
   if (!userAnswer || !userAnswer.trim()) return false;
+
+  if (question.type === 'selfcheck') {
+    return userAnswer.trim() === SELF_PASS_TOKEN;
+  }
+
+  if (question.type === 'multi') {
+    const expected = (question.answers ?? []).map((s) => normalizeAnswer(s)).filter(Boolean);
+    if (expected.length === 0) return false;
+    const selected = parseMultiSelection(userAnswer).map((s) => normalizeAnswer(s));
+    const expectedSet = new Set(expected);
+    const selectedSet = new Set(selected);
+    if (expectedSet.size !== selectedSet.size) return false;
+    for (const item of expectedSet) {
+      if (!selectedSet.has(item)) return false;
+    }
+    return true;
+  }
 
   if (question.type === 'boolean') {
     return normalizeBooleanAnswer(userAnswer) === normalizeBooleanAnswer(question.answer);
@@ -60,6 +102,7 @@ export interface SelectQuestionsOptions {
   count: number; // <= 0 means all matching
   mistakes?: Record<string, MistakeRecord>;
   prioritizeWeak?: boolean;
+  preserveOrder?: boolean;
 }
 
 /** Filter and select questions for a quiz session. */
@@ -71,7 +114,9 @@ export function selectQuestions(pool: Question[], opts: SelectQuestionsOptions):
     return true;
   });
 
-  if (opts.prioritizeWeak && opts.mistakes) {
+  if (opts.preserveOrder) {
+    // Keep original order
+  } else if (opts.prioritizeWeak && opts.mistakes) {
     const mistakes = opts.mistakes;
     const activeWeak: Question[] = [];
     const others: Question[] = [];

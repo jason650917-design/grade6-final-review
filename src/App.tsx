@@ -4,6 +4,7 @@ import { StudyProvider, useStudy } from './context/StudyContext';
 import { Layout, NavTab } from './components/Layout';
 import { BadgeToastContainer } from './components/BadgeToast';
 import { DashboardPage } from './pages/DashboardPage';
+import { PapersPage } from './pages/PapersPage';
 import { QuizPage } from './pages/QuizPage';
 import { MistakePage } from './pages/MistakePage';
 import { FlashcardPage } from './pages/FlashcardPage';
@@ -103,8 +104,10 @@ export const App: React.FC = () => {
             onStartQuiz={handleStartQuiz}
             onOpenFlashcards={handleOpenFlashcards}
             onOpenMistakes={() => setActiveTab('mistakes')}
+            onOpenPapers={() => setActiveTab('papers')}
           />
         )}
+        {activeTab === 'papers' && <PapersPage onStartQuiz={handleStartQuiz} />}
         {activeTab === 'quiz' && (
           <QuizPage
             launchConfig={quizLaunchConfig}

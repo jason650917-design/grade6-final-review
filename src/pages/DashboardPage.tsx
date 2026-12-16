@@ -4,6 +4,7 @@ import {
   ArrowRight,
   Calendar,
   CheckCircle2,
+  ClipboardList,
   Clock,
   Cloud,
   Edit3,
@@ -15,6 +16,7 @@ import {
   Target,
   TrendingUp,
 } from 'lucide-react';
+import { EXAM_PAPERS, PAPER_QUESTIONS } from '../data';
 import { useStudy } from '../context/StudyContext';
 import { FlashcardLaunchConfig, QuizLaunchConfig } from '../types/study';
 import { getDaysUntilExam } from '../utils/gamification';
@@ -24,15 +26,18 @@ interface DashboardPageProps {
   onStartQuiz: (config: QuizLaunchConfig) => void;
   onOpenFlashcards: (config: FlashcardLaunchConfig) => void;
   onOpenMistakes: () => void;
+  onOpenPapers: () => void;
 }
 
 export const DashboardPage: React.FC<DashboardPageProps> = ({
   onStartQuiz,
   onOpenFlashcards,
   onOpenMistakes,
+  onOpenPapers,
 }) => {
   const {
     state,
+    masteredQuestionSet,
     subjectStats,
     weakestUnit,
     activeMistakeCount,
@@ -42,6 +47,14 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
     refreshRemoteContent,
     updateProfile,
   } = useStudy();
+
+  const masteredPaperCount = PAPER_QUESTIONS.filter((q) =>
+    masteredQuestionSet.has(q.id),
+  ).length;
+  const paperPct =
+    PAPER_QUESTIONS.length > 0
+      ? Math.round((masteredPaperCount / PAPER_QUESTIONS.length) * 100)
+      : 0;
 
   const [editingProfile, setEditingProfile] = useState(false);
   const [nameInput, setNameInput] = useState(state.studentName);
@@ -241,6 +254,45 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             </div>
           </form>
         )}
+      </section>
+
+      {/* 24-Paper Full Practice Highlight Card */}
+      <section className="bg-white rounded-3xl border-2 border-blue-200 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1.5 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-xs font-extrabold">
+              <ClipboardList className="w-3.5 h-3.5" />
+              全卷收錄・一題不漏
+            </span>
+            <span className="text-xs font-mono-num font-bold text-slate-500">
+              {EXAM_PAPERS.length} 份考卷・共 {PAPER_QUESTIONS.length} 題
+            </span>
+          </div>
+          <h3 className="text-lg font-extrabold text-slate-900">
+            安博安筑雲端期末考卷全刷專區
+          </h3>
+          <p className="text-xs text-slate-600">
+            依原考卷順序逐題作答，包含國語 8 份、數學 10 份（含升私中）、自然 4 份、社會 2 份。{state.studentName} 目前已完成{' '}
+            <strong className="font-mono-num text-blue-700">
+              {masteredPaperCount} / {PAPER_QUESTIONS.length} 題 ({paperPct}%)
+            </strong>
+            。
+          </p>
+          <div className="h-2 bg-slate-100 rounded-full overflow-hidden max-w-md pt-0">
+            <div
+              className="h-full bg-blue-600 rounded-full transition-all duration-500"
+              style={{ width: `${paperPct}%` }}
+            />
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={onOpenPapers}
+          className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm shadow-md shadow-blue-600/20 cursor-pointer transition-all"
+        >
+          進入考卷全刷
+          <ArrowRight className="w-4 h-4" />
+        </button>
       </section>
 
       {/* Weakness & Mistake Action Callout */}

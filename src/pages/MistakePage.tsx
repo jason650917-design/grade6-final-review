@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { useStudy } from '../context/StudyContext';
 import { QuizLaunchConfig, SubjectId } from '../types/study';
+import { SELF_FAIL_TOKEN, SELF_PASS_TOKEN, parseMultiSelection } from '../utils/quizEngine';
 
 interface MistakePageProps {
   onStartMistakeDrill: (config: QuizLaunchConfig) => void;
@@ -243,13 +244,38 @@ export const MistakePage: React.FC<MistakePageProps> = ({ onStartMistakeDrill })
                   </button>
                 </div>
 
+                {question.passage && (
+                  <div className="p-3.5 rounded-xl bg-[#FAF8F4] border-l-4 border-amber-400 text-xs text-slate-700 whitespace-pre-line leading-relaxed">
+                    {question.passage}
+                  </div>
+                )}
+
+                {question.imageUrl && (
+                  <div className="p-2.5 rounded-xl bg-white border border-[#E7E2D8] inline-block">
+                    <img
+                      src={question.imageUrl}
+                      alt="錯題附圖"
+                      className="max-h-52 object-contain"
+                    />
+                  </div>
+                )}
+
                 <p className="font-bold text-slate-900 text-base whitespace-pre-line leading-relaxed">
                   {question.prompt}
                 </p>
 
                 <div className="flex flex-wrap gap-4 text-xs">
                   <span className="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 font-bold">
-                    上次誤答：<span className="line-through">{record.lastUserAnswer || '（未作答）'}</span>
+                    上次誤答：
+                    <span className="line-through">
+                      {record.lastUserAnswer === SELF_FAIL_TOKEN
+                        ? '手寫自評：待加強'
+                        : record.lastUserAnswer === SELF_PASS_TOKEN
+                          ? '手寫自評：已學會'
+                          : question.type === 'multi' && record.lastUserAnswer
+                            ? parseMultiSelection(record.lastUserAnswer).join('、')
+                            : record.lastUserAnswer || '（未作答）'}
+                    </span>
                   </span>
                   <span className="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 font-bold">
                     正確答案：{question.answer}
