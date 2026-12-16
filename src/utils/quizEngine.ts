@@ -1,0 +1,136 @@
+import { MistakeRecord, Question, QuestionType, SubjectId } from '../types/study';
+
+/** Convert full-width ASCII characters & full-width space to half-width. */
+export function toHalfWidth(str: string): string {
+  return str
+    .replace(/\u3000/g, ' ')
+    .replace(/[\uFF01-\uFF5E]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0));
+}
+
+/** Normalize an answer string for forgiving comparison (whitespace, full-width, casing). */
+export function normalizeAnswer(input: string): string {
+  return toHalfWidth(input).trim().replace(/\s+/g, ' ').toLowerCase();
+}
+
+function normalizeBooleanAnswer(input: string): string {
+  const norm = normalizeAnswer(input);
+  if (norm === 'o' || norm === '對' || norm === '正確' || norm === 'true' || norm === '是') {
+    return 'o';
+  }
+  if (norm === 'x' || norm === '錯' || norm === '錯誤' || norm === 'false' || norm === '否') {
+    return 'x';
+  }
+  return norm;
+}
+
+/** Check whether userAnswer matches the question's answer or acceptedAnswers. */
+export function checkAnswer(question: Question, userAnswer: string): boolean {
+  if (!userAnswer || !userAnswer.trim()) return false;
+
+  if (question.type === 'boolean') {
+    return normalizeBooleanAnswer(userAnswer) === normalizeBooleanAnswer(question.answer);
+  }
+
+  const normalizedUser = normalizeAnswer(userAnswer);
+  if (normalizedUser === normalizeAnswer(question.answer)) {
+    return true;
+  }
+
+  if (question.type === 'fill' && question.acceptedAnswers && question.acceptedAnswers.length > 0) {
+    return question.acceptedAnswers.some((accepted) => normalizeAnswer(accepted) === normalizedUser);
+  }
+
+  return false;
+}
+
+/** Fisher-Yates shuffle returning a new array. */
+export function shuffleArray<T>(items: T[]): T[] {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+export interface SelectQuestionsOptions {
+  subjectId: SubjectId | 'all';
+  unitIds?: string[];
+  types?: QuestionType[];
+  count: number; // <= 0 means all matching
+  mistakes?: Record<string, MistakeRecord>;
+  prioritizeWeak?: boolean;
+}
+
+/** Filter and select questions for a quiz session. */
+export function selectQuestions(pool: Question[], opts: SelectQuestionsOptions): Question[] {
+  let filtered = pool.filter((q) => {
+    if (opts.subjectId !== 'all' && q.subjectId !== opts.subjectId) return false;
+    if (opts.unitIds && opts.unitIds.length > 0 && !opts.unitIds.includes(q.unitId)) return false;
+    if (opts.types && opts.types.length > 0 && !opts.types.includes(q.type)) return false;
+    return true;
+  });
+
+  if (opts.prioritizeWeak && opts.mistakes) {
+    const mistakes = opts.mistakes;
+    const activeWeak: Question[] = [];
+    const others: Question[] = [];
+    for (const q of filtered) {
+      const m = mistakes[q.id];
+      if (m && !m.mastered) {
+        activeWeak.push(q);
+      } else {
+        others.push(q);
+      }
+    }
+    filtered = [...shuffleArray(activeWeak), ...shuffleArray(others)];
+  } else {
+    filtered = shuffleArray(filtered);
+  }
+
+  if (opts.count > 0) {
+    return filtered.slice(0, opts.count);
+  }
+  return filtered;
+}
+
+export interface QuizRewardParams {
+  mode: 'practice' | 'mock' | 'mistake';
+  totalQuestions: number;
+  correctCount: number;
+  maxCombo: number;
+}
+
+/** Compute score (0-100), earned XP, and earned stars for a completed quiz. */
+export function calculateQuizRewards(params: QuizRewardParams): {
+  score: number;
+  earnedXp: number;
+  earnedStars: number;
+} {
+  const { mode, totalQuestions, correctCount, maxCombo } = params;
+  if (totalQuestions <= 0) {
+    return { score: 0, earnedXp: 0, earnedStars: 0 };
+  }
+
+  const score = Math.round((correctCount / totalQuestions) * 100);
+  const baseXp = correctCount * 10;
+  const comboXp = Math.floor(maxCombo / 3) * 15;
+  const mockBonusXp = mode === 'mock' ? 25 : 0;
+  const perfectBonusXp = score === 100 && totalQuestions >= 5 ? 30 : 0;
+  const mistakeBonusXp = mode === 'mistake' ? correctCount * 5 : 0;
+
+  const earnedXp = baseXp + comboXp + mockBonusXp + perfectBonusXp + mistakeBonusXp;
+
+  let earnedStars = 0;
+  if (score >= 90) earnedStars = 3;
+  else if (score >= 75) earnedStars = 2;
+  else if (score >= 50) earnedStars = 1;
+
+  if (mode === 'mock' && score === 100 && totalQuestions >= 5) {
+    earnedStars += 1;
+  } else if (mode === 'mistake' && correctCount >= 3) {
+    earnedStars += 1;
+  }
+
+  return { score, earnedXp, earnedStars };
+}
