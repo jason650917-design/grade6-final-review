@@ -28,7 +28,7 @@ interface LayoutProps {
 }
 
 export const Layout: React.FC<LayoutProps> = ({ activeTab, onSelectTab, children }) => {
-  const { state, activeMistakeCount } = useStudy();
+  const { state, activeMistakeCount, hasUnpublishedChanges } = useStudy();
   const levelInfo = getLevelInfo(state.xp);
 
   const navItems: {
@@ -37,6 +37,7 @@ export const Layout: React.FC<LayoutProps> = ({ activeTab, onSelectTab, children
     shortLabel: string;
     icon: React.ReactNode;
     badge?: number;
+    dot?: boolean;
   }[] = [
     {
       id: 'dashboard',
@@ -71,9 +72,10 @@ export const Layout: React.FC<LayoutProps> = ({ activeTab, onSelectTab, children
     },
     {
       id: 'manage',
-      label: '家長題庫管理',
+      label: '老師題庫管理',
       shortLabel: '管理',
       icon: <Settings2 className="w-5 h-5" />,
+      dot: hasUnpublishedChanges,
     },
   ];
 
@@ -150,6 +152,12 @@ export const Layout: React.FC<LayoutProps> = ({ activeTab, onSelectTab, children
                     {item.badge}
                   </span>
                 )}
+                {item.dot && (
+                  <span
+                    className="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"
+                    title="有尚未發佈給全班的草稿"
+                  />
+                )}
               </button>
             );
           })}
@@ -215,6 +223,9 @@ export const Layout: React.FC<LayoutProps> = ({ activeTab, onSelectTab, children
                   <span className="absolute -top-1.5 -right-2.5 px-1 min-w-[16px] h-4 flex items-center justify-center rounded-full bg-rose-500 text-white text-[10px] font-bold font-mono-num">
                     {item.badge}
                   </span>
+                )}
+                {item.dot && (
+                  <span className="absolute -top-1 -right-1.5 w-2.5 h-2.5 rounded-full bg-amber-400 border border-white" />
                 )}
               </div>
               <span className="text-[10px] mt-0.5">{item.shortLabel}</span>

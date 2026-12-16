@@ -5,10 +5,12 @@ import {
   Calendar,
   CheckCircle2,
   Clock,
+  Cloud,
   Edit3,
   FileText,
   Layers,
   Play,
+  RefreshCw,
   Sparkles,
   Target,
   TrendingUp,
@@ -35,6 +37,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
     weakestUnit,
     activeMistakeCount,
     subjectsWithOverrides,
+    syncStatus,
+    remoteContent,
+    refreshRemoteContent,
     updateProfile,
   } = useStudy();
 
@@ -90,6 +95,23 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               >
                 <Edit3 className="w-3 h-3" />
                 設定名稱與考試日
+              </button>
+              <button
+                type="button"
+                onClick={() => void refreshRemoteContent(true)}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/25 text-xs text-emerald-200 transition-colors cursor-pointer"
+                title="從雲端拉取老師最新發佈的題庫與閃卡"
+              >
+                {syncStatus === 'syncing' ? (
+                  <RefreshCw className="w-3 h-3 animate-spin" />
+                ) : (
+                  <Cloud className="w-3 h-3" />
+                )}
+                {syncStatus === 'syncing'
+                  ? '同步中...'
+                  : remoteContent && remoteContent.customQuestions.length > 0
+                    ? `雲端班級題庫 +${remoteContent.customQuestions.length} 題`
+                    : '同步老師題庫'}
               </button>
             </div>
 

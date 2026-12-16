@@ -10,7 +10,7 @@ export const BadgeToastContainer: React.FC = () => {
 
   return (
     <div
-      className="no-print fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50 flex flex-col gap-3 max-w-sm w-[calc(100vw-2rem)] pointer-events-none"
+      className="no-print fixed top-4 right-4 z-[60] flex flex-col gap-3 max-w-sm w-[calc(100vw-2rem)] pointer-events-none"
       aria-live="polite"
     >
       {toasts.map((toast) => (

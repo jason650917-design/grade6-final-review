@@ -7,6 +7,7 @@ import {
   SUBJECTS,
 } from '../data';
 import {
+  ClassContentPayload,
   Flashcard,
   Question,
   QuizAttempt,
@@ -22,6 +23,12 @@ import {
   getTodayDateString,
   updateDailyStreak,
 } from '../utils/gamification';
+import {
+  REMOTE_CACHE_STORAGE_KEY,
+  fetchClassContent,
+  mergeClassContent,
+  normalizeClassContent,
+} from '../utils/githubSync';
 
 export const STORAGE_KEY = 'g6_review_v1';
 
@@ -47,10 +54,24 @@ export function createInitialState(): StudyState {
     customQuestions: [],
     hiddenBuiltinQuestionIds: [],
     customFlashcards: [],
+    deletedRemoteQuestionIds: [],
+    deletedRemoteFlashcardIds: [],
+    deletedRemoteUnitIds: [],
     mistakes: {},
     masteredFlashcardIds: [],
     quizHistory: [],
   };
+}
+
+function loadRemoteCache(): ClassContentPayload | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(REMOTE_CACHE_STORAGE_KEY);
+    if (!raw) return null;
+    return normalizeClassContent(JSON.parse(raw));
+  } catch {
+    return null;
+  }
 }
 
 function loadStateFromStorage(): StudyState {
@@ -75,6 +96,15 @@ function loadStateFromStorage(): StudyState {
         ? parsed.hiddenBuiltinQuestionIds
         : [],
       customFlashcards: Array.isArray(parsed.customFlashcards) ? parsed.customFlashcards : [],
+      deletedRemoteQuestionIds: Array.isArray(parsed.deletedRemoteQuestionIds)
+        ? parsed.deletedRemoteQuestionIds
+        : [],
+      deletedRemoteFlashcardIds: Array.isArray(parsed.deletedRemoteFlashcardIds)
+        ? parsed.deletedRemoteFlashcardIds
+        : [],
+      deletedRemoteUnitIds: Array.isArray(parsed.deletedRemoteUnitIds)
+        ? parsed.deletedRemoteUnitIds
+        : [],
       mistakes: parsed.mistakes ?? {},
       masteredFlashcardIds: Array.isArray(parsed.masteredFlashcardIds)
         ? parsed.masteredFlashcardIds
@@ -114,9 +144,29 @@ interface StudyContextValue {
   activeMistakeCount: number;
   subjectStats: SubjectStat[];
   weakestUnit: WeakUnitSuggestion | null;
+  remoteContent: ClassContentPayload | null;
+  syncStatus: 'idle' | 'syncing' | 'synced' | 'error';
+  lastSyncedAt: number | null;
+  hasUnpublishedChanges: boolean;
+  pendingChangeCount: number;
+  remoteQuestionIds: Set<string>;
+  remoteFlashcardIds: Set<string>;
+  localDraftQuestionIds: Set<string>;
+  localDraftFlashcardIds: Set<string>;
+  mergedClassContent: {
+    customUnits: Unit[];
+    customQuestions: Question[];
+    customFlashcards: Flashcard[];
+    hiddenBuiltinQuestionIds: string[];
+    customPublisherOverrides: Partial<Record<SubjectId, string>>;
+  };
+  effectiveTeacherPinHash: string | undefined;
   toasts: ToastNotification[];
   dismissToast: (id: string) => void;
   pushInfoToast: (title: string, subtitle: string) => void;
+  refreshRemoteContent: (showToast?: boolean) => Promise<void>;
+  markPublishedToCloud: (publishedPayload: ClassContentPayload) => void;
+  updateTeacherPinHash: (hash: string) => void;
   updateProfile: (patch: {
     studentName?: string;
     examDate?: string;
@@ -131,6 +181,10 @@ interface StudyContextValue {
   updateCustomQuestion: (question: Question) => void;
   deleteCustomQuestion: (questionId: string) => void;
   importCustomQuestions: (questions: Question[]) => void;
+  addCustomFlashcard: (flashcard: Omit<Flashcard, 'id' | 'source'>) => void;
+  updateCustomFlashcard: (flashcard: Flashcard) => void;
+  deleteCustomFlashcard: (flashcardId: string) => void;
+  importSharePack: (questions: Question[], flashcards: Flashcard[]) => void;
   toggleHideBuiltinQuestion: (questionId: string) => void;
   addCustomUnit: (unit: Omit<Unit, 'id' | 'isCustom'>) => Unit;
   updatePublisherOverride: (subjectId: SubjectId, publisher: string) => void;
@@ -143,6 +197,9 @@ const StudyContext = createContext<StudyContextValue | null>(null);
 
 export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [state, setState] = useState<StudyState>(loadStateFromStorage);
+  const [remoteContent, setRemoteContent] = useState<ClassContentPayload | null>(loadRemoteCache);
+  const [syncStatus, setSyncStatus] = useState<'idle' | 'syncing' | 'synced' | 'error'>('idle');
+  const [lastSyncedAt, setLastSyncedAt] = useState<number | null>(null);
   const [toasts, setToasts] = useState<ToastNotification[]>([]);
 
   useEffect(() => {
@@ -375,24 +432,103 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     [applyBadgeAndLevelCheck],
   );
 
-  const updateCustomQuestion = useCallback((question: Question) => {
+  const refreshRemoteContent = useCallback(
+    async (showToast = false) => {
+      setSyncStatus('syncing');
+      const fetched = await fetchClassContent();
+      if (fetched) {
+        setRemoteContent(fetched);
+        setSyncStatus('synced');
+        setLastSyncedAt(Date.now());
+        try {
+          window.localStorage.setItem(REMOTE_CACHE_STORAGE_KEY, JSON.stringify(fetched));
+        } catch {
+          // Ignore storage errors
+        }
+        if (showToast) {
+          pushInfoToast(
+            '雲端題庫已同步',
+            `已取得最新班級題庫（自訂 ${fetched.customQuestions.length} 題・閃卡 ${fetched.customFlashcards.length} 張）`,
+          );
+        }
+      } else {
+        setSyncStatus('error');
+        if (showToast) {
+          pushInfoToast('無法取得雲端題庫', '目前僅使用內建與本機題庫，請稍後重試。');
+        }
+      }
+    },
+    [pushInfoToast],
+  );
+
+  useEffect(() => {
+    void refreshRemoteContent(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const markPublishedToCloud = useCallback((publishedPayload: ClassContentPayload) => {
+    setRemoteContent(publishedPayload);
+    setSyncStatus('synced');
+    setLastSyncedAt(Date.now());
+    try {
+      window.localStorage.setItem(REMOTE_CACHE_STORAGE_KEY, JSON.stringify(publishedPayload));
+    } catch {
+      // Ignore storage errors
+    }
     setState((prev) => ({
       ...prev,
-      customQuestions: prev.customQuestions.map((q) => (q.id === question.id ? question : q)),
+      customUnits: [],
+      customQuestions: [],
+      customFlashcards: [],
+      deletedRemoteQuestionIds: [],
+      deletedRemoteFlashcardIds: [],
+      deletedRemoteUnitIds: [],
+      hiddenBuiltinQuestionIds: publishedPayload.hiddenBuiltinQuestionIds,
+      customPublisherOverrides: publishedPayload.customPublisherOverrides,
+      teacherPinHash: publishedPayload.teacherPinHash ?? prev.teacherPinHash,
     }));
   }, []);
 
-  const deleteCustomQuestion = useCallback((questionId: string) => {
+  const updateTeacherPinHash = useCallback((hash: string) => {
+    setState((prev) => ({
+      ...prev,
+      teacherPinHash: hash,
+    }));
+  }, []);
+
+  const updateCustomQuestion = useCallback((question: Question) => {
     setState((prev) => {
-      const nextMistakes = { ...prev.mistakes };
-      delete nextMistakes[questionId];
+      const existsLocally = prev.customQuestions.some((q) => q.id === question.id);
+      const nextCustomQuestions = existsLocally
+        ? prev.customQuestions.map((q) => (q.id === question.id ? question : q))
+        : [question, ...prev.customQuestions];
       return {
         ...prev,
-        customQuestions: prev.customQuestions.filter((q) => q.id !== questionId),
-        mistakes: nextMistakes,
+        customQuestions: nextCustomQuestions,
       };
     });
   }, []);
+
+  const deleteCustomQuestion = useCallback(
+    (questionId: string) => {
+      setState((prev) => {
+        const nextMistakes = { ...prev.mistakes };
+        delete nextMistakes[questionId];
+        const existsRemote = remoteContent?.customQuestions.some((q) => q.id === questionId);
+        const nextDeletedRemote =
+          existsRemote && !prev.deletedRemoteQuestionIds.includes(questionId)
+            ? [...prev.deletedRemoteQuestionIds, questionId]
+            : prev.deletedRemoteQuestionIds;
+        return {
+          ...prev,
+          customQuestions: prev.customQuestions.filter((q) => q.id !== questionId),
+          deletedRemoteQuestionIds: nextDeletedRemote,
+          mistakes: nextMistakes,
+        };
+      });
+    },
+    [remoteContent],
+  );
 
   const importCustomQuestions = useCallback(
     (questions: Question[]) => {
@@ -405,6 +541,77 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       });
     },
     [applyBadgeAndLevelCheck],
+  );
+
+  const addCustomFlashcard = useCallback((flashcard: Omit<Flashcard, 'id' | 'source'>) => {
+    const created: Flashcard = {
+      ...flashcard,
+      id: `custom-fc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      source: 'custom',
+    };
+    setState((prev) => ({
+      ...prev,
+      customFlashcards: [created, ...prev.customFlashcards],
+    }));
+  }, []);
+
+  const updateCustomFlashcard = useCallback((flashcard: Flashcard) => {
+    setState((prev) => {
+      const existsLocally = prev.customFlashcards.some((f) => f.id === flashcard.id);
+      return {
+        ...prev,
+        customFlashcards: existsLocally
+          ? prev.customFlashcards.map((f) => (f.id === flashcard.id ? flashcard : f))
+          : [flashcard, ...prev.customFlashcards],
+      };
+    });
+  }, []);
+
+  const deleteCustomFlashcard = useCallback(
+    (flashcardId: string) => {
+      setState((prev) => {
+        const existsRemote = remoteContent?.customFlashcards.some((f) => f.id === flashcardId);
+        const nextDeletedRemote =
+          existsRemote && !prev.deletedRemoteFlashcardIds.includes(flashcardId)
+            ? [...prev.deletedRemoteFlashcardIds, flashcardId]
+            : prev.deletedRemoteFlashcardIds;
+        return {
+          ...prev,
+          customFlashcards: prev.customFlashcards.filter((f) => f.id !== flashcardId),
+          deletedRemoteFlashcardIds: nextDeletedRemote,
+        };
+      });
+    },
+    [remoteContent],
+  );
+
+  const importSharePack = useCallback(
+    (questions: Question[], flashcards: Flashcard[]) => {
+      setState((prev) => {
+        const existingQIds = new Set([
+          ...prev.customQuestions.map((q) => q.id),
+          ...(remoteContent?.customQuestions ?? []).map((q) => q.id),
+        ]);
+        const existingFIds = new Set([
+          ...prev.customFlashcards.map((f) => f.id),
+          ...(remoteContent?.customFlashcards ?? []).map((f) => f.id),
+        ]);
+        const newQs = questions
+          .filter((q) => !existingQIds.has(q.id))
+          .map((q) => ({ ...q, source: 'custom' as const }));
+        const newFs = flashcards
+          .filter((f) => !existingFIds.has(f.id))
+          .map((f) => ({ ...f, source: 'custom' as const }));
+
+        const nextState: StudyState = {
+          ...prev,
+          customQuestions: [...newQs, ...prev.customQuestions],
+          customFlashcards: [...newFs, ...prev.customFlashcards],
+        };
+        return applyBadgeAndLevelCheck(prev.xp, nextState);
+      });
+    },
+    [remoteContent, applyBadgeAndLevelCheck],
   );
 
   const toggleHideBuiltinQuestion = useCallback((questionId: string) => {
@@ -454,11 +661,15 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         studentName: prev.studentName,
         examDate: prev.examDate,
         dailyGoalQuestions: prev.dailyGoalQuestions,
+        teacherPinHash: prev.teacherPinHash,
         customPublisherOverrides: prev.customPublisherOverrides,
         customUnits: prev.customUnits,
         customQuestions: prev.customQuestions,
         hiddenBuiltinQuestionIds: prev.hiddenBuiltinQuestionIds,
         customFlashcards: prev.customFlashcards,
+        deletedRemoteQuestionIds: prev.deletedRemoteQuestionIds,
+        deletedRemoteFlashcardIds: prev.deletedRemoteFlashcardIds,
+        deletedRemoteUnitIds: prev.deletedRemoteUnitIds,
       };
     });
   }, []);
@@ -467,34 +678,41 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setState(createInitialState());
   }, []);
 
+  const merged = useMemo(
+    () => mergeClassContent(remoteContent, state),
+    [remoteContent, state],
+  );
+
   const subjectsWithOverrides = useMemo(
     () =>
       SUBJECTS.map((s) => ({
         ...s,
-        publisher: state.customPublisherOverrides[s.id] || s.publisher,
+        publisher: merged.customPublisherOverrides[s.id] || s.publisher,
       })),
-    [state.customPublisherOverrides],
+    [merged.customPublisherOverrides],
   );
 
   const allUnits = useMemo(
-    () => [...BUILTIN_UNITS, ...state.customUnits],
-    [state.customUnits],
+    () => [...BUILTIN_UNITS, ...merged.customUnits],
+    [merged.customUnits],
   );
 
   const allQuestions = useMemo(
-    () => [...state.customQuestions, ...BUILTIN_QUESTIONS],
-    [state.customQuestions],
+    () => [...merged.customQuestions, ...BUILTIN_QUESTIONS],
+    [merged.customQuestions],
   );
 
   const activeQuestions = useMemo(() => {
-    const hiddenSet = new Set(state.hiddenBuiltinQuestionIds);
+    const hiddenSet = new Set(merged.hiddenBuiltinQuestionIds);
     return allQuestions.filter((q) => q.source === 'custom' || !hiddenSet.has(q.id));
-  }, [allQuestions, state.hiddenBuiltinQuestionIds]);
+  }, [allQuestions, merged.hiddenBuiltinQuestionIds]);
 
   const allFlashcards = useMemo(
-    () => [...state.customFlashcards, ...BUILTIN_FLASHCARDS],
-    [state.customFlashcards],
+    () => [...merged.customFlashcards, ...BUILTIN_FLASHCARDS],
+    [merged.customFlashcards],
   );
+
+  const effectiveTeacherPinHash = state.teacherPinHash ?? remoteContent?.teacherPinHash;
 
   const activeMistakeCount = useMemo(
     () => Object.values(state.mistakes).filter((m) => !m.mastered).length,
@@ -602,9 +820,29 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     activeMistakeCount,
     subjectStats,
     weakestUnit,
+    remoteContent,
+    syncStatus,
+    lastSyncedAt,
+    hasUnpublishedChanges: merged.hasUnpublishedChanges,
+    pendingChangeCount: merged.pendingChangeCount,
+    remoteQuestionIds: merged.remoteQuestionIds,
+    remoteFlashcardIds: merged.remoteFlashcardIds,
+    localDraftQuestionIds: merged.localDraftQuestionIds,
+    localDraftFlashcardIds: merged.localDraftFlashcardIds,
+    mergedClassContent: {
+      customUnits: merged.customUnits,
+      customQuestions: merged.customQuestions,
+      customFlashcards: merged.customFlashcards,
+      hiddenBuiltinQuestionIds: merged.hiddenBuiltinQuestionIds,
+      customPublisherOverrides: merged.customPublisherOverrides,
+    },
+    effectiveTeacherPinHash,
     toasts,
     dismissToast,
     pushInfoToast,
+    refreshRemoteContent,
+    markPublishedToCloud,
+    updateTeacherPinHash,
     updateProfile,
     recordAnswer,
     completeQuizSession,
@@ -615,6 +853,10 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     updateCustomQuestion,
     deleteCustomQuestion,
     importCustomQuestions,
+    addCustomFlashcard,
+    updateCustomFlashcard,
+    deleteCustomFlashcard,
+    importSharePack,
     toggleHideBuiltinQuestion,
     addCustomUnit,
     updatePublisherOverride,

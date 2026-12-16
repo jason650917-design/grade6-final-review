@@ -100,6 +100,17 @@ export interface ToastNotification {
   color?: string;
 }
 
+export interface ClassContentPayload {
+  version: number;
+  updatedAt: number;
+  teacherPinHash?: string;
+  customUnits: Unit[];
+  customQuestions: Question[];
+  customFlashcards: Flashcard[];
+  hiddenBuiltinQuestionIds: string[];
+  customPublisherOverrides: Partial<Record<SubjectId, string>>;
+}
+
 export interface StudyState {
   version: number;
   studentName: string;
@@ -115,11 +126,15 @@ export interface StudyState {
   totalCorrect: number;
   bestCombo: number;
   unlockedBadges: string[];
+  teacherPinHash?: string;
   customPublisherOverrides: Partial<Record<SubjectId, string>>;
   customUnits: Unit[];
   customQuestions: Question[];
   hiddenBuiltinQuestionIds: string[];
   customFlashcards: Flashcard[];
+  deletedRemoteQuestionIds: string[];
+  deletedRemoteFlashcardIds: string[];
+  deletedRemoteUnitIds: string[];
   mistakes: Record<string, MistakeRecord>;
   masteredFlashcardIds: string[];
   quizHistory: QuizAttempt[];
