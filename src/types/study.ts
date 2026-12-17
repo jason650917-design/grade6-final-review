@@ -33,6 +33,8 @@ export interface Question {
   difficulty: Difficulty;
   passage?: string;
   imageUrl?: string;
+  speakText?: string;
+  audioUrl?: string;
   prompt: string;
   options?: string[];
   answer: string;

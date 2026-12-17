@@ -6,10 +6,12 @@ import {
   Play,
   RotateCcw,
   Sparkles,
+  Volume2,
 } from 'lucide-react';
 import { useStudy } from '../context/StudyContext';
 import { QuizLaunchConfig, SubjectId } from '../types/study';
 import { SELF_FAIL_TOKEN, SELF_PASS_TOKEN, parseMultiSelection } from '../utils/quizEngine';
+import { speakEnglish } from '../utils/speech';
 
 interface MistakePageProps {
   onStartMistakeDrill: (config: QuizLaunchConfig) => void;
@@ -261,6 +263,37 @@ export const MistakePage: React.FC<MistakePageProps> = ({ onStartMistakeDrill })
                       alt="錯題附圖"
                       className="max-h-52 object-contain"
                     />
+                  </div>
+                )}
+
+                {(question.audioUrl || question.speakText) && (
+                  <div className="p-3 rounded-xl bg-violet-50 border border-violet-200 flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-violet-900 inline-flex items-center gap-1.5">
+                      <Volume2 className="w-4 h-4 text-violet-600" />
+                      英聽音檔
+                    </span>
+                    {question.audioUrl ? (
+                      <audio controls src={question.audioUrl} className="h-8 max-w-full" />
+                    ) : (
+                      question.speakText && (
+                        <div className="flex flex-wrap gap-2">
+                          <button
+                            type="button"
+                            onClick={() => speakEnglish(question.speakText!, 0.9)}
+                            className="px-3 py-1 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold cursor-pointer"
+                          >
+                            🔊 播放英聽題目
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => speakEnglish(question.speakText!, 0.72)}
+                            className="px-3 py-1 rounded-lg bg-white border border-violet-300 hover:bg-violet-100 text-violet-800 text-xs font-bold cursor-pointer"
+                          >
+                            🐢 慢速 (0.72x)
+                          </button>
+                        </div>
+                      )
+                    )}
                   </div>
                 )}
 

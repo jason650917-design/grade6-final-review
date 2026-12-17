@@ -3,38 +3,334 @@
   "rootFolderName": "安博安筑／期末考",
   "ignoredFolderIds": [
     "1xCZ24OgJflMX6NEax3jUR-v3CkiOSK24",
-    "1jkRI_QsWm29cDQvHJRYOyExREo9ZT4EX"
+    "1jkRI_QsWm29cDQvHJRYOyExREo9ZT4EX",
+    "1JkqDu4VMEqTl_g6eqrMCNGoYHS4SbO6Y",
+    "1HWh7M4ylbw9Ugb-FUagcfk8a5bGa_qT-",
+    "1x3CV9GmcxlDnOalcsA3TP-am7t07ioLd",
+    "1Kk9HzEkUYNpo8iHFZ5KwuDC1kvUHNjZl",
+    "1jqU27zE8oG7H_uTILdsGptitARHGG5Tn",
+    "1IGzKYFgfGm8ve4Ltsi-mnNeSqksE_2of"
   ],
   "ignoredFolderNotes": {
     "1xCZ24OgJflMX6NEax3jUR-v3CkiOSK24": "題目卷資料夾（與答案卷重複）",
-    "1jkRI_QsWm29cDQvHJRYOyExREo9ZT4EX": "題目卷資料夾（與答案卷重複）"
+    "1jkRI_QsWm29cDQvHJRYOyExREo9ZT4EX": "題目卷資料夾（與答案卷重複）",
+    "1JkqDu4VMEqTl_g6eqrMCNGoYHS4SbO6Y": "20261216_國小英語/各題音檔（聽力錄音檔已轉為完整 speakText 逐字稿並匯入題庫，免重複掃描 MP3）",
+    "1HWh7M4ylbw9Ugb-FUagcfk8a5bGa_qT-": "20261216_國小英語/整份音檔（聽力錄音檔已轉為完整 speakText 逐字稿並匯入題庫，免重複掃描 MP3）",
+    "1x3CV9GmcxlDnOalcsA3TP-am7t07ioLd": "20261216_國小英語 (1)/各題音檔（聽力錄音檔已轉為完整 speakText 逐字稿並匯入題庫，免重複掃描 MP3）",
+    "1Kk9HzEkUYNpo8iHFZ5KwuDC1kvUHNjZl": "20261216_國小英語 (1)/整份音檔（聽力錄音檔已轉為完整 speakText 逐字稿並匯入題庫，免重複掃描 MP3）",
+    "1jqU27zE8oG7H_uTILdsGptitARHGG5Tn": "20261216_國小英語 (2)/各題音檔（聽力錄音檔已轉為完整 speakText 逐字稿並匯入題庫，免重複掃描 MP3）",
+    "1IGzKYFgfGm8ve4Ltsi-mnNeSqksE_2of": "20261216_國小英語 (2)/整份音檔（聽力錄音檔已轉為完整 speakText 逐字稿並匯入題庫，免重複掃描 MP3）"
   },
   "ingestedFiles": [
-    { "id": "1mSmXCgn8vvqHAukyR8UjwHGGNXwrjrz4", "paperId": "so-final-a", "name": "康軒社會 6上 期末考 A卷" },
-    { "id": "1hRXQFYMHYgOe1FL4VH9Clh9ItvbwjvHQ", "paperId": "so-final-b", "name": "康軒社會 6上 期末考 B卷" },
-    { "id": "1bbF8rYcjiv0AjRbIeiE5Z_ff1L30wgr8", "paperId": "sc-m3-a", "name": "康軒自然 6上 第三次月考 A卷" },
-    { "id": "1HwW6XZLn7CxLCICsoDUAcxZ9LA16Vzgj", "paperId": "sc-m3-b", "name": "康軒自然 6上 第三次月考 B卷" },
-    { "id": "1q34Q01h31NtV8G7_3iC_aFt0e4ciewT-", "paperId": "sc-final-a", "name": "康軒自然 6上 期末考 A卷" },
-    { "id": "1IVkG4xRkDKu25NMFHpemzt1T99q9t6Dj", "paperId": "sc-final-b", "name": "康軒自然 6上 期末考 B卷" },
-    { "id": "1b5UYS30b98OOVr8eyDEcpR_Re4n5TCR4", "paperId": "zh-u7", "name": "翰林國語 6上 第7課" },
-    { "id": "1lRi5gSLL4JkMOMqACNGdMVX9XQZsl0X5", "paperId": "zh-u8", "name": "翰林國語 6上 第8課" },
-    { "id": "1sE7bFtwnglZ0kB3jy6zqNiSqjwnPqx2y", "paperId": "zh-u9", "name": "翰林國語 6上 第9課" },
-    { "id": "13mUqsBtlZc4VwosfHm-B2QhAeLpqn--Q", "paperId": "zh-u10", "name": "翰林國語 6上 第10課" },
-    { "id": "1ykCxaInkNFLe3RyY5oMp4FW9Vw_Zb_J3", "paperId": "zh-u11", "name": "翰林國語 6上 第11課" },
-    { "id": "18JkWlgqqQqDGzPQQ1Nx7i8u3iXxLhTWF", "paperId": "zh-u12", "name": "翰林國語 6上 第12課" },
-    { "id": "1Kdghm0BGpKA3qPROYjJrsAy09VNI37F_", "paperId": "zh-final-a", "name": "翰林國語 6上 期末考 甲卷" },
-    { "id": "1DV_ff2C6J2f472bXSDYgujcjfe9VH4nP", "paperId": "zh-final-b", "name": "翰林國語 6上 期末考 乙卷" },
-    { "id": "1QYogJkmK0WF1sbZfA6MIwAccA5HJ8gwK", "paperId": "ma-q5", "name": "南一數學 6上 第5單元 隨堂卷" },
-    { "id": "1kR9VjwlQ_rONWlII1Vx8qWPS9DYs7j_g", "paperId": "ma-q6", "name": "南一數學 6上 第6單元 隨堂卷" },
-    { "id": "1dxPAd-CdZBbKIeV2uW0lZol_-ZTilbXS", "paperId": "ma-q7", "name": "南一數學 6上 第7單元 隨堂卷" },
-    { "id": "19qQF9714v5SnjSlm7-HVf-Hsfllyfbj0", "paperId": "ma-q8", "name": "南一數學 6上 第8單元 隨堂卷" },
-    { "id": "1Dr5-kZKiVJDuG5wOFylXRqrX7S2-LzIa", "paperId": "ma-m46", "name": "南一數學 6上 月考卷 第4-6單元" },
-    { "id": "1kiDIYydyaR14AJTDFjt4a9BTD6A_eKdv", "paperId": "ma-m78", "name": "南一數學 6上 月考卷 第7-8單元" },
-    { "id": "1JbVz8qusGWxAGl5rDiLrSOATz6pteYNB", "paperId": "ma-m58", "name": "南一數學 6上 期末月考卷 第5-8單元" },
-    { "id": "1UpaQq7WEUuzl-aNblt-ymYuWDdQPuEKq", "paperId": "ma-priv-1", "name": "南一版 升私中考題（一）" },
-    { "id": "1IuqyTiBy5t9aozuSJoecnVRLqyGP3sJS", "paperId": "ma-priv-2", "name": "南一版 升私中考題（二）" },
-    { "id": "1YljbvlGI6jP0MBGfAKC73D6inEDDk2J1", "paperId": "ma-priv-3", "name": "南一版 升私中考題（三）" },
-    { "id": "1u5l1IxCtuZ1qO4TNyCxy0sHp0-Oi3UN5", "paperId": "math-115-p1..p7", "name": "20261216125939_115學年度國小數學測驗題目卷.docx" },
-    { "id": "1SRB_QdyWzFSVGaFrqTVEyzMGiOqy7m7r", "paperId": "math-115-p1..p7", "name": "20261216125943_115學年度國小數學測驗解析卷(全).docx" }
+    {
+      "id": "1mSmXCgn8vvqHAukyR8UjwHGGNXwrjrz4",
+      "paperId": "so-final-a",
+      "name": "康軒社會 6上 期末考 A卷"
+    },
+    {
+      "id": "1hRXQFYMHYgOe1FL4VH9Clh9ItvbwjvHQ",
+      "paperId": "so-final-b",
+      "name": "康軒社會 6上 期末考 B卷"
+    },
+    {
+      "id": "1bbF8rYcjiv0AjRbIeiE5Z_ff1L30wgr8",
+      "paperId": "sc-m3-a",
+      "name": "康軒自然 6上 第三次月考 A卷"
+    },
+    {
+      "id": "1HwW6XZLn7CxLCICsoDUAcxZ9LA16Vzgj",
+      "paperId": "sc-m3-b",
+      "name": "康軒自然 6上 第三次月考 B卷"
+    },
+    {
+      "id": "1q34Q01h31NtV8G7_3iC_aFt0e4ciewT-",
+      "paperId": "sc-final-a",
+      "name": "康軒自然 6上 期末考 A卷"
+    },
+    {
+      "id": "1IVkG4xRkDKu25NMFHpemzt1T99q9t6Dj",
+      "paperId": "sc-final-b",
+      "name": "康軒自然 6上 期末考 B卷"
+    },
+    {
+      "id": "1b5UYS30b98OOVr8eyDEcpR_Re4n5TCR4",
+      "paperId": "zh-u7",
+      "name": "翰林國語 6上 第7課"
+    },
+    {
+      "id": "1lRi5gSLL4JkMOMqACNGdMVX9XQZsl0X5",
+      "paperId": "zh-u8",
+      "name": "翰林國語 6上 第8課"
+    },
+    {
+      "id": "1sE7bFtwnglZ0kB3jy6zqNiSqjwnPqx2y",
+      "paperId": "zh-u9",
+      "name": "翰林國語 6上 第9課"
+    },
+    {
+      "id": "13mUqsBtlZc4VwosfHm-B2QhAeLpqn--Q",
+      "paperId": "zh-u10",
+      "name": "翰林國語 6上 第10課"
+    },
+    {
+      "id": "1ykCxaInkNFLe3RyY5oMp4FW9Vw_Zb_J3",
+      "paperId": "zh-u11",
+      "name": "翰林國語 6上 第11課"
+    },
+    {
+      "id": "18JkWlgqqQqDGzPQQ1Nx7i8u3iXxLhTWF",
+      "paperId": "zh-u12",
+      "name": "翰林國語 6上 第12課"
+    },
+    {
+      "id": "1Kdghm0BGpKA3qPROYjJrsAy09VNI37F_",
+      "paperId": "zh-final-a",
+      "name": "翰林國語 6上 期末考 甲卷"
+    },
+    {
+      "id": "1DV_ff2C6J2f472bXSDYgujcjfe9VH4nP",
+      "paperId": "zh-final-b",
+      "name": "翰林國語 6上 期末考 乙卷"
+    },
+    {
+      "id": "1QYogJkmK0WF1sbZfA6MIwAccA5HJ8gwK",
+      "paperId": "ma-q5",
+      "name": "南一數學 6上 第5單元 隨堂卷"
+    },
+    {
+      "id": "1kR9VjwlQ_rONWlII1Vx8qWPS9DYs7j_g",
+      "paperId": "ma-q6",
+      "name": "南一數學 6上 第6單元 隨堂卷"
+    },
+    {
+      "id": "1dxPAd-CdZBbKIeV2uW0lZol_-ZTilbXS",
+      "paperId": "ma-q7",
+      "name": "南一數學 6上 第7單元 隨堂卷"
+    },
+    {
+      "id": "19qQF9714v5SnjSlm7-HVf-Hsfllyfbj0",
+      "paperId": "ma-q8",
+      "name": "南一數學 6上 第8單元 隨堂卷"
+    },
+    {
+      "id": "1Dr5-kZKiVJDuG5wOFylXRqrX7S2-LzIa",
+      "paperId": "ma-m46",
+      "name": "南一數學 6上 月考卷 第4-6單元"
+    },
+    {
+      "id": "1kiDIYydyaR14AJTDFjt4a9BTD6A_eKdv",
+      "paperId": "ma-m78",
+      "name": "南一數學 6上 月考卷 第7-8單元"
+    },
+    {
+      "id": "1JbVz8qusGWxAGl5rDiLrSOATz6pteYNB",
+      "paperId": "ma-m58",
+      "name": "南一數學 6上 期末月考卷 第5-8單元"
+    },
+    {
+      "id": "1UpaQq7WEUuzl-aNblt-ymYuWDdQPuEKq",
+      "paperId": "ma-priv-1",
+      "name": "南一版 升私中考題（一）"
+    },
+    {
+      "id": "1IuqyTiBy5t9aozuSJoecnVRLqyGP3sJS",
+      "paperId": "ma-priv-2",
+      "name": "南一版 升私中考題（二）"
+    },
+    {
+      "id": "1YljbvlGI6jP0MBGfAKC73D6inEDDk2J1",
+      "paperId": "ma-priv-3",
+      "name": "南一版 升私中考題（三）"
+    },
+    {
+      "id": "1u5l1IxCtuZ1qO4TNyCxy0sHp0-Oi3UN5",
+      "paperId": "math-115-p1..p7",
+      "name": "20261216125939_115學年度國小數學測驗題目卷.docx"
+    },
+    {
+      "id": "1SRB_QdyWzFSVGaFrqTVEyzMGiOqy7m7r",
+      "paperId": "math-115-p1..p7",
+      "name": "20261216125943_115學年度國小數學測驗解析卷(全).docx"
+    },
+    {
+      "id": "1y9JCjKow3sVMYjz1RkPvDhzuoUy-KWj7",
+      "paperId": "zh-115-01",
+      "name": "20261216_國小國語/試卷-解析卷全.docx"
+    },
+    {
+      "id": "1G9R-rMRe7M9ymFpXhjtDw9Vz0KpAz4Dn",
+      "paperId": "zh-115-01",
+      "name": "20261216_國小國語/試卷-題目卷.docx"
+    },
+    {
+      "id": "1YQ3IHh9tph5A9fNsxYSGdpD18zn-cZfq",
+      "paperId": "zh-115-02",
+      "name": "20261216_國小國語 (1)/試卷-解析卷全.docx"
+    },
+    {
+      "id": "1kC-CbhgKITy4zSYDLWgFriViIib5-pAA",
+      "paperId": "zh-115-02",
+      "name": "20261216_國小國語 (1)/試卷-題目卷.docx"
+    },
+    {
+      "id": "132PMBkQtSjBNIM4NuM5LUfDdnotWVKlY",
+      "paperId": "zh-115-03",
+      "name": "20261216_國小國語 (10)/試卷-解析卷全.docx"
+    },
+    {
+      "id": "1YeHCkvFkvGJkT-dQMusPJSuCI1wmDVEn",
+      "paperId": "zh-115-03",
+      "name": "20261216_國小國語 (10)/試卷-題目卷.docx"
+    },
+    {
+      "id": "1YJW5btYMzKultvW808zGSVYu_9X-5h_d",
+      "paperId": "zh-115-04",
+      "name": "20261216_國小國語 (3)/試卷-解析卷全.docx"
+    },
+    {
+      "id": "1NnGNmt9bGsySpPHe4uNAVYD3ETZD5i9Q",
+      "paperId": "zh-115-04",
+      "name": "20261216_國小國語 (3)/試卷-題目卷.docx"
+    },
+    {
+      "id": "13ijmOAdU0QfF_l_5C-RppUQ41xA5tre1",
+      "paperId": "duplicate-of-zh-115-04",
+      "name": "20261216_國小國語 (4)/試卷-解析卷全.docx"
+    },
+    {
+      "id": "1FJgQkJNu-QxloDfRfzWVK-wHqnH7E7FV",
+      "paperId": "duplicate-of-zh-115-04",
+      "name": "20261216_國小國語 (4)/試卷-題目卷.docx"
+    },
+    {
+      "id": "1g6UZnMQMzhMdDodqFmFgfDNa8OKgr-P5",
+      "paperId": "zh-115-05",
+      "name": "20261216_國小國語 (5)/試卷-解析卷全.docx"
+    },
+    {
+      "id": "1nLyPHkqKPfuGITPleSv8mM_GoFNqpXTs",
+      "paperId": "zh-115-05",
+      "name": "20261216_國小國語 (5)/試卷-題目卷.docx"
+    },
+    {
+      "id": "1jqgEIowDoKIrorQbtKju65VBbXGHRoam",
+      "paperId": "zh-115-06",
+      "name": "20261216_國小國語 (6)/試卷-解析卷全.docx"
+    },
+    {
+      "id": "1S11FuqaAmDlyQLSWBAFtX3dlFlCitXOI",
+      "paperId": "zh-115-06",
+      "name": "20261216_國小國語 (6)/試卷-題目卷.docx"
+    },
+    {
+      "id": "11i0plWix86hXuZWWnO1lEzlRCuOSzxuD",
+      "paperId": "zh-115-07",
+      "name": "20261216_國小國語 (7)/試卷-解析卷全.docx"
+    },
+    {
+      "id": "1ZFrySKmxuSf90L9n70e-VuTBu_pAahO_",
+      "paperId": "zh-115-07",
+      "name": "20261216_國小國語 (7)/試卷-題目卷.docx"
+    },
+    {
+      "id": "1rTbSKoLGLhZQr4HrPI_jUbHc9iDjzMou",
+      "paperId": "zh-115-08",
+      "name": "20261216_國小國語 (8)/試卷-解析卷全.docx"
+    },
+    {
+      "id": "1DZS2ONK-e4O46VF88Y0j7vfKxaLatOtq",
+      "paperId": "zh-115-08",
+      "name": "20261216_國小國語 (8)/試卷-題目卷.docx"
+    },
+    {
+      "id": "1FagMAw92HjbeauWzdr7sNaqjYHQNqTNh",
+      "paperId": "zh-115-09",
+      "name": "20261216_國小國語 (9)/試卷-解析卷全.docx"
+    },
+    {
+      "id": "1aIP4xydT69-3IaPO1FDOuvpb6Q5VoaTf",
+      "paperId": "zh-115-09",
+      "name": "20261216_國小國語 (9)/試卷-題目卷.docx"
+    },
+    {
+      "id": "1mzqc9Narb6hhgc4y6dZO5D-3Ql3u8IgA",
+      "paperId": "20261216_國小社會_01_1",
+      "name": "20261216_國小社會_01_1/20261216_國小社會_01_1_題目卷.docx"
+    },
+    {
+      "id": "1vWbZlenoDb0oWUXRPOxXElcpfjPXGaAo",
+      "paperId": "20261216_國小社會_01_1",
+      "name": "20261216_國小社會_01_1/20261216_國小社會_01_1_題目與詳解.docx"
+    },
+    {
+      "id": "1nFzLjjVWivaf37XmgeFWxU07gx4Y2jgn",
+      "paperId": "20261216_國小社會_01_2",
+      "name": "20261216_國小社會_01_2/20261216_國小社會_01_2_題目卷.docx"
+    },
+    {
+      "id": "1-lBZEr3vGO2E9RQ0HC2OSrW6NzYHX8W7",
+      "paperId": "20261216_國小社會_01_2",
+      "name": "20261216_國小社會_01_2/20261216_國小社會_01_2_題目與詳解.docx"
+    },
+    {
+      "id": "1Ovz4Z583R8k4iQ5Vtt6m9SHHUfHlNCKY",
+      "paperId": "20261216_國小社會_01_3",
+      "name": "20261216_國小社會_01_3/20261216_國小社會_01_3_題目卷.docx"
+    },
+    {
+      "id": "1c5CB-O5EHjhwpUNVWaDpSWlIoR741bhK",
+      "paperId": "20261216_國小社會_01_3",
+      "name": "20261216_國小社會_01_3/20261216_國小社會_01_3_題目與詳解.docx"
+    },
+    {
+      "id": "1xoE4t83sLUWyjbZOqPGubZqyIDOgO-hp",
+      "paperId": "20261216_國小自然_01_1",
+      "name": "20261216_國小自然_01_1/20261216_國小自然_01_1_題目卷.docx"
+    },
+    {
+      "id": "10fRh0iTGU6ZNaihugEuUOFKEeCaSJRBz",
+      "paperId": "20261216_國小自然_01_1",
+      "name": "20261216_國小自然_01_1/20261216_國小自然_01_1_題目與詳解.docx"
+    },
+    {
+      "id": "1wA6lU7W-tgiGfQveUVCHNcsmrxLfz-H2",
+      "paperId": "20261216_國小自然_01_2",
+      "name": "20261216_國小自然_01_2/20261216_國小自然_01_2_題目卷.docx"
+    },
+    {
+      "id": "1UZCMkKCvmgNuVbUx7LEP1INw1MGvxeAA",
+      "paperId": "20261216_國小自然_01_2",
+      "name": "20261216_國小自然_01_2/20261216_國小自然_01_2_題目與詳解.docx"
+    },
+    {
+      "id": "1fifkH8U6pS_-mGByghm2-ntPQg1vMMRJ",
+      "paperId": "en-115-01",
+      "name": "20261216_國小英語/試卷-解析卷簡.docx"
+    },
+    {
+      "id": "1gcEyU6SiXp47J-QBlGv1JNS7ugBhY0xE",
+      "paperId": "en-115-01",
+      "name": "20261216_國小英語/試卷-題目卷.docx"
+    },
+    {
+      "id": "1G8QCzCqs_UvUtAyaOsMx4TxJ_GtFfOzw",
+      "paperId": "en-115-02",
+      "name": "20261216_國小英語 (1)/試卷-解析卷簡.docx"
+    },
+    {
+      "id": "1JIXX_E4weRvd5RtBkY5k8V_S8v0C2lf4",
+      "paperId": "en-115-02",
+      "name": "20261216_國小英語 (1)/試卷-題目卷.docx"
+    },
+    {
+      "id": "1p1FEjqLHbriJXuU-OHOJucQqGXKFb_1J",
+      "paperId": "en-115-03",
+      "name": "20261216_國小英語 (2)/試卷-解析卷簡.docx"
+    },
+    {
+      "id": "1Q8UulQjtE_pB7vsy4v9OmkbE7PvEs4gE",
+      "paperId": "en-115-03",
+      "name": "20261216_國小英語 (2)/試卷-題目卷.docx"
+    }
   ]
 }

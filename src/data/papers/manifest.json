@@ -246,5 +246,309 @@
     "category": "素養挑戰",
     "rangeLabel": "多餘條件判讀 #1～23",
     "questionCount": 30
+  },
+  {
+    "id": "sc-115-01",
+    "subjectId": "science",
+    "title": "康軒自然 6上 總複習卷（一）動物・電磁",
+    "category": "115 康軒總複習",
+    "rangeLabel": "第3～4單元",
+    "questionCount": 52
+  },
+  {
+    "id": "sc-115-02",
+    "subjectId": "science",
+    "title": "康軒自然 6上 總複習卷（二）綜合實戰",
+    "category": "115 康軒總複習",
+    "rangeLabel": "第3～4單元",
+    "questionCount": 55
+  },
+  {
+    "id": "so-115-01",
+    "subjectId": "social",
+    "title": "康軒社會 6上 總複習卷（一）經濟・城鄉",
+    "category": "115 康軒總複習",
+    "rangeLabel": "第3～4單元",
+    "questionCount": 62
+  },
+  {
+    "id": "so-115-02",
+    "subjectId": "social",
+    "title": "康軒社會 6上 總複習卷（二）經濟・生活",
+    "category": "115 康軒總複習",
+    "rangeLabel": "第3～4單元",
+    "questionCount": 62
+  },
+  {
+    "id": "so-115-03",
+    "subjectId": "social",
+    "title": "康軒社會 6上 總複習卷（三）綜合實戰",
+    "category": "115 康軒總複習",
+    "rangeLabel": "第3～4單元",
+    "questionCount": 63
+  },
+  {
+    "id": "en-115-01a",
+    "subjectId": "english",
+    "title": "翰林英語 6上 總複習（一）聽力測驗",
+    "category": "115 翰林英聽複習",
+    "rangeLabel": "U3–Review",
+    "questionCount": 64
+  },
+  {
+    "id": "en-115-01b",
+    "subjectId": "english",
+    "title": "翰林英語 6上 總複習（一）讀寫測驗",
+    "category": "115 翰林讀寫複習",
+    "rangeLabel": "U3–Review",
+    "questionCount": 97
+  },
+  {
+    "id": "en-115-02a",
+    "subjectId": "english",
+    "title": "翰林英語 6上 總複習（二）聽力測驗",
+    "category": "115 翰林英聽複習",
+    "rangeLabel": "U3–Review",
+    "questionCount": 45
+  },
+  {
+    "id": "en-115-02b",
+    "subjectId": "english",
+    "title": "翰林英語 6上 總複習（二）讀寫測驗",
+    "category": "115 翰林讀寫複習",
+    "rangeLabel": "U3–Review",
+    "questionCount": 99
+  },
+  {
+    "id": "en-115-03a",
+    "subjectId": "english",
+    "title": "翰林英語 6上 總複習（三）聽力測驗",
+    "category": "115 翰林英聽複習",
+    "rangeLabel": "U3–Review",
+    "questionCount": 58
+  },
+  {
+    "id": "en-115-03b",
+    "subjectId": "english",
+    "title": "翰林英語 6上 總複習（三）讀寫測驗",
+    "category": "115 翰林讀寫複習",
+    "rangeLabel": "U3–Review",
+    "questionCount": 95
+  },
+  {
+    "id": "zh-115-01p1",
+    "subjectId": "chinese",
+    "title": "翰林國語 6上 總複習卷（1之1）字音字形與字詞辨析",
+    "category": "115 翰林國語複習",
+    "rangeLabel": "第7～12課",
+    "questionCount": 106
+  },
+  {
+    "id": "zh-115-01p2",
+    "subjectId": "chinese",
+    "title": "翰林國語 6上 總複習卷（1之2）選擇・字詞義・成語測驗",
+    "category": "115 翰林國語複習",
+    "rangeLabel": "第7～12課",
+    "questionCount": 102
+  },
+  {
+    "id": "zh-115-01p3",
+    "subjectId": "chinese",
+    "title": "翰林國語 6上 總複習卷（1之3）句型修辭與閱讀測驗",
+    "category": "115 翰林國語複習",
+    "rangeLabel": "第7～12課",
+    "questionCount": 29
+  },
+  {
+    "id": "zh-115-02p1",
+    "subjectId": "chinese",
+    "title": "翰林國語 6上 總複習卷（2之1）字音字形與字詞辨析",
+    "category": "115 翰林國語複習",
+    "rangeLabel": "第7～12課",
+    "questionCount": 157
+  },
+  {
+    "id": "zh-115-02p2",
+    "subjectId": "chinese",
+    "title": "翰林國語 6上 總複習卷（2之2）選擇・字詞義・成語測驗",
+    "category": "115 翰林國語複習",
+    "rangeLabel": "第7～12課",
+    "questionCount": 77
+  },
+  {
+    "id": "zh-115-02p3",
+    "subjectId": "chinese",
+    "title": "翰林國語 6上 總複習卷（2之3）句型修辭與閱讀測驗",
+    "category": "115 翰林國語複習",
+    "rangeLabel": "第7～12課",
+    "questionCount": 19
+  },
+  {
+    "id": "zh-115-03p1",
+    "subjectId": "chinese",
+    "title": "翰林國語 6上 總複習卷（3之1）字音字形與字詞辨析",
+    "category": "115 翰林國語複習",
+    "rangeLabel": "第7～12課",
+    "questionCount": 123
+  },
+  {
+    "id": "zh-115-03p2",
+    "subjectId": "chinese",
+    "title": "翰林國語 6上 總複習卷（3之2）選擇・字詞義・成語測驗",
+    "category": "115 翰林國語複習",
+    "rangeLabel": "第7～12課",
+    "questionCount": 97
+  },
+  {
+    "id": "zh-115-03p3",
+    "subjectId": "chinese",
+    "title": "翰林國語 6上 總複習卷（3之3）句型修辭與閱讀測驗",
+    "category": "115 翰林國語複習",
+    "rangeLabel": "第7～12課",
+    "questionCount": 27
+  },
+  {
+    "id": "zh-115-04p1",
+    "subjectId": "chinese",
+    "title": "翰林國語 6上 總複習卷（4之1）字音字形與字詞辨析",
+    "category": "115 翰林國語複習",
+    "rangeLabel": "第7～12課",
+    "questionCount": 105
+  },
+  {
+    "id": "zh-115-04p2",
+    "subjectId": "chinese",
+    "title": "翰林國語 6上 總複習卷（4之2）選擇・字詞義・成語測驗",
+    "category": "115 翰林國語複習",
+    "rangeLabel": "第7～12課",
+    "questionCount": 115
+  },
+  {
+    "id": "zh-115-04p3",
+    "subjectId": "chinese",
+    "title": "翰林國語 6上 總複習卷（4之3）句型修辭與閱讀測驗",
+    "category": "115 翰林國語複習",
+    "rangeLabel": "第7～12課",
+    "questionCount": 26
+  },
+  {
+    "id": "zh-115-05p1",
+    "subjectId": "chinese",
+    "title": "翰林國語 6上 總複習卷（5之1）字音字形與字詞辨析",
+    "category": "115 翰林國語複習",
+    "rangeLabel": "第7～12課",
+    "questionCount": 86
+  },
+  {
+    "id": "zh-115-05p2",
+    "subjectId": "chinese",
+    "title": "翰林國語 6上 總複習卷（5之2）選擇・字詞義・成語測驗",
+    "category": "115 翰林國語複習",
+    "rangeLabel": "第7～12課",
+    "questionCount": 135
+  },
+  {
+    "id": "zh-115-05p3",
+    "subjectId": "chinese",
+    "title": "翰林國語 6上 總複習卷（5之3）句型修辭與閱讀測驗",
+    "category": "115 翰林國語複習",
+    "rangeLabel": "第7～12課",
+    "questionCount": 26
+  },
+  {
+    "id": "zh-115-06p1",
+    "subjectId": "chinese",
+    "title": "翰林國語 6上 總複習卷（6之1）字音字形與字詞辨析",
+    "category": "115 翰林國語複習",
+    "rangeLabel": "第7～12課",
+    "questionCount": 118
+  },
+  {
+    "id": "zh-115-06p2",
+    "subjectId": "chinese",
+    "title": "翰林國語 6上 總複習卷（6之2）選擇・字詞義・成語測驗",
+    "category": "115 翰林國語複習",
+    "rangeLabel": "第7～12課",
+    "questionCount": 107
+  },
+  {
+    "id": "zh-115-06p3",
+    "subjectId": "chinese",
+    "title": "翰林國語 6上 總複習卷（6之3）句型修辭與閱讀測驗",
+    "category": "115 翰林國語複習",
+    "rangeLabel": "第7～12課",
+    "questionCount": 26
+  },
+  {
+    "id": "zh-115-07p1",
+    "subjectId": "chinese",
+    "title": "翰林國語 6上 總複習卷（7之1）字音字形與字詞辨析",
+    "category": "115 翰林國語複習",
+    "rangeLabel": "第7～12課",
+    "questionCount": 120
+  },
+  {
+    "id": "zh-115-07p2",
+    "subjectId": "chinese",
+    "title": "翰林國語 6上 總複習卷（7之2）選擇・字詞義・成語測驗",
+    "category": "115 翰林國語複習",
+    "rangeLabel": "第7～12課",
+    "questionCount": 113
+  },
+  {
+    "id": "zh-115-07p3",
+    "subjectId": "chinese",
+    "title": "翰林國語 6上 總複習卷（7之3）句型修辭與閱讀測驗",
+    "category": "115 翰林國語複習",
+    "rangeLabel": "第7～12課",
+    "questionCount": 15
+  },
+  {
+    "id": "zh-115-08p1",
+    "subjectId": "chinese",
+    "title": "翰林國語 6上 總複習卷（8之1）字音字形與字詞辨析",
+    "category": "115 翰林國語複習",
+    "rangeLabel": "第7～12課",
+    "questionCount": 123
+  },
+  {
+    "id": "zh-115-08p2",
+    "subjectId": "chinese",
+    "title": "翰林國語 6上 總複習卷（8之2）選擇・字詞義・成語測驗",
+    "category": "115 翰林國語複習",
+    "rangeLabel": "第7～12課",
+    "questionCount": 93
+  },
+  {
+    "id": "zh-115-08p3",
+    "subjectId": "chinese",
+    "title": "翰林國語 6上 總複習卷（8之3）句型修辭與閱讀測驗",
+    "category": "115 翰林國語複習",
+    "rangeLabel": "第7～12課",
+    "questionCount": 19
+  },
+  {
+    "id": "zh-115-09p1",
+    "subjectId": "chinese",
+    "title": "翰林國語 6上 總複習卷（9之1）字音字形與字詞辨析",
+    "category": "115 翰林國語複習",
+    "rangeLabel": "第7～12課",
+    "questionCount": 136
+  },
+  {
+    "id": "zh-115-09p2",
+    "subjectId": "chinese",
+    "title": "翰林國語 6上 總複習卷（9之2）選擇・字詞義・成語測驗",
+    "category": "115 翰林國語複習",
+    "rangeLabel": "第7～12課",
+    "questionCount": 87
+  },
+  {
+    "id": "zh-115-09p3",
+    "subjectId": "chinese",
+    "title": "翰林國語 6上 總複習卷（9之3）句型修辭與閱讀測驗",
+    "category": "115 翰林國語複習",
+    "rangeLabel": "第7～12課",
+    "questionCount": 19
   }
 ]

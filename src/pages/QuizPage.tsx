@@ -14,9 +14,11 @@ import {
   RotateCcw,
   Star,
   Trophy,
+  Volume2,
   XCircle,
 } from 'lucide-react';
 import { useStudy } from '../context/StudyContext';
+import { speakEnglish } from '../utils/speech';
 import {
   Question,
   QuestionType,
@@ -1218,6 +1220,38 @@ export const QuizPage: React.FC<QuizPageProps> = ({
               alt="考卷題目圖形"
               className="max-h-72 w-auto object-contain rounded-lg"
             />
+          </div>
+        )}
+
+        {(currentQuestion.audioUrl || currentQuestion.speakText) && (
+          <div className="p-4 rounded-2xl bg-violet-50 border border-violet-200 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 text-sm font-bold text-violet-900">
+              <Volume2 className="w-5 h-5 text-violet-600 shrink-0" />
+              <span>英語聽力題：請點選播放聽取英文內容後作答</span>
+            </div>
+            {currentQuestion.audioUrl ? (
+              <audio controls src={currentQuestion.audioUrl} className="h-9 max-w-full" />
+            ) : (
+              currentQuestion.speakText && (
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => speakEnglish(currentQuestion.speakText!, 0.9)}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold shadow-xs cursor-pointer transition-colors"
+                  >
+                    <Volume2 className="w-4 h-4" />
+                    🔊 播放英聽題目
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => speakEnglish(currentQuestion.speakText!, 0.72)}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-violet-300 hover:bg-violet-100 text-violet-800 text-xs font-bold cursor-pointer transition-colors"
+                  >
+                    🐢 慢速再聽一次 (0.72x)
+                  </button>
+                </div>
+              )
+            )}
           </div>
         )}
 

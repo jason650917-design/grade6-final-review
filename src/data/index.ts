@@ -10,6 +10,7 @@ import paperChineseJson from './papers/chinese.json';
 import paperMathJson from './papers/math.json';
 import paperScienceJson from './papers/science.json';
 import paperSocialJson from './papers/social.json';
+import paperEnglishJson from './papers/english.json';
 import { ExamPaper, Flashcard, Question } from '../types/study';
 
 export const EXAM_PAPERS: ExamPaper[] = paperManifestJson as ExamPaper[];
@@ -19,6 +20,7 @@ export const PAPER_QUESTIONS: Question[] = [
   ...(paperMathJson as Question[]),
   ...(paperScienceJson as Question[]),
   ...(paperSocialJson as Question[]),
+  ...(paperEnglishJson as Question[]),
 ];
 
 export const BUILTIN_QUESTIONS: Question[] = [
