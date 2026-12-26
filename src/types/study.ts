@@ -153,6 +153,7 @@ export interface StudyState {
   xp: number;
   stars: number;
   avatarId?: string;
+  draws?: import('../utils/wheel').Draw[];
   redemptions?: import('../utils/rewards').Redemption[];
   dailyStreak: number;
   lastStudyDate: string;

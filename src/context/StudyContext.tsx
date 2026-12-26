@@ -1,3 +1,4 @@
+import { newDraw, usePrize, type Draw } from '../utils/wheel';
 import { applyReward, type RewardAction } from '../utils/rewards';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -219,6 +220,8 @@ interface StudyContextValue {
   state: StudyState;
   activeProfileId: string;
   profiles: StudentProfileMeta[];
+  spin: () => Draw | undefined;
+  redeemPrize: (level:number) => boolean;
   reward: (action: RewardAction) => void;
   switchProfile: (profileId: string) => void;
   masteredQuestionSet: Set<string>;
@@ -283,11 +286,18 @@ interface StudyContextValue {
 
 const StudyContext = createContext<StudyContextValue | null>(null);
 
+function readProfileRaw(profileId: string) {
+  try { return localStorage.getItem(getProfileStorageKey(profileId)); }
+  catch { return undefined; }
+}
+
 export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [activeProfileId, setActiveProfileId] = useState<string>(loadActiveProfileId);
   const [state, setState] = useState<StudyState>(() => loadStateFromStorage(loadActiveProfileId()));
   // Visiting the updated site or switching profiles must not rewrite saved progress.
   const loadedSnapshot = useRef(state);
+  const [initialRaw] = useState(() => readProfileRaw(activeProfileId));
+  const lastSavedRaw = useRef(initialRaw);
   const [saveError, setSaveError] = useState(false);
   const [remoteContent, setRemoteContent] = useState<ClassContentPayload | null>(loadRemoteCache);
   const [syncStatus, setSyncStatus] = useState<'idle' | 'syncing' | 'synced' | 'error'>('idle');
@@ -303,8 +313,13 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (previous) {
         const saved = JSON.parse(previous);
         if (!saved || typeof saved !== 'object' || Array.isArray(saved)) throw new Error('Invalid profile');
+        if (JSON.stringify(saved.draws ?? []) !== JSON.stringify(loadedSnapshot.current.draws ?? [])) {
+          throw new Error('Prize history changed in another tab');
+        }
       }
-      window.localStorage.setItem(key, JSON.stringify(state));
+      const serialized = JSON.stringify(state);
+      window.localStorage.setItem(key, serialized);
+      lastSavedRaw.current = serialized;
       loadedSnapshot.current = state;
       setSaveError(false);
     } catch {
@@ -352,7 +367,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         id: `lvl-${currentLevel.level}-${Date.now()}`,
         kind: 'level',
         title: `升級啦！Lv.${currentLevel.level} ${currentLevel.title}`,
-        subtitle: `累積經驗值達到 ${state.xp} XP，繼續朝期末考滿分前進！`,
+        subtitle: `獲得 ${currentLevel.level-prevLevelRef.current} 次抽獎機會，快到星星商店轉一轉！`,
         color: '#D97706',
       });
     }
@@ -997,6 +1012,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       prevUnlockedRef.current = new Set(nextState.unlockedBadges);
       prevLevelRef.current = getLevelInfo(nextState.xp).level;
       loadedSnapshot.current = nextState;
+      lastSavedRaw.current = readProfileRaw(nextProfileId);
       setActiveProfileId(nextProfileId);
       setState(nextState);
       const profileName =
@@ -1026,11 +1042,39 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     [state.perfectPaperIds],
   );
 
+  // Persist before animation. Reloading or leaving the shop must not allow a reroll.
+  const saveWheel = (next: StudyState) => {
+    if (state !== loadedSnapshot.current || next === state) return false;
+    try {
+      const key = getProfileStorageKey(activeProfileId);
+      const raw = localStorage.getItem(key);
+      if (raw !== lastSavedRaw.current) return false;
+      const saved = raw === null ? undefined : JSON.parse(raw);
+      if (raw !== null && (!saved || typeof saved !== 'object' || Array.isArray(saved))) return false;
+      if (JSON.stringify(saved?.draws ?? []) !== JSON.stringify(state.draws ?? [])) return false;
+      if (saved && saved.xp !== state.xp) return false;
+      const serialized = JSON.stringify(next);
+      localStorage.setItem(key, serialized);
+      lastSavedRaw.current = serialized;
+      loadedSnapshot.current = next;
+      setState(next);
+      setSaveError(false);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
   const value: StudyContextValue = {
     state,
     activeProfileId,
     profiles: STUDENT_PROFILES,
     switchProfile,
+    spin: () => {
+      const draw = newDraw(state);
+      if (draw && saveWheel({...state,draws:[...(state.draws ?? []),draw]})) return draw;
+    },
+    redeemPrize: level => saveWheel(usePrize(state,level,Date.now())),
     reward: action => {
       const now = Date.now();
       setState(prev=>applyReward(prev,action,now));

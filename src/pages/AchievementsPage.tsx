@@ -1,3 +1,4 @@
+import { PrizeWheel } from '../components/PrizeWheel';
 import { RewardShop } from '../components/RewardShop';
 import React from 'react';
 import { Award, CheckCircle2, Flame, Lock, Star, Trophy } from 'lucide-react';
@@ -28,6 +29,7 @@ export const AchievementsPage: React.FC = () => {
         </p>
       </div>
 
+      <PrizeWheel />
       <RewardShop />
       {/* Level & Lifetime Stats */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">

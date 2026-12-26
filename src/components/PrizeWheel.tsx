@@ -1,0 +1,84 @@
+import { useEffect, useState } from 'react';
+import { useStudy } from '../context/StudyContext';
+import { chances, sectors, type Draw } from '../utils/wheel';
+import { getLevelInfo } from '../utils/gamification';
+
+const gradient = 'conic-gradient('+sectors.map(p=>p.color+' '+p.start+'% '+p.end+'%').join(',')+')';
+const findPrize = (d:Draw) => sectors.find(p=>p.id===d.prize)!;
+const dateLabel = (time:number) => new Date(time).toLocaleString('zh-TW',{dateStyle:'short',timeStyle:'short'});
+
+export function PrizeWheel() {
+  const {state,spin,redeemPrize} = useStudy();
+  const records = state.draws ?? [];
+  const latest = records.at(-1);
+  const available = chances(state);
+  const info = getLevelInfo(state.xp);
+  const [angle,setAngle] = useState(latest ? 360-findPrize(latest).angle : -9);
+  const [busy,setBusy] = useState(false);
+  const [error,setError] = useState(false);
+  useEffect(()=>{
+    if (!busy) return;
+    const timer = setTimeout(()=>setBusy(false),3150);
+    return ()=>clearTimeout(timer);
+  },[busy]);
+  function start() {
+    if (busy || !available.length) return;
+    const draw = spin();
+    setError(!draw);
+    if (!draw) return;
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    setBusy(!reduced);
+    setAngle(a=>Math.ceil(a/360)*360+5*360-findPrize(draw).angle);
+  }
+  const shown = busy ? records.slice(0,-1) : records;
+  const pending = shown.filter(d=>d.prize!=='next' && !d.usedAt).length;
+  return <section className="rounded-3xl bg-indigo-950 text-white p-4 sm:p-6 space-y-5" aria-label="升級抽獎">
+    <div className="flex items-center justify-between gap-2 flex-wrap">
+      <h3 className="font-black text-xl">升級幸運轉盤</h3>
+      <span className="rounded-full px-3 py-1 text-sm font-bold bg-indigo-800">{state.studentName} · Lv.{info.level}</span>
+    </div>
+    <div className="grid md:grid-cols-2 items-center gap-5">
+      <div className="relative mx-auto w-full max-w-72 aspect-square" aria-hidden="true">
+        <div className="absolute inset-0 rounded-full border-[6px] border-indigo-400 shadow-xl overflow-hidden"
+          style={{background:gradient,transform:'rotate('+angle+'deg)',transition:busy?'transform 3s cubic-bezier(.15,.72,.16,1)':'none'}}>
+          <svg viewBox="0 0 300 300" className="w-full h-full">
+            {sectors.map(p=><g key={p.id}>
+              <path d="M150 150V0" stroke="#312e81" strokeWidth="2" transform={'rotate('+p.start*3.6+' 150 150)'}/>
+              <text x="150" y="39" textAnchor="middle" fontSize="24" transform={'rotate('+p.angle+' 150 150)'}>{p.icon}</text>
+            </g>)}
+          </svg>
+        </div>
+        <div className="absolute -top-2 left-1/2 -translate-x-1/2 border-x-[14px] border-x-transparent border-t-[30px] border-t-yellow-300 drop-shadow-md"/>
+        <div className="absolute inset-[36%] rounded-full grid place-items-center text-yellow-300 bg-indigo-950 border-4 border-white text-3xl shadow-lg">★</div>
+      </div>
+      <div className="space-y-3">
+        <p className="text-sm text-indigo-100">從 Lv.2 起，每升一級可抽一次。機會能累積，不扣星星。抽到「下次再抽」也會用掉一次機會。</p>
+        <ul className="space-y-1">{sectors.map(p=><li key={p.id} className="flex items-center gap-2 text-sm font-bold">
+          <span className="rounded-lg w-7 h-7 grid place-items-center" style={{background:p.color}}>{p.icon}</span>
+          {p.label}<span className="ml-auto tabular-nums">{p.weight}%</span>
+        </li>)}</ul>
+        <button type="button" disabled={busy || !available.length} onClick={start}
+          className="w-full bg-yellow-300 text-indigo-950 disabled:bg-indigo-800 disabled:text-indigo-100 rounded-2xl p-3 font-black hover:brightness-105">
+          {busy?'轉盤旋轉中…':available.length?'開始抽獎 · 剩 '+available.length+' 次':info.isMaxLevel?'已用完所有升級機會':'再累積 '+(info.nextLevelXp!-state.xp)+' XP 就能抽獎'}
+        </button>
+        {error && <p role="alert">無法儲存，請確認瀏覽器儲存空間並重新載入。這次操作未完成。</p>}
+        <div role="status" className="text-center text-yellow-200 font-bold">
+          {!busy && latest && (latest.prize==='next'?'🌙 下次再抽，繼續加油！':'最近抽到 '+findPrize(latest).icon+' '+findPrize(latest).label)}
+        </div>
+      </div>
+    </div>
+    <div className="bg-white rounded-2xl p-4 text-slate-900">
+      <h4 className="font-black">我的抽獎紀錄 · {pending} 份待使用</h4>
+      {!shown.length && <p className="text-sm text-slate-600 mt-2">抽獎結果會保存在這台裝置的目前帳號。</p>}
+      {shown.slice().reverse().map(d=><div key={d.level} className="flex items-center justify-between gap-2 flex-wrap border-t border-slate-200 pt-3 mt-3">
+        <div><strong>{findPrize(d).icon} {findPrize(d).label}</strong>
+          <p className="text-xs text-slate-500">Lv.{d.level} · {dateLabel(d.date)}</p></div>
+        {d.prize==='next'?<span className="text-sm">未中獎</span>:d.usedAt?
+          <span className="text-sm text-slate-600">已使用 · {dateLabel(d.usedAt)}</span>:
+          <button type="button" className="text-sm bg-indigo-100 text-indigo-900 rounded-xl p-2 font-bold" onClick={()=>{
+            if (window.confirm('請家長確認已使用「'+findPrize(d).label+'」。確認後會留下使用紀錄。')) setError(!redeemPrize(d.level));
+          }}>家長確認已使用</button>}
+      </div>)}
+    </div>
+  </section>;
+}
