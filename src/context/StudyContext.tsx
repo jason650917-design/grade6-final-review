@@ -1,4 +1,4 @@
-import { newDraw, usePrize, type Draw } from '../utils/wheel';
+import { newDraw, usePrize, type Draw, type SpinSource } from '../utils/wheel';
 import { applyReward, type RewardAction } from '../utils/rewards';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -220,8 +220,8 @@ interface StudyContextValue {
   state: StudyState;
   activeProfileId: string;
   profiles: StudentProfileMeta[];
-  spin: () => Draw | undefined;
-  redeemPrize: (level:number) => boolean;
+  spin: (source?:SpinSource) => Draw | undefined;
+  redeemPrize: (record:Draw) => boolean;
   reward: (action: RewardAction) => void;
   switchProfile: (profileId: string) => void;
   masteredQuestionSet: Set<string>;
@@ -1070,11 +1070,11 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     activeProfileId,
     profiles: STUDENT_PROFILES,
     switchProfile,
-    spin: () => {
-      const draw = newDraw(state);
+    spin: source => {
+      const draw = newDraw(state,source);
       if (draw && saveWheel({...state,draws:[...(state.draws ?? []),draw]})) return draw;
     },
-    redeemPrize: level => saveWheel(usePrize(state,level,Date.now())),
+    redeemPrize: record => saveWheel(usePrize(state,record,Date.now())),
     reward: action => {
       const now = Date.now();
       setState(prev=>applyReward(prev,action,now));

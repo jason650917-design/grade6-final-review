@@ -1,3 +1,5 @@
+import { balance } from "../utils/rewards";
+import { xpChances } from "../utils/wheel";
 import { render, screen, fireEvent, cleanup, act } from '@testing-library/react';
 import { it, vi, expect, afterEach } from 'vitest';
 import { PrizeWheel } from './PrizeWheel';
@@ -19,7 +21,7 @@ function open(...tickets:number[]){
 }
 it('allocates the 100 tickets exactly and lands inside the matching slice',()=>{
   const hits = Array.from({length:100},(_,i)=>pickPrize(i).id);
-  expect(sectors.map(p=>hits.filter(id=>id===p.id).length)).toEqual([5,10,10,35,20,20]);
+  expect(sectors.map(p=>hits.filter(id=>id===p.id).length)).toEqual([5,10,10,35,15,25]);
   for(const p of sectors) expect(pickPrize(Math.floor(p.angle/3.6)).id).toBe(p.id);
 });
 it('grants once per level including old XP, multi-level jumps and max level',()=>{
@@ -28,7 +30,7 @@ it('grants once per level including old XP, multi-level jumps and max level',()=
     expect(chances({...s,xp})).toHaveLength(count);
   open();
   expect(ctx.spin()).toBeUndefined();
-  expect(screen.getByText(/再累積 150 XP/).hasAttribute('disabled')).toBe(true);
+  expect(screen.getByText(/升級還需 150 XP/).hasAttribute('disabled')).toBe(true);
 });
 it('saves before animation, handles repeated clicks, switches, reloads, prize usage and backups',()=>{
   vi.useFakeTimers();
@@ -44,7 +46,7 @@ it('saves before animation, handles repeated clicks, switches, reloads, prize us
   expect(ctx.state.draws?.[0].prize).toBe('restaurant');
   fireEvent.click(screen.getByText('家長確認已使用'));
   expect(ctx.state.draws?.[0].usedAt).toBeTruthy();
-  expect(usePrize(ctx.state,2,99)).toBe(ctx.state);
+  expect(usePrize(ctx.state,ctx.state.draws![0],99)).toBe(ctx.state);
   fireEvent.click(screen.getByText(/開始抽獎/));
   act(()=>vi.advanceTimersByTime(3200));
   expect(screen.getByText('未中獎')).toBeTruthy();
@@ -71,4 +73,64 @@ it('does not grant a result on storage failure or replace a newer draw',()=>{
   localStorage.setItem(key,other);
   expect(ctx.spin()).toBeUndefined();
   expect(localStorage.getItem(key)).toBe(other);
+});
+
+it('credits accumulated XP milestones independently of old level tickets',()=>{
+  expect(xpChances({...createInitialState(),xp:1999})).toBe(0);
+  expect(xpChances({...createInitialState(),xp:2000})).toBe(1);
+  const legacy={level:2,prize:'next',date:4};
+  localStorage.setItem(key,JSON.stringify({...createInitialState(),xp:4000,stars:9,draws:[legacy]}));
+  const view=open(74,75);
+  act(()=>{ctx.spin('xp')});
+  act(()=>{ctx.spin('xp')});
+  expect(ctx.spin('xp')).toBeUndefined();
+  expect(ctx.state.draws).toMatchObject([legacy,{milestone:2000,prize:'tv'},{milestone:4000,prize:'next'}]);
+  expect(chances(ctx.state)).toEqual([3,4,5,6]);
+  expect(ctx.state.xp).toBe(4000);
+  expect(balance(ctx.state)).toBe(9);
+  view.unmount();
+  open();
+  expect(xpChances(ctx.state)).toBe(0);
+  expect(xpChances({...ctx.state,xp:6000})).toBe(1);
+});
+
+it('charges only confirmed star draws from available stars and keeps prizes distinct',()=>{
+  vi.useFakeTimers();
+  const confirm=vi.fn().mockReturnValueOnce(false).mockReturnValue(true);
+  vi.stubGlobal('confirm',confirm);
+  localStorage.setItem(key,JSON.stringify({...createInitialState(),stars:26,
+    redemptions:[{id:'game',cost:8,status:'pending',date:1}]}));
+  const view=open(0,0);
+  fireEvent.click(screen.getByText(/用 9 顆星抽獎/));
+  expect(balance(ctx.state)).toBe(18);
+  for(const remaining of [9,0]){
+    fireEvent.click(screen.getByText(/用 9 顆星抽獎/));
+    act(()=>vi.advanceTimersByTime(3200));
+    expect(balance(ctx.state)).toBe(remaining);
+  }
+  expect(ctx.spin('stars')).toBeUndefined();
+  expect(ctx.state.stars).toBe(26);
+  fireEvent.click(screen.getAllByText('家長確認已使用')[0]);
+  expect(ctx.state.draws![1].usedAt).toBeTruthy();
+  expect(ctx.state.draws![0].usedAt).toBeUndefined();
+  view.unmount();
+  open();
+  expect(balance(ctx.state)).toBe(0);
+  expect(ctx.state.draws).toHaveLength(2);
+  act(()=>ctx.switchProfile('anzhu'));
+  expect(ctx.state.draws).toBeUndefined();
+  expect(balance(ctx.state)).toBe(0);
+});
+
+it('charges 9 for a miss and never charges a failed save',()=>{
+  localStorage.setItem(key,JSON.stringify({...createInitialState(),stars:17}));
+  open(75,75);
+  const failure=vi.spyOn(Storage.prototype,'setItem').mockImplementation(()=>{throw Error('quota')});
+  expect(ctx.spin('stars')).toBeUndefined();
+  expect(balance(ctx.state)).toBe(17);
+  failure.mockRestore();
+  act(()=>{ctx.spin('stars')});
+  expect(ctx.state.draws![0].prize).toBe('next');
+  expect(balance(ctx.state)).toBe(8);
+  expect(ctx.spin('stars')).toBeUndefined();
 });
