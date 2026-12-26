@@ -24,10 +24,10 @@ it('allocates the 100 tickets exactly and lands inside the matching slice',()=>{
   expect(sectors.map(p=>hits.filter(id=>id===p.id).length)).toEqual([5,10,10,35,15,25]);
   for(const p of sectors) expect(pickPrize(Math.floor(p.angle/3.6)).id).toBe(p.id);
 });
-it('grants once per level including old XP, multi-level jumps and max level',()=>{
+it('grants once per level including old XP, multi-level jumps and extended levels',()=>{
   const s=createInitialState();
-  for(const [xp,count] of [[0,0],[149,0],[150,1],[399,1],[400,2],[800,3],[1400,4],[2200,5],[3000,5]])
-    expect(chances({...s,xp})).toHaveLength(count);
+  for(const [xp,count] of [[0,0],[149,0],[150,1],[399,1],[400,2],[800,3],[1400,4],[2200,5],[3000,5],[3200,6],[4400,7],[5800,8],[7400,9]])
+    expect(chances({...s,xp}).count).toBe(count);
   open();
   expect(ctx.spin()).toBeUndefined();
   expect(screen.getByText(/升級還需 150 XP/).hasAttribute('disabled')).toBe(true);
@@ -85,7 +85,7 @@ it('credits accumulated XP milestones independently of old level tickets',()=>{
   act(()=>{ctx.spin('xp')});
   expect(ctx.spin('xp')).toBeUndefined();
   expect(ctx.state.draws).toMatchObject([legacy,{milestone:2000,prize:'tv'},{milestone:4000,prize:'next'}]);
-  expect(chances(ctx.state)).toEqual([3,4,5,6]);
+  expect(chances(ctx.state)).toEqual({count:5,next:3});
   expect(ctx.state.xp).toBe(4000);
   expect(balance(ctx.state)).toBe(9);
   view.unmount();
@@ -133,4 +133,22 @@ it('charges 9 for a miss and never charges a failed save',()=>{
   expect(ctx.state.draws![0].prize).toBe('next');
   expect(balance(ctx.state)).toBe(8);
   expect(ctx.spin('stars')).toBeUndefined();
+});
+
+it('grants only unclaimed levels above the previous cap and persists them separately',()=>{
+  const draws = [2,3,4,5,6].map(level=>({level,prize:'drink',date:level,usedAt:10}));
+  localStorage.setItem(key,JSON.stringify({...createInitialState(),xp:4400,stars:15,draws}));
+  const view=open(0,99);
+  expect(chances(ctx.state)).toEqual({next:7,count:2});
+  act(()=>{ctx.spin('level')});
+  act(()=>{ctx.spin('level')});
+  expect(ctx.spin('level')).toBeUndefined();
+  view.unmount();
+  open();
+  expect(ctx.state.draws?.slice(0,5)).toEqual(draws);
+  expect(ctx.state.draws?.slice(5).map(d=>d.level)).toEqual([7,8]);
+  expect(chances(ctx.state).count).toBe(0);
+  expect(screen.getByText('升級還需 1400 XP')).toBeTruthy();
+  expect(xpChances(ctx.state)).toBe(2);
+  expect(balance(ctx.state)).toBe(15);
 });

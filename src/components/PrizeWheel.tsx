@@ -61,9 +61,9 @@ export function PrizeWheel() {
           <span className="rounded-lg w-7 h-7 grid place-items-center" style={{background:p.color}}>{p.icon}</span>
           {p.label}<span className="ml-auto tabular-nums">{p.weight}%</span>
         </li>)}</ul>
-        <button type="button" disabled={busy || !available.length} onClick={()=>start('level')}
+        <button type="button" disabled={busy || !available.count} onClick={()=>start('level')}
           className="w-full bg-yellow-300 text-indigo-950 disabled:bg-indigo-800 disabled:text-indigo-100 rounded-2xl p-3 font-black hover:brightness-105">
-          {busy?'轉盤旋轉中…':available.length?'升級 · 開始抽獎 · 剩 '+available.length+' 次':info.isMaxLevel?'升級 · 已達最高等級':'升級還需 '+(info.nextLevelXp!-state.xp)+' XP'}
+          {busy?'轉盤旋轉中…':available.count?'升級 · 開始抽獎 · 剩 '+available.count+' 次':'升級還需 '+(info.nextLevelXp-state.xp)+' XP'}
         </button>
         <button type="button" disabled={busy || !xpLeft} onClick={()=>start('xp')}
           className="w-full bg-emerald-300 text-indigo-950 disabled:bg-indigo-800 disabled:text-indigo-100 rounded-2xl p-3 font-bold">

@@ -3,6 +3,7 @@ import {
   evaluateNewBadges,
   getDaysUntilExam,
   getLevelInfo,
+  levelAt,
   updateDailyStreak,
 } from './gamification';
 import { createInitialState } from '../context/StudyContext';
@@ -16,8 +17,26 @@ describe('gamification', () => {
 
     const lv6 = getLevelInfo(3000);
     expect(lv6.level).toBe(6);
-    expect(lv6.isMaxLevel).toBe(true);
-    expect(lv6.progressPct).toBe(100);
+    expect(lv6.nextLevelXp).toBe(3200);
+    expect(lv6.progressPct).toBe(80);
+  });
+
+  it('preserves all existing levels and increases the XP gap at every step',()=>{
+    expect(Array.from({length:10},(_,i)=>levelAt(i+1).minXp))
+      .toEqual([0,150,400,800,1400,2200,3200,4400,5800,7400]);
+    let cost = 0;
+    for (let n=2;n<=1000;n++) {
+      const threshold = levelAt(n).minXp;
+      const before = getLevelInfo(threshold-1);
+      const at = getLevelInfo(threshold);
+      expect(before.level).toBe(n-1);
+      expect(before.progressPct).toBeLessThan(100);
+      expect(at.level).toBe(n);
+      expect(at.progressPct).toBe(0);
+      expect(threshold-before.currentTierMinXp).toBeGreaterThan(cost);
+      cost = threshold-before.currentTierMinXp;
+    }
+    expect(getLevelInfo(levelAt(1000000).minXp).level).toBe(1000000);
   });
 
   it('updates daily streak on consecutive, same, and missed days', () => {

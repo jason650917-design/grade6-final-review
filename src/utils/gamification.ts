@@ -24,48 +24,40 @@ export interface LevelInfo {
   title: string;
   currentXp: number;
   currentTierMinXp: number;
-  nextLevelXp: number | null;
+  nextLevelXp: number;
   progressPct: number;
-  isMaxLevel: boolean;
 }
 
-/** Determine level tier and progress bar percentage from total XP. */
+// Preserve all six original thresholds. After Lv.6 each step costs 200 XP
+// more than the previous one: 1000, 1200, 1400, ...
+const base = LEVELS[LEVELS.length - 1];
+const titles = ['解題高手', '知識探險家', '五科達人', '學習大師', '智慧領航員'];
+
+export function levelAt(level: number) {
+  if (level <= base.level) return LEVELS[level - 1];
+  const n = level - base.level;
+  const round = Math.floor((n - 1) / titles.length) + 1;
+  const title = titles[(n - 1) % titles.length] + (round > 1 ? ' ' + round : '');
+  return { level, title, minXp: base.minXp + 100 * n * (n + 9) };
+}
+
 export function getLevelInfo(xp: number): LevelInfo {
-  const safeXp = Math.max(0, xp);
-  let current = LEVELS[0];
-  let next: (typeof LEVELS)[number] | null = null;
-
-  for (let i = 0; i < LEVELS.length; i += 1) {
-    if (safeXp >= LEVELS[i].minXp) {
-      current = LEVELS[i];
-      next = i + 1 < LEVELS.length ? LEVELS[i + 1] : null;
-    }
-  }
-
-  if (!next) {
-    return {
-      level: current.level,
-      title: current.title,
-      currentXp: safeXp,
-      currentTierMinXp: current.minXp,
-      nextLevelXp: null,
-      progressPct: 100,
-      isMaxLevel: true,
-    };
-  }
-
-  const span = next.minXp - current.minXp;
-  const gained = safeXp - current.minXp;
-  const progressPct = Math.min(100, Math.max(0, Math.round((gained / span) * 100)));
-
+  const safeXp = Number.isFinite(xp) ? Math.max(0, xp) : 0;
+  // Invert the cumulative cost, then check the exact integer boundaries.
+  let level = safeXp < base.minXp
+    ? LEVELS.filter(l => l.minXp <= safeXp).length
+    : base.level + Math.floor(Math.sqrt((safeXp - base.minXp) / 100 + 20.25) - 4.5);
+  if (levelAt(level).minXp > safeXp) level--;
+  if (levelAt(level + 1).minXp <= safeXp) level++;
+  const current = levelAt(level);
+  const next = levelAt(level + 1);
   return {
-    level: current.level,
+    level,
     title: current.title,
     currentXp: safeXp,
     currentTierMinXp: current.minXp,
     nextLevelXp: next.minXp,
-    progressPct,
-    isMaxLevel: false,
+    progressPct: Math.floor(100 * (safeXp-current.minXp) / (next.minXp-current.minXp)),
   };
 }
 

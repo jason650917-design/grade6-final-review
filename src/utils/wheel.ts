@@ -30,8 +30,12 @@ export type Draw = {
 
 export function chances(s:StudyState) {
   const level = getLevelInfo(s.xp).level;
-  return Array.from({length:level-1},(_,i)=>i+2)
-    .filter(n=>!s.draws?.some(d=>(d.source ?? "level")==="level" && d.level===n));
+  const claimed = new Set((s.draws ?? [])
+    .filter(d => (d.source ?? 'level') === 'level' && d.level >= 2 && d.level <= level)
+    .map(d => d.level));
+  let next = 2;
+  while (claimed.has(next)) next++;
+  return { count: level - 1 - claimed.size, next: next <= level ? next : undefined };
 }
 
 export function pickPrize(ticket:number) {
@@ -45,7 +49,7 @@ export function xpChances(s:StudyState) {
 }
 
 export function newDraw(s:StudyState,source:SpinSource='level'):Draw | undefined {
-  const level = source==='level' ? chances(s)[0] : getLevelInfo(s.xp).level;
+  const level = source==='level' ? chances(s).next : getLevelInfo(s.xp).level;
   if (!level) return;
   if (source==='stars' && balance(s)<STAR_SPIN_COST) return;
   if (source==='xp' && !xpChances(s)) return;

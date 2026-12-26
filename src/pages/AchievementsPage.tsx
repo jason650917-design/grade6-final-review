@@ -2,9 +2,9 @@ import { PrizeWheel } from '../components/PrizeWheel';
 import { RewardShop } from '../components/RewardShop';
 import React from 'react';
 import { Award, CheckCircle2, Flame, Lock, Star, Trophy } from 'lucide-react';
-import { BADGES, LEVELS } from '../data';
+import { BADGES } from '../data';
 import { useStudy } from '../context/StudyContext';
-import { getLevelInfo } from '../utils/gamification';
+import { getLevelInfo, levelAt } from '../utils/gamification';
 import { BadgeIcon } from '../components/SubjectIcon';
 
 export const AchievementsPage: React.FC = () => {
@@ -56,11 +56,9 @@ export const AchievementsPage: React.FC = () => {
 
           <div className="space-y-2">
             <div className="flex justify-between text-xs font-bold text-slate-600">
-              <span>距離下一等級</span>
+              <span>距離 Lv.{levelInfo.level + 1}</span>
               <span className="font-mono-num">
-                {levelInfo.isMaxLevel
-                  ? '已達最高等級！'
-                  : `還差 ${(levelInfo.nextLevelXp ?? 0) - state.xp} XP`}
+                還差 {(levelInfo.nextLevelXp - state.xp).toLocaleString('zh-TW')} XP
               </span>
             </div>
             <div className="h-3 bg-slate-100 rounded-full overflow-hidden">
@@ -71,22 +69,26 @@ export const AchievementsPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Level Roadmap */}
+          <p className="text-sm text-slate-600">
+            等級無上限，每升一級送一次抽獎。從 Lv.6 升到 Lv.7 需要 1,000 XP，之後每級多 200 XP。
+          </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 pt-2">
-            {LEVELS.map((lv) => {
+            {Array.from({length:6}, (_,i)=>levelAt(Math.max(1,levelInfo.level-2)+i)).map((lv) => {
               const reached = state.xp >= lv.minXp;
               return (
                 <div
                   key={lv.level}
                   className={`p-2.5 rounded-xl border text-center ${
-                    reached
+                    lv.level === levelInfo.level
+                      ? 'bg-indigo-700 text-white border-indigo-800'
+                      : reached
                       ? 'bg-amber-50 border-amber-200 text-amber-900'
                       : 'bg-slate-50 border-slate-200 text-slate-400'
                   }`}
                 >
                   <p className="text-[11px] font-mono-num font-bold">Lv.{lv.level}</p>
-                  <p className="text-xs font-bold truncate mt-0.5">{lv.title}</p>
-                  <p className="text-[10px] font-mono-num mt-0.5">{lv.minXp} XP</p>
+                  <p className="text-xs font-bold mt-0.5">{lv.title}</p>
+                  <p className="text-[10px] font-mono-num mt-0.5">{lv.minXp.toLocaleString('zh-TW')} XP</p>
                 </div>
               );
             })}
