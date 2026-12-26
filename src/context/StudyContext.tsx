@@ -1,3 +1,4 @@
+import { applyReward, type RewardAction } from '../utils/rewards';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BADGES,
@@ -218,6 +219,7 @@ interface StudyContextValue {
   state: StudyState;
   activeProfileId: string;
   profiles: StudentProfileMeta[];
+  reward: (action: RewardAction) => void;
   switchProfile: (profileId: string) => void;
   masteredQuestionSet: Set<string>;
   firstTryCorrectSet: Set<string>;
@@ -1029,6 +1031,10 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     activeProfileId,
     profiles: STUDENT_PROFILES,
     switchProfile,
+    reward: action => {
+      const now = Date.now();
+      setState(prev=>applyReward(prev,action,now));
+    },
     masteredQuestionSet,
     firstTryCorrectSet,
     perfectPaperSet,

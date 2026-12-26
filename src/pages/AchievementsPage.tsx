@@ -1,3 +1,4 @@
+import { RewardShop } from '../components/RewardShop';
 import React from 'react';
 import { Award, CheckCircle2, Flame, Lock, Star, Trophy } from 'lucide-react';
 import { BADGES, LEVELS } from '../data';
@@ -27,6 +28,7 @@ export const AchievementsPage: React.FC = () => {
         </p>
       </div>
 
+      <RewardShop />
       {/* Level & Lifetime Stats */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="lg:col-span-2 bg-white rounded-3xl border border-[#E7E2D8] p-6 space-y-5 shadow-xs">
@@ -114,7 +116,7 @@ export const AchievementsPage: React.FC = () => {
           <div className="p-3.5 rounded-2xl bg-[#FAF8F4] border border-[#E7E2D8]">
             <p className="text-xs text-slate-500 font-semibold flex items-center gap-1">
               <Star className="w-3.5 h-3.5 text-amber-500" />
-              收集星星
+              累積獲得星星
             </p>
             <p className="text-2xl font-black font-mono-num text-amber-600 mt-1">
               {state.stars} 顆

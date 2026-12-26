@@ -1,3 +1,5 @@
+import { Timer } from './RewardShop';
+import { balance, avatar } from '../utils/rewards';
 import React from 'react';
 import {
   AlertCircle,
@@ -82,8 +84,8 @@ export const Layout: React.FC<LayoutProps> = ({ activeTab, onSelectTab, children
     },
     {
       id: 'achievements',
-      label: '成就徽章館',
-      shortLabel: '成就',
+      label: '成就與星星商店',
+      shortLabel: '兌換',
       icon: <Award className="w-5 h-5" />,
     },
     {
@@ -126,7 +128,7 @@ export const Layout: React.FC<LayoutProps> = ({ activeTab, onSelectTab, children
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                {p.name}
+                {activeProfileId === p.id && avatar(state)}{p.name}
               </button>
             );
           })}
@@ -151,7 +153,7 @@ export const Layout: React.FC<LayoutProps> = ({ activeTab, onSelectTab, children
           <div className="mt-2.5 flex items-center justify-between text-xs text-slate-600">
             <span className="inline-flex items-center gap-1 font-semibold">
               <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
-              <span className="font-mono-num">{state.stars}</span> 星星
+              <span className="font-mono-num">{balance(state)}</span> 星星
             </span>
             <span className="inline-flex items-center gap-1 font-semibold">
               <Flame className="w-3.5 h-3.5 text-orange-500 fill-orange-400" />
@@ -235,18 +237,19 @@ export const Layout: React.FC<LayoutProps> = ({ activeTab, onSelectTab, children
                     activeProfileId === p.id ? 'bg-slate-900 text-white' : 'text-slate-500'
                   }`}
                 >
-                  {p.name}
+                  {activeProfileId === p.id && avatar(state)}{p.name}
                 </button>
               ))}
             </div>
             <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800 font-mono-num">
               <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
-              {state.stars}
+              {balance(state)}
             </span>
           </div>
         </header>
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8 pb-24 md:pb-10 max-w-6xl w-full mx-auto">
+          {getLevelInfo(state.xp).level>=2 && <Timer show={activeTab==='achievements'} />}
           {children}
         </main>
       </div>

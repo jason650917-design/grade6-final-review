@@ -152,6 +152,8 @@ export interface StudyState {
   dailyGoalQuestions: number;
   xp: number;
   stars: number;
+  avatarId?: string;
+  redemptions?: import('../utils/rewards').Redemption[];
   dailyStreak: number;
   lastStudyDate: string;
   todayDate: string;
