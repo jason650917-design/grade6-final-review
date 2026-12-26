@@ -72,7 +72,7 @@ export const ENGLISH_QUESTIONS: Question[] = [
     unitId: 'en-u3',
     type: 'single',
     difficulty: 'easy',
-    prompt: 'A: Do you play basketball after school?\nB: ______ I play baseball.',
+    prompt: "A: Do you play basketball after school?\nB: ______ I only play baseball.",
     options: [
       "No, I don't.",
       'Yes, I am.',
@@ -80,7 +80,7 @@ export const ENGLISH_QUESTIONS: Question[] = [
       'Yes, I do.',
     ],
     answer: "No, I don't.",
-    explanation: '題目問的是「打籃球嗎？」，回答說「我打棒球」，所以要先否定回答 No, I don\'t.。',
+    explanation: "only 表示只打棒球，所以要否定。Do you 開頭的問句用 No, I don’t. 回答。",
     source: 'builtin',
   },
   {

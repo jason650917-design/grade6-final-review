@@ -23,13 +23,25 @@ export const PAPER_QUESTIONS: Question[] = [
   ...(paperEnglishJson as Question[]),
 ];
 
+// Keep the printed order on exam papers. Rotate only independent seed choices.
+const seedQuestions = [
+  ...ENGLISH_QUESTIONS, ...CHINESE_QUESTIONS, ...MATH_QUESTIONS,
+  ...SCIENCE_QUESTIONS, ...SOCIAL_QUESTIONS,
+];
+let choiceNumber = 0;
+const balancedSeeds = seedQuestions.map((q) => {
+  if (q.type !== 'single' || !q.options) return q;
+  const options = [...q.options];
+  const pos = [2, 0, 3, 1, 3, 2, 1, 0, 1, 3, 0, 2, 0, 1, 2, 3][choiceNumber++ % 16] % options.length;
+  const from = options.indexOf(q.answer);
+  if (from < 0) throw new Error(q.id);
+  [options[from], options[pos]] = [options[pos], options[from]];
+  return { ...q, options };
+});
+
 export const BUILTIN_QUESTIONS: Question[] = [
   ...PAPER_QUESTIONS,
-  ...ENGLISH_QUESTIONS,
-  ...CHINESE_QUESTIONS,
-  ...MATH_QUESTIONS,
-  ...SCIENCE_QUESTIONS,
-  ...SOCIAL_QUESTIONS,
+  ...balancedSeeds,
 ];
 
 export const BUILTIN_FLASHCARDS: Flashcard[] = [

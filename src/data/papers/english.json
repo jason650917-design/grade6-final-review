@@ -16,7 +16,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Circle 仔細聽，圈出正確的發音字母或音組",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/01_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -35,7 +36,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Circle 仔細聽，圈出正確的發音字母或音組",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/01_02.mp3"
   },
   {
     "unitId": "en-rev",
@@ -54,7 +56,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Circle 仔細聽，圈出正確的發音字母或音組",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/01_03.mp3"
   },
   {
     "unitId": "en-rev",
@@ -73,7 +76,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Circle 仔細聽，圈出正確的發音字母或音組",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/01_04.mp3"
   },
   {
     "unitId": "en-rev",
@@ -93,7 +97,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Write 仔細聽，寫出正確的發音字母或音組",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/02_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -113,7 +118,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Check 仔細聽，勾選正確的發音例字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/03_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -133,7 +139,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Check 仔細聽，勾選正確的發音例字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/03_02.mp3"
   },
   {
     "unitId": "en-rev",
@@ -153,7 +160,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Check 仔細聽，勾選正確的發音例字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/03_03.mp3"
   },
   {
     "unitId": "en-rev",
@@ -173,7 +181,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Check 仔細聽，勾選正確的發音例字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/03_04.mp3"
   },
   {
     "unitId": "en-rev",
@@ -193,7 +202,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Check 仔細聽，勾選正確的發音例字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/03_05.mp3"
   },
   {
     "unitId": "en-rev",
@@ -213,7 +223,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Check 仔細聽，勾選正確的發音例字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/03_06.mp3"
   },
   {
     "unitId": "en-rev",
@@ -233,7 +244,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Choose 仔細聽，選出正確的音組",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/04_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -253,7 +265,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Choose 仔細聽，選出正確的音組",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/04_02.mp3"
   },
   {
     "unitId": "en-rev",
@@ -273,7 +286,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Choose 仔細聽，選出正確的音組",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/04_03.mp3"
   },
   {
     "unitId": "en-rev",
@@ -293,7 +307,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Choose 仔細聽，選出正確的音組",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/04_04.mp3"
   },
   {
     "unitId": "en-rev",
@@ -313,7 +328,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Choose 仔細聽，選出正確的音組",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/04_05.mp3"
   },
   {
     "unitId": "en-rev",
@@ -328,7 +344,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Mark O or X 仔細聽，畫線字母發音相同畫○，不同畫╳",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/05_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -336,14 +353,15 @@
     "type": "boolean",
     "difficulty": "medium",
     "speakText": "coach, couch",
-    "prompt": "仔細聽下面兩個單字 coach / couch，判斷畫線部分母音發音是否相同？（畫線比較部分：o vs a vs ou）",
+    "prompt": "聽錄音，比較 coach 的 oa 和 couch 的 ou，母音發音是否相同？",
     "answer": "X",
-    "explanation": "錄音稿：coach, couch（畫線比較部分：o vs a vs ou），兩字發音不同 (X)。",
+    "explanation": "coach（oa）和 couch（ou）的母音發音不同。",
     "id": "en115-01a-018",
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Mark O or X 仔細聽，畫線字母發音相同畫○，不同畫╳",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/05_02.mp3"
   },
   {
     "unitId": "en-rev",
@@ -358,7 +376,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Mark O or X 仔細聽，畫線字母發音相同畫○，不同畫╳",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/05_03.mp3"
   },
   {
     "unitId": "en-rev",
@@ -366,14 +385,15 @@
     "type": "boolean",
     "difficulty": "medium",
     "speakText": "avoid, annoy",
-    "prompt": "仔細聽下面兩個單字 avoid / annoy，判斷畫線部分母音發音是否相同？（畫線比較部分：oi vs o vs y）",
+    "prompt": "聽錄音，比較 avoid 的 oi 和 annoy 的 oy，母音發音是否相同？",
     "answer": "O",
-    "explanation": "錄音稿：avoid, annoy（畫線比較部分：oi vs o vs y），兩字發音相同 (O)。",
+    "explanation": "avoid（oi）和 annoy（oy）的母音發音相同。",
     "id": "en115-01a-020",
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Mark O or X 仔細聽，畫線字母發音相同畫○，不同畫╳",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/05_04.mp3"
   },
   {
     "unitId": "en-rev",
@@ -381,14 +401,15 @@
     "type": "boolean",
     "difficulty": "medium",
     "speakText": "soil, soybeans",
-    "prompt": "仔細聽下面兩個單字 soil / soybeans，判斷畫線部分母音發音是否相同？（畫線比較部分：oi vs o vs y）",
+    "prompt": "聽錄音，比較 soil 的 oi 和 soybeans 的 oy，母音發音是否相同？",
     "answer": "O",
-    "explanation": "錄音稿：soil, soybeans（畫線比較部分：oi vs o vs y），兩字發音相同 (O)。",
+    "explanation": "soil（oi）和 soybeans（oy）的母音發音相同。",
     "id": "en115-01a-021",
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Mark O or X 仔細聽，畫線字母發音相同畫○，不同畫╳",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/05_05.mp3"
   },
   {
     "unitId": "en-rev",
@@ -396,14 +417,15 @@
     "type": "boolean",
     "difficulty": "medium",
     "speakText": "coy, cay",
-    "prompt": "仔細聽下面兩個單字 coy / cay，判斷畫線部分母音發音是否相同？（畫線比較部分：o vs y vs ay）",
+    "prompt": "聽錄音，比較 coy 的 oy 和 cay 的 ay，母音發音是否相同？",
     "answer": "X",
-    "explanation": "錄音稿：coy, cay（畫線比較部分：o vs y vs ay），兩字發音不同 (X)。",
+    "explanation": "coy（oy）和 cay（ay）的母音發音不同。",
     "id": "en115-01a-022",
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Mark O or X 仔細聽，畫線字母發音相同畫○，不同畫╳",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/05_06.mp3"
   },
   {
     "unitId": "en-rev",
@@ -411,7 +433,7 @@
     "type": "fill",
     "difficulty": "medium",
     "speakText": "1. shower 2. sheer 3. share",
-    "prompt": "仔細聽錄音順序，依序寫出「sheer / shower / share」對應的順序編號（用頓號或空白分隔，例如：2、1、3）：",
+    "prompt": "仔細聽錄音順序，依序寫出「sheer / shower / share」對應的順序編號（用頓號或空白分隔）：",
     "answer": "2、1、3",
     "acceptedAnswers": [
       "2、1、3",
@@ -426,7 +448,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Number 仔細聽，依聽到的發音例字順序，寫出正確的號碼",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/06_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -434,7 +457,7 @@
     "type": "fill",
     "difficulty": "medium",
     "speakText": "1. ploy 2. play 3. plow",
-    "prompt": "仔細聽錄音順序，依序寫出「ploy / plow / play」對應的順序編號（用頓號或空白分隔，例如：2、1、3）：",
+    "prompt": "仔細聽錄音順序，依序寫出「ploy / plow / play」對應的順序編號（用頓號或空白分隔）：",
     "answer": "1、3、2",
     "acceptedAnswers": [
       "1、3、2",
@@ -449,7 +472,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Number 仔細聽，依聽到的發音例字順序，寫出正確的號碼",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/06_02.mp3"
   },
   {
     "unitId": "en-u3",
@@ -469,7 +493,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Check 仔細聽，勾選正確的單字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/07_01.mp3"
   },
   {
     "unitId": "en-u3",
@@ -489,7 +514,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Check 仔細聽，勾選正確的單字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/07_02.mp3"
   },
   {
     "unitId": "en-u4",
@@ -509,7 +535,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Check 仔細聽，勾選正確的單字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/07_03.mp3"
   },
   {
     "unitId": "en-u3",
@@ -529,7 +556,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Check 仔細聽，勾選正確的單字圖片",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/08_01.mp3"
   },
   {
     "unitId": "en-u3",
@@ -549,7 +577,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Check 仔細聽，勾選正確的單字圖片",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/08_02.mp3"
   },
   {
     "unitId": "en-u4",
@@ -570,7 +599,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Choose 仔細聽，依聽到的句子，選出正確的單字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/09_01.mp3"
   },
   {
     "unitId": "en-u3",
@@ -591,7 +621,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Choose 仔細聽，依聽到的句子，選出正確的單字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/09_02.mp3"
   },
   {
     "unitId": "en-u3",
@@ -612,7 +643,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Choose 仔細聽，依聽到的句子，選出正確的單字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/09_03.mp3"
   },
   {
     "unitId": "en-u4",
@@ -620,7 +652,7 @@
     "type": "fill",
     "difficulty": "medium",
     "speakText": "1. do my homework, 2. go home, 3. have lunch",
-    "prompt": "仔細聽錄音順序，依序寫出「do my homework / have lunch / go home」對應的順序編號（用頓號或空白分隔，例如：2、1、3）：",
+    "prompt": "仔細聽錄音順序，依序寫出「do my homework / have lunch / go home」對應的順序編號（用頓號或空白分隔）：",
     "answer": "1、3、2",
     "acceptedAnswers": [
       "1、3、2",
@@ -635,7 +667,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Number 仔細聽，將聽到的單字依序編號",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/10_01.mp3"
   },
   {
     "unitId": "en-u3",
@@ -643,7 +676,7 @@
     "type": "fill",
     "difficulty": "medium",
     "speakText": "1. watch TV, 2. play basketball, 3. listen to music",
-    "prompt": "仔細聽錄音順序，依序寫出「listen to music / watch TV / play basketball」對應的順序編號（用頓號或空白分隔，例如：2、1、3）：",
+    "prompt": "仔細聽錄音順序，依序寫出「listen to music / watch TV / play basketball」對應的順序編號（用頓號或空白分隔）：",
     "answer": "3、1、2",
     "acceptedAnswers": [
       "3、1、2",
@@ -658,7 +691,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Number 仔細聽，將聽到的單字依序編號",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/10_02.mp3"
   },
   {
     "unitId": "en-u4",
@@ -677,7 +711,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Write 仔細聽，寫出正確的單字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/11_01.mp3"
   },
   {
     "unitId": "en-u3",
@@ -696,7 +731,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Write 仔細聽，寫出正確的單字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/11_02.mp3"
   },
   {
     "unitId": "en-rev",
@@ -715,7 +751,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Write 仔細聽，寫出正確的單字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/11_03.mp3"
   },
   {
     "unitId": "en-u4",
@@ -723,7 +760,7 @@
     "type": "fill",
     "difficulty": "medium",
     "speakText": "It’s Saturday. Amy’s mother gets up at 8:30, but Amy and her father get up at 9:30. Amy’s mother has lunch at 11:30, but Amy and her father have lunch at 12:30. After lunch, Amy’s father goes jogging and plays basketball in the park. He goes home at 4:20 and takes a shower at 4:30. Amy studies English, and her mother listens to music at home. Then, they have dinner together and watch TV at 8:00. It’s 10:30 now. Time for bed.",
-    "prompt": "仔細聽短文內容，填入 Dad 第1列活動【起床 (get up)】的時間（例如 9:30）：",
+    "prompt": "仔細聽短文內容，填入 Dad 第1列活動【起床 (get up)】的時間（請用「時:分」格式）：",
     "answer": "9:30",
     "acceptedAnswers": [
       "9:30"
@@ -734,7 +771,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Fill In 仔細聽，並完成填空",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/12_01.mp3"
   },
   {
     "unitId": "en-u4",
@@ -742,7 +780,7 @@
     "type": "fill",
     "difficulty": "medium",
     "speakText": "It’s Saturday. Amy’s mother gets up at 8:30, but Amy and her father get up at 9:30. Amy’s mother has lunch at 11:30, but Amy and her father have lunch at 12:30. After lunch, Amy’s father goes jogging and plays basketball in the park. He goes home at 4:20 and takes a shower at 4:30. Amy studies English, and her mother listens to music at home. Then, they have dinner together and watch TV at 8:00. It’s 10:30 now. Time for bed.",
-    "prompt": "仔細聽短文內容，填入 Amy 第1列活動【起床 (get up)】的時間（例如 9:30）：",
+    "prompt": "仔細聽短文內容，填入 Amy 第1列活動【起床 (get up)】的時間（請用「時:分」格式）：",
     "answer": "9:30",
     "acceptedAnswers": [
       "9:30"
@@ -753,7 +791,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Fill In 仔細聽，並完成填空",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/12_01.mp3"
   },
   {
     "unitId": "en-u4",
@@ -761,7 +800,7 @@
     "type": "fill",
     "difficulty": "medium",
     "speakText": "It’s Saturday. Amy’s mother gets up at 8:30, but Amy and her father get up at 9:30. Amy’s mother has lunch at 11:30, but Amy and her father have lunch at 12:30. After lunch, Amy’s father goes jogging and plays basketball in the park. He goes home at 4:20 and takes a shower at 4:30. Amy studies English, and her mother listens to music at home. Then, they have dinner together and watch TV at 8:00. It’s 10:30 now. Time for bed.",
-    "prompt": "仔細聽短文內容，填入 Mom 第2列活動【吃午餐 (have lunch)】的時間（例如 9:30）：",
+    "prompt": "仔細聽短文內容，填入 Mom 第2列活動【吃午餐 (have lunch)】的時間（請用「時:分」格式）：",
     "answer": "11:30",
     "acceptedAnswers": [
       "11:30"
@@ -772,7 +811,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Fill In 仔細聽，並完成填空",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/12_01.mp3"
   },
   {
     "unitId": "en-u4",
@@ -780,7 +820,7 @@
     "type": "fill",
     "difficulty": "medium",
     "speakText": "It’s Saturday. Amy’s mother gets up at 8:30, but Amy and her father get up at 9:30. Amy’s mother has lunch at 11:30, but Amy and her father have lunch at 12:30. After lunch, Amy’s father goes jogging and plays basketball in the park. He goes home at 4:20 and takes a shower at 4:30. Amy studies English, and her mother listens to music at home. Then, they have dinner together and watch TV at 8:00. It’s 10:30 now. Time for bed.",
-    "prompt": "仔細聽短文內容，填入 Dad 第2列活動【吃午餐 (have lunch)】的時間（例如 9:30）：",
+    "prompt": "仔細聽短文內容，填入 Dad 第2列活動【吃午餐 (have lunch)】的時間（請用「時:分」格式）：",
     "answer": "12:30",
     "acceptedAnswers": [
       "12:30"
@@ -791,7 +831,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Fill In 仔細聽，並完成填空",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/12_01.mp3"
   },
   {
     "unitId": "en-u4",
@@ -799,7 +840,7 @@
     "type": "fill",
     "difficulty": "medium",
     "speakText": "It’s Saturday. Amy’s mother gets up at 8:30, but Amy and her father get up at 9:30. Amy’s mother has lunch at 11:30, but Amy and her father have lunch at 12:30. After lunch, Amy’s father goes jogging and plays basketball in the park. He goes home at 4:20 and takes a shower at 4:30. Amy studies English, and her mother listens to music at home. Then, they have dinner together and watch TV at 8:00. It’s 10:30 now. Time for bed.",
-    "prompt": "仔細聽短文內容，填入 Dad 第3列活動【洗澡 (take a shower)】的時間（例如 9:30）：",
+    "prompt": "仔細聽短文內容，填入 Dad 第3列活動【洗澡 (take a shower)】的時間（請用「時:分」格式）：",
     "answer": "4:30",
     "acceptedAnswers": [
       "4:30"
@@ -810,7 +851,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Fill In 仔細聽，並完成填空",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/12_01.mp3"
   },
   {
     "unitId": "en-u4",
@@ -818,7 +860,7 @@
     "type": "fill",
     "difficulty": "medium",
     "speakText": "It’s Saturday. Amy’s mother gets up at 8:30, but Amy and her father get up at 9:30. Amy’s mother has lunch at 11:30, but Amy and her father have lunch at 12:30. After lunch, Amy’s father goes jogging and plays basketball in the park. He goes home at 4:20 and takes a shower at 4:30. Amy studies English, and her mother listens to music at home. Then, they have dinner together and watch TV at 8:00. It’s 10:30 now. Time for bed.",
-    "prompt": "仔細聽短文內容，填入 Mom 第5列活動【上床睡覺 (go to bed)】的時間（例如 9:30）：",
+    "prompt": "仔細聽短文內容，填入 Mom 第5列活動【上床睡覺 (go to bed)】的時間（請用「時:分」格式）：",
     "answer": "10:30",
     "acceptedAnswers": [
       "10:30"
@@ -829,7 +871,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Fill In 仔細聽，並完成填空",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/12_01.mp3"
   },
   {
     "unitId": "en-u3",
@@ -844,7 +887,40 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Mark O or X 仔細聽，敘述正確的畫○，錯誤的畫╳",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/13_01.mp3"
+  },
+  {
+    "unitId": "en-u3",
+    "paperQuestionNo": "聽短文判斷 13_01 (2)",
+    "type": "boolean",
+    "difficulty": "medium",
+    "speakText": "Max and Ted are brothers, but they’re different. Max surfs the Internet at home in his free time, but Ted rides a bike in the park. Every morning, Max gets up at 6:30 and goes to school at 7:00. Ted gets up at 7:30 and goes to school at 8:00. Their mom and dad are angry at Ted every day.",
+    "prompt": "聽錄音，判斷這句話是否正確。\nMax gets up at 6:30.",
+    "answer": "O",
+    "explanation": "Max 六點半起床，七點上學。",
+    "id": "en115-01a-044-part2",
+    "subjectId": "english",
+    "paperId": "en-115-01a",
+    "section": "Listen and Mark O or X 仔細聽，敘述正確的畫○，錯誤的畫╳",
+    "source": "builtin",
+    "audioUrl": "./listening/1/13_01.mp3"
+  },
+  {
+    "unitId": "en-u3",
+    "paperQuestionNo": "聽短文判斷 13_01 (3)",
+    "type": "boolean",
+    "difficulty": "medium",
+    "speakText": "Max and Ted are brothers, but they’re different. Max surfs the Internet at home in his free time, but Ted rides a bike in the park. Every morning, Max gets up at 6:30 and goes to school at 7:00. Ted gets up at 7:30 and goes to school at 8:00. Their mom and dad are angry at Ted every day.",
+    "prompt": "聽錄音，判斷這句話是否正確。\nTed goes to school at 7:30.",
+    "answer": "X",
+    "explanation": "Ted 七點半起床，八點才上學。",
+    "id": "en115-01a-044-part3",
+    "subjectId": "english",
+    "paperId": "en-115-01a",
+    "section": "Listen and Mark O or X 仔細聽，敘述正確的畫○，錯誤的畫╳",
+    "source": "builtin",
+    "audioUrl": "./listening/1/13_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -863,7 +939,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Check 仔細聽，勾選出符合對話內容的句子",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/14_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -882,7 +959,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Check 仔細聽，勾選出符合對話內容的句子",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/14_02.mp3"
   },
   {
     "unitId": "en-rev",
@@ -901,7 +979,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Check 仔細聽，勾選出符合對話內容的句子",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/14_03.mp3"
   },
   {
     "unitId": "en-rev",
@@ -922,7 +1001,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Choose 仔細聽，選出正確的句子",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/15_01.mp3"
   },
   {
     "unitId": "en-u4",
@@ -943,7 +1023,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Choose 仔細聽，選出正確的句子",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/15_02.mp3"
   },
   {
     "unitId": "en-rev",
@@ -964,7 +1045,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Choose 仔細聽，選出正確的句子",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/15_03.mp3"
   },
   {
     "unitId": "en-u3",
@@ -985,7 +1067,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Choose 仔細聽，選出正確的句子",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/15_04.mp3"
   },
   {
     "unitId": "en-u3",
@@ -1006,7 +1089,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Choose 仔細聽，選出正確的句子",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/15_05.mp3"
   },
   {
     "unitId": "en-u3",
@@ -1026,7 +1110,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Choose 仔細聽，選出正確的圖片",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/16_01.mp3"
   },
   {
     "unitId": "en-u3",
@@ -1046,7 +1131,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Choose 仔細聽，選出正確的圖片",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/16_02.mp3"
   },
   {
     "unitId": "en-u4",
@@ -1066,7 +1152,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Choose 仔細聽，選出正確的圖片",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/16_03.mp3"
   },
   {
     "unitId": "en-u3",
@@ -1086,7 +1173,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Choose 仔細聽，選出正確的圖片",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/16_04.mp3"
   },
   {
     "unitId": "en-rev",
@@ -1106,7 +1194,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Choose 仔細聽，選出適當的回應句",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/17_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -1118,18 +1207,37 @@
     "options": [
       "She listens to music.",
       "She reads books.",
-      "She goes jogging. （　）(２) What does Sam do in his free time?",
-      "He rides a bike.",
-      "He listens to music.",
-      "He watches TV."
+      "She goes jogging."
     ],
-    "answer": "He watches TV.",
-    "explanation": "錄音稿：A: Why is Penny so sad? B: It’s raining, and she can’t go out. That’s why. A: I see. What does she do in her free time? B: She goes jogging and rides a bike in her free time. A: How about her brother, Sam? B: He likes to stay home. He listens to music and reads books in his free time. A: Wow! They’re so different!\n正確答案：He watches TV.。",
+    "answer": "She goes jogging.",
+    "explanation": "Penny 會慢跑和騎腳踏車。選項中只有慢跑符合。",
     "id": "en115-01a-058",
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Choose 仔細聽對話或短文，選出適當的答案",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/18_01.mp3"
+  },
+  {
+    "unitId": "en-rev",
+    "paperQuestionNo": "聽力短文第1組(2)",
+    "type": "single",
+    "difficulty": "medium",
+    "speakText": "Why is Penny so sad? It’s raining, and she can’t go out. That’s why. I see. What does she do in her free time? She goes jogging and rides a bike in her free time. How about her brother, Sam? He likes to stay home. He listens to music and reads books in his free time. Wow! They’re so different!",
+    "prompt": "What does Sam do in his free time?",
+    "options": [
+      "He rides a bike.",
+      "He listens to music.",
+      "He watches TV."
+    ],
+    "answer": "He listens to music.",
+    "explanation": "Sam 在家聽音樂、看書。三個選項中符合的是聽音樂。",
+    "id": "en115-01a-058-b",
+    "subjectId": "english",
+    "paperId": "en-115-01a",
+    "section": "Listen and Choose 仔細聽對話或短文，選出適當的答案",
+    "source": "builtin",
+    "audioUrl": "./listening/1/18_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -1141,18 +1249,37 @@
     "options": [
       "She takes a shower at 8:30.",
       "She takes a shower at 9:30.",
-      "She takes a shower at 11:30. （　）(２) What time do Sally and Amy do their homework?",
-      "They do their homework at 4:30.",
-      "They do their homework at 5:00.",
-      "They do their homework at 7:00."
+      "She takes a shower at 11:30."
     ],
-    "answer": "They do their homework at 4:30.",
-    "explanation": "錄音稿：Sally is eleven years old. From Monday to Friday, she gets up at 7:00 and goes to school at 7:30. At school, she has lunch with Amy at 11:30. They’re good friends. They go home at 4:30 and do their homework together at 5:00. Sally takes a shower at 8:30 and goes to bed at 9:30.\n正確答案：They do their homework at 4:30.。",
+    "answer": "She takes a shower at 8:30.",
+    "explanation": "Sally 八點半洗澡，九點半就寢。",
     "id": "en115-01a-059",
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Choose 仔細聽對話或短文，選出適當的答案",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/18_02.mp3"
+  },
+  {
+    "unitId": "en-rev",
+    "paperQuestionNo": "聽力短文第2組(2)",
+    "type": "single",
+    "difficulty": "medium",
+    "speakText": "Sally is eleven years old. From Monday to Friday, she gets up at 7:00 and goes to school at 7:30. At school, she has lunch with Amy at 11:30. They’re good friends. They go home at 4:30 and do their homework together at 5:00. Sally takes a shower at 8:30 and goes to bed at 9:30.",
+    "prompt": "What time do Sally and Amy do their homework?",
+    "options": [
+      "They do their homework at 4:30.",
+      "They do their homework at 5:00.",
+      "They do their homework at 7:00."
+    ],
+    "answer": "They do their homework at 5:00.",
+    "explanation": "兩人四點半回家，五點才一起寫功課。",
+    "id": "en115-01a-059-b",
+    "subjectId": "english",
+    "paperId": "en-115-01a",
+    "section": "Listen and Choose 仔細聽對話或短文，選出適當的答案",
+    "source": "builtin",
+    "audioUrl": "./listening/1/18_02.mp3"
   },
   {
     "unitId": "en-rev",
@@ -1164,18 +1291,37 @@
     "options": [
       "He surfs the Internet.",
       "He studies English.",
-      "He plays basketball. （　）(２) What does Jason do after school on Thursday?",
-      "He watches TV.",
-      "He surfs the Internet.",
-      "He studies English."
+      "He plays basketball."
     ],
-    "answer": "He surfs the Internet.",
-    "explanation": "錄音稿：A: It’s Sunday. What do you do on weekends, Jason? B: I study English on weekends. A: Study English? B: Yes. From Monday to Wednesday, I surf the Internet after school. On Thursday and Friday, I watch TV after school, so I study English on weekends. A: I see.\n正確答案：He surfs the Internet.。",
+    "answer": "He studies English.",
+    "explanation": "Jason 週末讀英文，星期一到三放學後才上網。",
     "id": "en115-01a-060",
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Choose 仔細聽對話或短文，選出適當的答案",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/18_03.mp3"
+  },
+  {
+    "unitId": "en-rev",
+    "paperQuestionNo": "聽力短文第3組(2)",
+    "type": "single",
+    "difficulty": "medium",
+    "speakText": "It’s Sunday. What do you do on weekends, Jason? I study English on weekends. Study English? Yes. From Monday to Wednesday, I surf the Internet after school. On Thursday and Friday, I watch TV after school, so I study English on weekends. I see.",
+    "prompt": "What does Jason do after school on Thursday?",
+    "options": [
+      "He watches TV.",
+      "He surfs the Internet.",
+      "He studies English."
+    ],
+    "answer": "He watches TV.",
+    "explanation": "星期四和星期五放學後，Jason 會看電視。",
+    "id": "en115-01a-060-b",
+    "subjectId": "english",
+    "paperId": "en-115-01a",
+    "section": "Listen and Choose 仔細聽對話或短文，選出適當的答案",
+    "source": "builtin",
+    "audioUrl": "./listening/1/18_03.mp3"
   },
   {
     "unitId": "en-rev",
@@ -1191,7 +1337,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Mark O or X 仔細聽，錄音內容和圖片相符畫○，不符畫╳",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/19_01.mp3"
   },
   {
     "unitId": "en-u3",
@@ -1207,7 +1354,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Mark O or X 仔細聽，錄音內容和圖片相符畫○，不符畫╳",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/19_02.mp3"
   },
   {
     "unitId": "en-u4",
@@ -1223,7 +1371,8 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Mark O or X 仔細聽，錄音內容和圖片相符畫○，不符畫╳",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/19_03.mp3"
   },
   {
     "unitId": "en-u4",
@@ -1239,21 +1388,22 @@
     "subjectId": "english",
     "paperId": "en-115-01a",
     "section": "Listen and Mark O or X 仔細聽，錄音內容和圖片相符畫○，不符畫╳",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/1/19_04.mp3"
   },
   {
     "unitId": "en-u3",
     "paperQuestionNo": "Look 第1題",
     "type": "single",
     "difficulty": "medium",
-    "prompt": "看圖選出正確的答案：",
+    "prompt": "選出與其他兩個選項不同類的單字或片語。",
     "options": [
       "by metro",
       "on foot",
       "listen to music"
     ],
     "answer": "listen to music",
-    "explanation": "正確答案為「listen to music」。",
+    "explanation": "不同類的是 listen to music。另外兩項都是交通方式。",
     "id": "en115-01b-001",
     "subjectId": "english",
     "paperId": "en-115-01b",
@@ -1664,11 +1814,11 @@
   },
   {
     "unitId": "en-rev",
-    "paperQuestionNo": "圖文配對 第1組(1)",
+    "paperQuestionNo": "圖句配對 第1組 第1圖",
     "type": "single",
     "difficulty": "medium",
     "imageUrl": "./figures/en115-01-fig33.png",
-    "prompt": "仔細看這張圖片，選出最符合圖片情境的英文句子。",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
     "options": [
       "My father is having lunch in the park.",
       "My brother does his homework at six.",
@@ -1685,11 +1835,11 @@
   },
   {
     "unitId": "en-u3",
-    "paperQuestionNo": "圖文配對 第1組(2)",
+    "paperQuestionNo": "圖句配對 第1組 第2圖",
     "type": "single",
     "difficulty": "medium",
     "imageUrl": "./figures/en115-01-fig34.png",
-    "prompt": "仔細看這張圖片，選出最符合圖片情境的英文句子。",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
     "options": [
       "My father is having lunch in the park.",
       "My brother does his homework at six.",
@@ -1706,11 +1856,53 @@
   },
   {
     "unitId": "en-u3",
-    "paperQuestionNo": "圖文配對 第2組(1)",
+    "paperQuestionNo": "圖句配對 第1組 第3圖",
+    "type": "single",
+    "difficulty": "medium",
+    "imageUrl": "./figures/pair-1-1-3.png",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
+    "options": [
+      "My father is having lunch in the park.",
+      "My brother does his homework at six.",
+      "Tony studies English in his free time.",
+      "Maya listens to music in her free time."
+    ],
+    "answer": "My father is having lunch in the park.",
+    "explanation": "依照圖片中的活動，對應的句子是「My father is having lunch in the park.」",
+    "id": "en115-01b-024-img3",
+    "subjectId": "english",
+    "paperId": "en-115-01b",
+    "section": "Read and Write 將句子代號填入對應的圖片空格中",
+    "source": "builtin"
+  },
+  {
+    "unitId": "en-u3",
+    "paperQuestionNo": "圖句配對 第1組 第4圖",
+    "type": "single",
+    "difficulty": "medium",
+    "imageUrl": "./figures/pair-1-1-4.png",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
+    "options": [
+      "My father is having lunch in the park.",
+      "My brother does his homework at six.",
+      "Tony studies English in his free time.",
+      "Maya listens to music in her free time."
+    ],
+    "answer": "Maya listens to music in her free time.",
+    "explanation": "依照圖片中的活動，對應的句子是「Maya listens to music in her free time.」",
+    "id": "en115-01b-024-img4",
+    "subjectId": "english",
+    "paperId": "en-115-01b",
+    "section": "Read and Write 將句子代號填入對應的圖片空格中",
+    "source": "builtin"
+  },
+  {
+    "unitId": "en-u3",
+    "paperQuestionNo": "圖句配對 第2組 第1圖",
     "type": "single",
     "difficulty": "medium",
     "imageUrl": "./figures/en115-01-fig35.png",
-    "prompt": "仔細看這張圖片，選出最符合圖片情境的英文句子。",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
     "options": [
       "My sister watches TV on weekends.",
       "The girls play basketball on weekends.",
@@ -1727,11 +1919,11 @@
   },
   {
     "unitId": "en-u3",
-    "paperQuestionNo": "圖文配對 第2組(2)",
+    "paperQuestionNo": "圖句配對 第2組 第2圖",
     "type": "single",
     "difficulty": "medium",
     "imageUrl": "./figures/en115-01-fig36.png",
-    "prompt": "仔細看這張圖片，選出最符合圖片情境的英文句子。",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
     "options": [
       "My sister watches TV on weekends.",
       "The girls play basketball on weekends.",
@@ -1748,11 +1940,53 @@
   },
   {
     "unitId": "en-u3",
-    "paperQuestionNo": "圖文配對 第3組(1)",
+    "paperQuestionNo": "圖句配對 第2組 第3圖",
+    "type": "single",
+    "difficulty": "medium",
+    "imageUrl": "./figures/pair-1-2-3.png",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
+    "options": [
+      "My sister watches TV on weekends.",
+      "The girls play basketball on weekends.",
+      "Jessica goes jogging on weekends.",
+      "She surfs the Internet on weekends."
+    ],
+    "answer": "My sister watches TV on weekends.",
+    "explanation": "依照圖片中的活動，對應的句子是「My sister watches TV on weekends.」",
+    "id": "en115-01b-026-img3",
+    "subjectId": "english",
+    "paperId": "en-115-01b",
+    "section": "Read and Write 將句子代號填入對應的圖片空格中",
+    "source": "builtin"
+  },
+  {
+    "unitId": "en-u3",
+    "paperQuestionNo": "圖句配對 第2組 第4圖",
+    "type": "single",
+    "difficulty": "medium",
+    "imageUrl": "./figures/pair-1-2-4.png",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
+    "options": [
+      "My sister watches TV on weekends.",
+      "The girls play basketball on weekends.",
+      "Jessica goes jogging on weekends.",
+      "She surfs the Internet on weekends."
+    ],
+    "answer": "She surfs the Internet on weekends.",
+    "explanation": "依照圖片中的活動，對應的句子是「She surfs the Internet on weekends.」",
+    "id": "en115-01b-026-img4",
+    "subjectId": "english",
+    "paperId": "en-115-01b",
+    "section": "Read and Write 將句子代號填入對應的圖片空格中",
+    "source": "builtin"
+  },
+  {
+    "unitId": "en-u3",
+    "paperQuestionNo": "圖句配對 第3組 第1圖",
     "type": "single",
     "difficulty": "medium",
     "imageUrl": "./figures/en115-01-fig37.png",
-    "prompt": "仔細看這張圖片，選出最符合圖片情境的英文句子。",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
     "options": [
       "My sister watches TV at 8:30.",
       "I surf the Internet on weekends.",
@@ -1769,11 +2003,11 @@
   },
   {
     "unitId": "en-u3",
-    "paperQuestionNo": "圖文配對 第3組(2)",
+    "paperQuestionNo": "圖句配對 第3組 第2圖",
     "type": "single",
     "difficulty": "medium",
     "imageUrl": "./figures/en115-01-fig38.png",
-    "prompt": "仔細看這張圖片，選出最符合圖片情境的英文句子。",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
     "options": [
       "My sister watches TV at 8:30.",
       "I surf the Internet on weekends.",
@@ -1789,12 +2023,54 @@
     "source": "builtin"
   },
   {
+    "unitId": "en-u3",
+    "paperQuestionNo": "圖句配對 第3組 第3圖",
+    "type": "single",
+    "difficulty": "medium",
+    "imageUrl": "./figures/pair-1-3-3.png",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
+    "options": [
+      "My sister watches TV at 8:30.",
+      "I surf the Internet on weekends.",
+      "Joy goes to bed at 9:30.",
+      "Mandy gets up at 8:30 on weekends."
+    ],
+    "answer": "Mandy gets up at 8:30 on weekends.",
+    "explanation": "依照圖片中的活動，對應的句子是「Mandy gets up at 8:30 on weekends.」",
+    "id": "en115-01b-028-img3",
+    "subjectId": "english",
+    "paperId": "en-115-01b",
+    "section": "Read and Write 將句子代號填入對應的圖片空格中",
+    "source": "builtin"
+  },
+  {
+    "unitId": "en-u3",
+    "paperQuestionNo": "圖句配對 第3組 第4圖",
+    "type": "single",
+    "difficulty": "medium",
+    "imageUrl": "./figures/pair-1-3-4.png",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
+    "options": [
+      "My sister watches TV at 8:30.",
+      "I surf the Internet on weekends.",
+      "Joy goes to bed at 9:30.",
+      "Mandy gets up at 8:30 on weekends."
+    ],
+    "answer": "Joy goes to bed at 9:30.",
+    "explanation": "依照圖片中的活動，對應的句子是「Joy goes to bed at 9:30.」",
+    "id": "en115-01b-028-img4",
+    "subjectId": "english",
+    "paperId": "en-115-01b",
+    "section": "Read and Write 將句子代號填入對應的圖片空格中",
+    "source": "builtin"
+  },
+  {
     "unitId": "en-u4",
-    "paperQuestionNo": "圖文配對 第4組(1)",
+    "paperQuestionNo": "圖句配對 第4組 第1圖",
     "type": "single",
     "difficulty": "medium",
     "imageUrl": "./figures/en115-01-fig39.png",
-    "prompt": "仔細看這張圖片，選出最符合圖片情境的英文句子。",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
     "options": [
       "Leah and Mike ride their bikes in their free time.",
       "They go home at five forty.",
@@ -1811,11 +2087,11 @@
   },
   {
     "unitId": "en-u3",
-    "paperQuestionNo": "圖文配對 第4組(2)",
+    "paperQuestionNo": "圖句配對 第4組 第2圖",
     "type": "single",
     "difficulty": "medium",
     "imageUrl": "./figures/en115-01-fig40.png",
-    "prompt": "仔細看這張圖片，選出最符合圖片情境的英文句子。",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
     "options": [
       "Leah and Mike ride their bikes in their free time.",
       "They go home at five forty.",
@@ -1831,11 +2107,53 @@
     "source": "builtin"
   },
   {
+    "unitId": "en-u3",
+    "paperQuestionNo": "圖句配對 第4組 第3圖",
+    "type": "single",
+    "difficulty": "medium",
+    "imageUrl": "./figures/pair-1-4-3.png",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
+    "options": [
+      "Leah and Mike ride their bikes in their free time.",
+      "They go home at five forty.",
+      "The girls play basketball after school.",
+      "The students go to school at seven thirty."
+    ],
+    "answer": "They go home at five forty.",
+    "explanation": "依照圖片中的活動，對應的句子是「They go home at five forty.」",
+    "id": "en115-01b-030-img3",
+    "subjectId": "english",
+    "paperId": "en-115-01b",
+    "section": "Read and Write 將句子代號填入對應的圖片空格中",
+    "source": "builtin"
+  },
+  {
+    "unitId": "en-u3",
+    "paperQuestionNo": "圖句配對 第4組 第4圖",
+    "type": "single",
+    "difficulty": "medium",
+    "imageUrl": "./figures/pair-1-4-4.png",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
+    "options": [
+      "Leah and Mike ride their bikes in their free time.",
+      "They go home at five forty.",
+      "The girls play basketball after school.",
+      "The students go to school at seven thirty."
+    ],
+    "answer": "The girls play basketball after school.",
+    "explanation": "依照圖片中的活動，對應的句子是「The girls play basketball after school.」",
+    "id": "en115-01b-030-img4",
+    "subjectId": "english",
+    "paperId": "en-115-01b",
+    "section": "Read and Write 將句子代號填入對應的圖片空格中",
+    "source": "builtin"
+  },
+  {
     "unitId": "en-rev",
     "paperQuestionNo": "對話排序",
     "type": "fill",
     "difficulty": "medium",
-    "prompt": "請依對話合理先後順序，由上到下填入這 4 句的順序編號（用頓號或空白分隔，例如 2、1、4、3）：\n(1) I watch TV.\n(2) What do you do in your free time?\n(3) Me, too.\n(4) How about you?",
+    "prompt": "請依對話合理先後順序，由上到下填入這 4 句的順序編號（用頓號或空白分隔）：\n(1) I watch TV.\n(2) What do you do in your free time?\n(3) Me, too.\n(4) How about you?",
     "answer": "2、1、4、3",
     "acceptedAnswers": [
       "2、1、4、3",
@@ -2893,7 +3211,7 @@
     "type": "fill",
     "difficulty": "medium",
     "passage": "Brenda goes to school at 8:00 with her friend, Lisa. They go to school by bus. They have PE class at 10:00. They play football together. They have their lunch at 12:00. After lunch, they listen to beautiful music in music class. They go to Brenda’s house at 3:45. They do their homework together at 4:30. After they finish their homework, Lisa goes home at 5:30.\n＊beautiful 美妙的　finish 完成",
-    "prompt": "請依短文填寫「go to school」的正確時間（例如 8:00）：",
+    "prompt": "請依短文填寫「go to school」的正確時間（請用「時:分」格式）：",
     "answer": "8:00",
     "acceptedAnswers": [
       "8:00"
@@ -2911,7 +3229,7 @@
     "type": "fill",
     "difficulty": "medium",
     "passage": "Brenda goes to school at 8:00 with her friend, Lisa. They go to school by bus. They have PE class at 10:00. They play football together. They have their lunch at 12:00. After lunch, they listen to beautiful music in music class. They go to Brenda’s house at 3:45. They do their homework together at 4:30. After they finish their homework, Lisa goes home at 5:30.\n＊beautiful 美妙的　finish 完成",
-    "prompt": "請依短文填寫「PE class」的正確時間（例如 8:00）：",
+    "prompt": "請依短文填寫「PE class」的正確時間（請用「時:分」格式）：",
     "answer": "10:00",
     "acceptedAnswers": [
       "10:00"
@@ -2929,7 +3247,7 @@
     "type": "fill",
     "difficulty": "medium",
     "passage": "Brenda goes to school at 8:00 with her friend, Lisa. They go to school by bus. They have PE class at 10:00. They play football together. They have their lunch at 12:00. After lunch, they listen to beautiful music in music class. They go to Brenda’s house at 3:45. They do their homework together at 4:30. After they finish their homework, Lisa goes home at 5:30.\n＊beautiful 美妙的　finish 完成",
-    "prompt": "請依短文填寫「lunch」的正確時間（例如 8:00）：",
+    "prompt": "請依短文填寫「lunch」的正確時間（請用「時:分」格式）：",
     "answer": "12:00",
     "acceptedAnswers": [
       "12:00"
@@ -2947,7 +3265,7 @@
     "type": "fill",
     "difficulty": "medium",
     "passage": "Brenda goes to school at 8:00 with her friend, Lisa. They go to school by bus. They have PE class at 10:00. They play football together. They have their lunch at 12:00. After lunch, they listen to beautiful music in music class. They go to Brenda’s house at 3:45. They do their homework together at 4:30. After they finish their homework, Lisa goes home at 5:30.\n＊beautiful 美妙的　finish 完成",
-    "prompt": "請依短文填寫「homework」的正確時間（例如 8:00）：",
+    "prompt": "請依短文填寫「homework」的正確時間（請用「時:分」格式）：",
     "answer": "4:30",
     "acceptedAnswers": [
       "4:30"
@@ -3046,116 +3364,134 @@
   {
     "unitId": "en-u4",
     "paperQuestionNo": "閱讀填表第5篇(1)",
-    "type": "fill",
+    "type": "single",
     "difficulty": "medium",
     "passage": "Josh and his friends want to do something together this Saturday. They are talking about their hobbies. Josh listens to music in his free time. Ben surfs the Internet in his free time. Don goes jogging every morning. Frank plays baseball every day after school. They all love basketball. They can play basketball together this Saturday.\n＊together 一起　hobbies 嗜好",
-    "prompt": "請依短文填寫 Don「[IMG:word/media/image6.jpeg]」的時間（例如 7:00）：",
-    "answer": "[IMG:word/media/image7.png]",
-    "acceptedAnswers": [
-      "[IMG:word/media/image7.png]"
-    ],
-    "explanation": "由短文可知 Don「[IMG:word/media/image6.jpeg]」的時間為 [IMG:word/media/image7.png]。",
-    "imageUrl": "./figures/en115-01-fig56.png",
+    "prompt": "依短文選出相符的活動。\nJosh",
+    "answer": "listen to music",
+    "explanation": "Josh 空閒時聽音樂。",
     "id": "en115-01b-092",
     "subjectId": "english",
     "paperId": "en-115-01b",
     "section": "Reading Comprehension 閱讀測驗",
-    "source": "builtin"
+    "source": "builtin",
+    "options": [
+      "listen to music",
+      "surf the Internet",
+      "go jogging",
+      "play baseball",
+      "play basketball"
+    ]
   },
   {
     "unitId": "en-u4",
     "paperQuestionNo": "閱讀填表第5篇(2)",
-    "type": "fill",
+    "type": "single",
     "difficulty": "medium",
     "passage": "Josh and his friends want to do something together this Saturday. They are talking about their hobbies. Josh listens to music in his free time. Ben surfs the Internet in his free time. Don goes jogging every morning. Frank plays baseball every day after school. They all love basketball. They can play basketball together this Saturday.\n＊together 一起　hobbies 嗜好",
-    "prompt": "請依短文填寫 Frank「[IMG:word/media/image8.jpeg]」的時間（例如 7:00）：",
-    "answer": "[IMG:word/media/image7.png]",
-    "acceptedAnswers": [
-      "[IMG:word/media/image7.png]"
-    ],
-    "explanation": "由短文可知 Frank「[IMG:word/media/image8.jpeg]」的時間為 [IMG:word/media/image7.png]。",
-    "imageUrl": "./figures/en115-01-fig56.png",
+    "prompt": "依短文選出相符的活動。\nBen",
+    "answer": "surf the Internet",
+    "explanation": "Ben 空閒時上網。",
     "id": "en115-01b-093",
     "subjectId": "english",
     "paperId": "en-115-01b",
     "section": "Reading Comprehension 閱讀測驗",
-    "source": "builtin"
+    "source": "builtin",
+    "options": [
+      "listen to music",
+      "surf the Internet",
+      "go jogging",
+      "play baseball",
+      "play basketball"
+    ]
   },
   {
     "unitId": "en-u4",
     "paperQuestionNo": "閱讀填表第5篇(3)",
-    "type": "fill",
+    "type": "single",
     "difficulty": "medium",
     "passage": "Josh and his friends want to do something together this Saturday. They are talking about their hobbies. Josh listens to music in his free time. Ben surfs the Internet in his free time. Don goes jogging every morning. Frank plays baseball every day after school. They all love basketball. They can play basketball together this Saturday.\n＊together 一起　hobbies 嗜好",
-    "prompt": "請依短文填寫 Ben「[IMG:word/media/image9.jpeg]」的時間（例如 7:00）：",
-    "answer": "[IMG:word/media/image7.png]",
-    "acceptedAnswers": [
-      "[IMG:word/media/image7.png]"
-    ],
-    "explanation": "由短文可知 Ben「[IMG:word/media/image9.jpeg]」的時間為 [IMG:word/media/image7.png]。",
-    "imageUrl": "./figures/en115-01-fig56.png",
+    "prompt": "依短文選出相符的活動。\nDon",
+    "answer": "go jogging",
+    "explanation": "Don 每天早上慢跑。",
     "id": "en115-01b-094",
     "subjectId": "english",
     "paperId": "en-115-01b",
     "section": "Reading Comprehension 閱讀測驗",
-    "source": "builtin"
+    "source": "builtin",
+    "options": [
+      "listen to music",
+      "surf the Internet",
+      "go jogging",
+      "play baseball",
+      "play basketball"
+    ]
   },
   {
     "unitId": "en-u4",
     "paperQuestionNo": "閱讀填表第5篇(4)",
-    "type": "fill",
+    "type": "single",
     "difficulty": "medium",
     "passage": "Josh and his friends want to do something together this Saturday. They are talking about their hobbies. Josh listens to music in his free time. Ben surfs the Internet in his free time. Don goes jogging every morning. Frank plays baseball every day after school. They all love basketball. They can play basketball together this Saturday.\n＊together 一起　hobbies 嗜好",
-    "prompt": "請依短文填寫 Ben「[IMG:word/media/image11.jpeg]」的時間（例如 7:00）：",
-    "answer": "[IMG:word/media/image7.png]",
-    "acceptedAnswers": [
-      "[IMG:word/media/image7.png]"
-    ],
-    "explanation": "由短文可知 Ben「[IMG:word/media/image11.jpeg]」的時間為 [IMG:word/media/image7.png]。",
-    "imageUrl": "./figures/en115-01-fig56.png",
+    "prompt": "依短文選出相符的活動。\nFrank",
+    "answer": "play baseball",
+    "explanation": "Frank 每天放學後打棒球。",
     "id": "en115-01b-095",
     "subjectId": "english",
     "paperId": "en-115-01b",
     "section": "Reading Comprehension 閱讀測驗",
-    "source": "builtin"
+    "source": "builtin",
+    "options": [
+      "listen to music",
+      "surf the Internet",
+      "go jogging",
+      "play baseball",
+      "play basketball"
+    ]
   },
   {
     "unitId": "en-u4",
     "paperQuestionNo": "閱讀填表第5篇(5)",
-    "type": "fill",
+    "type": "single",
     "difficulty": "medium",
     "passage": "Josh and his friends want to do something together this Saturday. They are talking about their hobbies. Josh listens to music in his free time. Ben surfs the Internet in his free time. Don goes jogging every morning. Frank plays baseball every day after school. They all love basketball. They can play basketball together this Saturday.\n＊together 一起　hobbies 嗜好",
-    "prompt": "請依短文填寫 Don「[IMG:word/media/image11.jpeg]」的時間（例如 7:00）：",
-    "answer": "[IMG:word/media/image7.png]",
-    "acceptedAnswers": [
-      "[IMG:word/media/image7.png]"
-    ],
-    "explanation": "由短文可知 Don「[IMG:word/media/image11.jpeg]」的時間為 [IMG:word/media/image7.png]。",
-    "imageUrl": "./figures/en115-01-fig56.png",
+    "prompt": "依短文選出相符的活動。\n四人共同喜歡的活動",
+    "answer": "play basketball",
+    "explanation": "They all love basketball. 表示四人都喜歡籃球。",
     "id": "en115-01b-096",
     "subjectId": "english",
     "paperId": "en-115-01b",
     "section": "Reading Comprehension 閱讀測驗",
-    "source": "builtin"
+    "source": "builtin",
+    "options": [
+      "listen to music",
+      "surf the Internet",
+      "go jogging",
+      "play baseball",
+      "play basketball"
+    ]
   },
   {
     "unitId": "en-u4",
     "paperQuestionNo": "閱讀填表第5篇(6)",
-    "type": "fill",
+    "type": "single",
     "difficulty": "medium",
     "passage": "Josh and his friends want to do something together this Saturday. They are talking about their hobbies. Josh listens to music in his free time. Ben surfs the Internet in his free time. Don goes jogging every morning. Frank plays baseball every day after school. They all love basketball. They can play basketball together this Saturday.\n＊together 一起　hobbies 嗜好",
-    "prompt": "請依短文填寫 Frank「[IMG:word/media/image11.jpeg]」的時間（例如 7:00）：",
-    "answer": "[IMG:word/media/image7.png]",
-    "acceptedAnswers": [
-      "[IMG:word/media/image7.png]"
-    ],
-    "explanation": "由短文可知 Frank「[IMG:word/media/image11.jpeg]」的時間為 [IMG:word/media/image7.png]。",
-    "imageUrl": "./figures/en115-01-fig56.png",
+    "prompt": "依短文選出相符的活動。\n四人這週六計畫一起做的活動",
+    "answer": "play basketball",
+    "explanation": "短文最後說他們週六可以一起打籃球。",
     "id": "en115-01b-097",
     "subjectId": "english",
     "paperId": "en-115-01b",
     "section": "Reading Comprehension 閱讀測驗",
-    "source": "builtin"
+    "source": "builtin",
+    "options": [
+      "listen to music",
+      "surf the Internet",
+      "go jogging",
+      "play baseball",
+      "play basketball"
+    ]
   },
   {
     "unitId": "en-rev",
@@ -3174,7 +3510,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Circle 仔細聽，圈出正確的發音字母或音組",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/01_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -3194,7 +3531,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Write 仔細聽，寫出正確的發音字母或音組",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/02_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -3214,7 +3552,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Write 仔細聽，寫出正確的發音字母或音組",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/02_02.mp3"
   },
   {
     "unitId": "en-rev",
@@ -3234,7 +3573,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Write 仔細聽，寫出正確的發音字母或音組",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/02_03.mp3"
   },
   {
     "unitId": "en-rev",
@@ -3254,7 +3594,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Check 仔細聽，勾選正確的發音例字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/03_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -3274,7 +3615,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Check 仔細聽，勾選正確的發音例字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/03_02.mp3"
   },
   {
     "unitId": "en-rev",
@@ -3294,7 +3636,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Check 仔細聽，勾選正確的發音例字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/03_03.mp3"
   },
   {
     "unitId": "en-rev",
@@ -3314,7 +3657,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Check 仔細聽，勾選正確的發音例字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/03_04.mp3"
   },
   {
     "unitId": "en-rev",
@@ -3334,7 +3678,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Choose 仔細聽，選出正確的音組",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/04_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -3354,7 +3699,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Choose 仔細聽，選出正確的音組",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/04_02.mp3"
   },
   {
     "unitId": "en-rev",
@@ -3369,7 +3715,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Mark O or X 仔細聽，畫線字母發音相同畫○，不同畫╳",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/05_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -3384,7 +3731,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Mark O or X 仔細聽，畫線字母發音相同畫○，不同畫╳",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/05_02.mp3"
   },
   {
     "unitId": "en-rev",
@@ -3392,14 +3740,15 @@
     "type": "boolean",
     "difficulty": "medium",
     "speakText": "Joyce, choice",
-    "prompt": "仔細聽下面兩個單字 Joyce / choice，判斷畫線部分母音發音是否相同？（畫線比較部分：o vs y vs oi）",
+    "prompt": "聽錄音，比較 Joyce 的 oy 和 choice 的 oi，母音發音是否相同？",
     "answer": "O",
-    "explanation": "錄音稿：Joyce, choice（畫線比較部分：o vs y vs oi），兩字發音相同 (O)。",
+    "explanation": "Joyce（oy）和 choice（oi）的母音發音相同。",
     "id": "en115-02a-013",
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Mark O or X 仔細聽，畫線字母發音相同畫○，不同畫╳",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/05_03.mp3"
   },
   {
     "unitId": "en-rev",
@@ -3407,7 +3756,7 @@
     "type": "fill",
     "difficulty": "medium",
     "speakText": "1. laid 2. loud 3. load",
-    "prompt": "仔細聽錄音順序，依序寫出「loud / load / laid」對應的順序編號（用頓號或空白分隔，例如：2、1、3）：",
+    "prompt": "仔細聽錄音順序，依序寫出「loud / load / laid」對應的順序編號（用頓號或空白分隔）：",
     "answer": "2、3、1",
     "acceptedAnswers": [
       "2、3、1",
@@ -3422,7 +3771,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Number 仔細聽，依聽到的發音例字順序，寫出正確的號碼",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/06_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -3430,7 +3780,7 @@
     "type": "fill",
     "difficulty": "medium",
     "speakText": "1. spill 2. spoil 3. spell",
-    "prompt": "仔細聽錄音順序，依序寫出「spill / spoil / spell」對應的順序編號（用頓號或空白分隔，例如：2、1、3）：",
+    "prompt": "仔細聽錄音順序，依序寫出「spill / spoil / spell」對應的順序編號（用頓號或空白分隔）：",
     "answer": "1、2、3",
     "acceptedAnswers": [
       "1、2、3",
@@ -3445,7 +3795,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Number 仔細聽，依聽到的發音例字順序，寫出正確的號碼",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/06_02.mp3"
   },
   {
     "unitId": "en-u3",
@@ -3465,7 +3816,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Check 仔細聽，勾選正確的單字圖片",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/07_01.mp3"
   },
   {
     "unitId": "en-u4",
@@ -3485,7 +3837,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Check 仔細聽，勾選正確的單字圖片",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/07_02.mp3"
   },
   {
     "unitId": "en-u4",
@@ -3505,7 +3858,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Check 仔細聽，勾選正確的單字圖片",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/07_03.mp3"
   },
   {
     "unitId": "en-u3",
@@ -3525,7 +3879,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Check 仔細聽，勾選正確的單字圖片",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/07_04.mp3"
   },
   {
     "unitId": "en-rev",
@@ -3545,7 +3900,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Check 仔細聽，勾選正確的單字圖片",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/07_05.mp3"
   },
   {
     "unitId": "en-u4",
@@ -3565,7 +3921,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Check 仔細聽，勾選正確的單字圖片",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/07_06.mp3"
   },
   {
     "unitId": "en-u3",
@@ -3586,7 +3943,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Choose 仔細聽，依聽到的句子，選出正確的單字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/08_01.mp3"
   },
   {
     "unitId": "en-u4",
@@ -3607,7 +3965,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Choose 仔細聽，依聽到的句子，選出正確的單字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/08_02.mp3"
   },
   {
     "unitId": "en-u4",
@@ -3628,7 +3987,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Choose 仔細聽，依聽到的句子，選出正確的單字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/08_03.mp3"
   },
   {
     "unitId": "en-rev",
@@ -3636,7 +3996,7 @@
     "type": "fill",
     "difficulty": "medium",
     "speakText": "1. go home, 2. take a shower, 3. get up",
-    "prompt": "仔細聽錄音順序，依序寫出「get up / take a shower / go home」對應的順序編號（用頓號或空白分隔，例如：2、1、3）：",
+    "prompt": "仔細聽錄音順序，依序寫出「get up / take a shower / go home」對應的順序編號（用頓號或空白分隔）：",
     "answer": "3、2、1",
     "acceptedAnswers": [
       "3、2、1",
@@ -3651,7 +4011,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Number 仔細聽，將聽到的單字依序編號",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/09_01.mp3"
   },
   {
     "unitId": "en-u3",
@@ -3659,7 +4020,7 @@
     "type": "fill",
     "difficulty": "medium",
     "speakText": "1. play basketball, 2. surf the Internet, 3. play baseball",
-    "prompt": "仔細聽錄音順序，依序寫出「surf the Internet / play basketball / play baseball」對應的順序編號（用頓號或空白分隔，例如：2、1、3）：",
+    "prompt": "仔細聽錄音順序，依序寫出「surf the Internet / play basketball / play baseball」對應的順序編號（用頓號或空白分隔）：",
     "answer": "2、1、3",
     "acceptedAnswers": [
       "2、1、3",
@@ -3674,7 +4035,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Number 仔細聽，將聽到的單字依序編號",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/09_02.mp3"
   },
   {
     "unitId": "en-u4",
@@ -3682,7 +4044,7 @@
     "type": "fill",
     "difficulty": "medium",
     "speakText": "1. get up, 2. have lunch, 3. go to bed",
-    "prompt": "仔細聽錄音順序，依序寫出「have lunch / go to bed / get up」對應的順序編號（用頓號或空白分隔，例如：2、1、3）：",
+    "prompt": "仔細聽錄音順序，依序寫出「have lunch / go to bed / get up」對應的順序編號（用頓號或空白分隔）：",
     "answer": "2、3、1",
     "acceptedAnswers": [
       "2、3、1",
@@ -3697,7 +4059,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Number 仔細聽，將聽到的單字依序編號",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/09_03.mp3"
   },
   {
     "unitId": "en-rev",
@@ -3705,7 +4068,7 @@
     "type": "fill",
     "difficulty": "medium",
     "speakText": "1. do my homework, 2. take a shower, 3. go to school",
-    "prompt": "仔細聽錄音順序，依序寫出「go to school / take a shower / do my homework」對應的順序編號（用頓號或空白分隔，例如：2、1、3）：",
+    "prompt": "仔細聽錄音順序，依序寫出「go to school / take a shower / do my homework」對應的順序編號（用頓號或空白分隔）：",
     "answer": "3、2、1",
     "acceptedAnswers": [
       "3、2、1",
@@ -3720,7 +4083,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Number 仔細聽，將聽到的單字依序編號",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/09_04.mp3"
   },
   {
     "unitId": "en-u3",
@@ -3728,7 +4092,7 @@
     "type": "fill",
     "difficulty": "medium",
     "speakText": "1. surf the Internet, 2. listen to music, 3. study English",
-    "prompt": "仔細聽錄音順序，依序寫出「study English / listen to music / surf the Internet」對應的順序編號（用頓號或空白分隔，例如：2、1、3）：",
+    "prompt": "仔細聽錄音順序，依序寫出「study English / listen to music / surf the Internet」對應的順序編號（用頓號或空白分隔）：",
     "answer": "3、2、1",
     "acceptedAnswers": [
       "3、2、1",
@@ -3743,7 +4107,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Number 仔細聽，將聽到的單字依序編號",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/09_05.mp3"
   },
   {
     "unitId": "en-u3",
@@ -3762,7 +4127,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Write 仔細聽，寫出正確的單字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/10_01.mp3"
   },
   {
     "unitId": "en-u3",
@@ -3781,7 +4147,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Write 仔細聽，寫出正確的單字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/10_02.mp3"
   },
   {
     "unitId": "en-u3",
@@ -3800,7 +4167,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Write 仔細聽，寫出正確的單字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/10_03.mp3"
   },
   {
     "unitId": "en-rev",
@@ -3819,7 +4187,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Check 仔細聽，勾選出符合對話內容的句子",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/11_01.mp3"
   },
   {
     "unitId": "en-u4",
@@ -3838,7 +4207,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Check 仔細聽，勾選出符合對話內容的句子",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/11_02.mp3"
   },
   {
     "unitId": "en-rev",
@@ -3859,7 +4229,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Choose 仔細聽，選出正確的句子",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/12_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -3880,7 +4251,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Choose 仔細聽，選出正確的句子",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/12_02.mp3"
   },
   {
     "unitId": "en-u3",
@@ -3901,7 +4273,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Choose 仔細聽，選出正確的句子",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/12_03.mp3"
   },
   {
     "unitId": "en-u4",
@@ -3921,7 +4294,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Choose 仔細聽，選出正確的圖片",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/13_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -3941,7 +4315,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Choose 仔細聽，選出正確的圖片",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/13_02.mp3"
   },
   {
     "unitId": "en-u3",
@@ -3961,7 +4336,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Choose 仔細聽，選出正確的圖片",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/13_03.mp3"
   },
   {
     "unitId": "en-u3",
@@ -3981,7 +4357,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Choose 仔細聽，選出適當的回應句",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/14_01.mp3"
   },
   {
     "unitId": "en-u3",
@@ -4001,7 +4378,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Choose 仔細聽，選出適當的回應句",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/14_02.mp3"
   },
   {
     "unitId": "en-rev",
@@ -4013,18 +4391,37 @@
     "options": [
       "She gets up at 7:00.",
       "She gets up at 6:30.",
-      "She gets up at 6:00. （　）(２) What time does Cindy’s brother have breakfast?",
-      "He has breakfast at 7:30.",
-      "He has breakfast at 7:00.",
-      "He doesn’t have breakfast."
+      "She gets up at 6:00."
     ],
-    "answer": "He doesn’t have breakfast.",
-    "explanation": "錄音稿：A: Cindy, what time do you get up? B: I get up at 6:00. A: How about your brother? B: He gets up at 7:00 and has breakfast at 7:30.\n正確答案：He doesn’t have breakfast.。",
+    "answer": "She gets up at 6:00.",
+    "explanation": "Cindy 六點起床，七點起床的是她哥哥。",
     "id": "en115-02a-043",
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Choose 仔細聽對話或短文，選出適當的答案",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/15_01.mp3"
+  },
+  {
+    "unitId": "en-rev",
+    "paperQuestionNo": "聽力短文第1組(2)",
+    "type": "single",
+    "difficulty": "medium",
+    "speakText": "Cindy, what time do you get up? I get up at 6:00. How about your brother? He gets up at 7:00 and has breakfast at 7:30.",
+    "prompt": "What time does Cindy’s brother have breakfast?",
+    "options": [
+      "He has breakfast at 7:30.",
+      "He has breakfast at 7:00.",
+      "He doesn’t have breakfast."
+    ],
+    "answer": "He has breakfast at 7:30.",
+    "explanation": "哥哥七點起床，七點半吃早餐。",
+    "id": "en115-02a-043-b",
+    "subjectId": "english",
+    "paperId": "en-115-02a",
+    "section": "Listen and Choose 仔細聽對話或短文，選出適當的答案",
+    "source": "builtin",
+    "audioUrl": "./listening/2/15_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -4040,7 +4437,8 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Mark O or X 仔細聽，錄音內容和圖片相符畫○，不符畫╳",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/16_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -4056,21 +4454,22 @@
     "subjectId": "english",
     "paperId": "en-115-02a",
     "section": "Listen and Mark O or X 仔細聽，錄音內容和圖片相符畫○，不符畫╳",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/2/16_02.mp3"
   },
   {
     "unitId": "en-u4",
     "paperQuestionNo": "Look 第1題",
     "type": "single",
     "difficulty": "medium",
-    "prompt": "看圖選出正確的答案：",
+    "prompt": "選出與其他兩個選項不同類的單字或片語。",
     "options": [
       "the USA",
       "go home",
       "Australia"
     ],
     "answer": "go home",
-    "explanation": "正確答案為「go home」。",
+    "explanation": "不同類的是 go home。美國和澳洲都是國家名稱。",
     "id": "en115-02b-001",
     "subjectId": "english",
     "paperId": "en-115-02b",
@@ -4082,14 +4481,14 @@
     "paperQuestionNo": "Look 第2題",
     "type": "single",
     "difficulty": "medium",
-    "prompt": "看圖選出正確的答案：",
+    "prompt": "選出與其他兩個選項不同類的單字或片語。",
     "options": [
       "by scooter",
       "by car",
       "get up"
     ],
     "answer": "get up",
-    "explanation": "正確答案為「get up」。",
+    "explanation": "不同類的是 get up。另外兩項都是交通方式。",
     "id": "en115-02b-002",
     "subjectId": "english",
     "paperId": "en-115-02b",
@@ -4682,11 +5081,11 @@
   },
   {
     "unitId": "en-rev",
-    "paperQuestionNo": "圖文配對 第1組(1)",
+    "paperQuestionNo": "圖句配對 第1組 第1圖",
     "type": "single",
     "difficulty": "medium",
     "imageUrl": "./figures/en115-02-fig40.png",
-    "prompt": "仔細看這張圖片，選出最符合圖片情境的英文句子。",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
     "options": [
       "We play basketball in our free time.",
       "They study English in their free time.",
@@ -4703,11 +5102,11 @@
   },
   {
     "unitId": "en-u3",
-    "paperQuestionNo": "圖文配對 第1組(2)",
+    "paperQuestionNo": "圖句配對 第1組 第2圖",
     "type": "single",
     "difficulty": "medium",
     "imageUrl": "./figures/en115-02-fig41.png",
-    "prompt": "仔細看這張圖片，選出最符合圖片情境的英文句子。",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
     "options": [
       "We play basketball in our free time.",
       "They study English in their free time.",
@@ -4724,11 +5123,53 @@
   },
   {
     "unitId": "en-u3",
-    "paperQuestionNo": "圖文配對 第2組(1)",
+    "paperQuestionNo": "圖句配對 第1組 第3圖",
+    "type": "single",
+    "difficulty": "medium",
+    "imageUrl": "./figures/pair-2-1-3.png",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
+    "options": [
+      "We play basketball in our free time.",
+      "They study English in their free time.",
+      "Sally and Ben ride their bikes in their free time.",
+      "We watch TV in our free time."
+    ],
+    "answer": "We watch TV in our free time.",
+    "explanation": "依照圖片中的活動，對應的句子是「We watch TV in our free time.」",
+    "id": "en115-02b-034-img3",
+    "subjectId": "english",
+    "paperId": "en-115-02b",
+    "section": "Read and Write 將句子代號填入對應的圖片空格中",
+    "source": "builtin"
+  },
+  {
+    "unitId": "en-u3",
+    "paperQuestionNo": "圖句配對 第1組 第4圖",
+    "type": "single",
+    "difficulty": "medium",
+    "imageUrl": "./figures/pair-2-1-4.png",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
+    "options": [
+      "We play basketball in our free time.",
+      "They study English in their free time.",
+      "Sally and Ben ride their bikes in their free time.",
+      "We watch TV in our free time."
+    ],
+    "answer": "Sally and Ben ride their bikes in their free time.",
+    "explanation": "依照圖片中的活動，對應的句子是「Sally and Ben ride their bikes in their free time.」",
+    "id": "en115-02b-034-img4",
+    "subjectId": "english",
+    "paperId": "en-115-02b",
+    "section": "Read and Write 將句子代號填入對應的圖片空格中",
+    "source": "builtin"
+  },
+  {
+    "unitId": "en-u3",
+    "paperQuestionNo": "圖句配對 第2組 第1圖",
     "type": "single",
     "difficulty": "medium",
     "imageUrl": "./figures/en115-02-fig42.png",
-    "prompt": "仔細看這張圖片，選出最符合圖片情境的英文句子。",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
     "options": [
       "He studies English in his free time.",
       "Charlie listens to music after school.",
@@ -4745,11 +5186,11 @@
   },
   {
     "unitId": "en-u3",
-    "paperQuestionNo": "圖文配對 第2組(2)",
+    "paperQuestionNo": "圖句配對 第2組 第2圖",
     "type": "single",
     "difficulty": "medium",
     "imageUrl": "./figures/en115-02-fig43.png",
-    "prompt": "仔細看這張圖片，選出最符合圖片情境的英文句子。",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
     "options": [
       "He studies English in his free time.",
       "Charlie listens to music after school.",
@@ -4765,12 +5206,54 @@
     "source": "builtin"
   },
   {
+    "unitId": "en-u3",
+    "paperQuestionNo": "圖句配對 第2組 第3圖",
+    "type": "single",
+    "difficulty": "medium",
+    "imageUrl": "./figures/pair-2-2-3.png",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
+    "options": [
+      "He studies English in his free time.",
+      "Charlie listens to music after school.",
+      "Jacky plays baseball in his free time.",
+      "My brother rides a bike on weekends."
+    ],
+    "answer": "He studies English in his free time.",
+    "explanation": "依照圖片中的活動，對應的句子是「He studies English in his free time.」",
+    "id": "en115-02b-036-img3",
+    "subjectId": "english",
+    "paperId": "en-115-02b",
+    "section": "Read and Write 將句子代號填入對應的圖片空格中",
+    "source": "builtin"
+  },
+  {
+    "unitId": "en-u3",
+    "paperQuestionNo": "圖句配對 第2組 第4圖",
+    "type": "single",
+    "difficulty": "medium",
+    "imageUrl": "./figures/pair-2-2-4.png",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
+    "options": [
+      "He studies English in his free time.",
+      "Charlie listens to music after school.",
+      "Jacky plays baseball in his free time.",
+      "My brother rides a bike on weekends."
+    ],
+    "answer": "Jacky plays baseball in his free time.",
+    "explanation": "依照圖片中的活動，對應的句子是「Jacky plays baseball in his free time.」",
+    "id": "en115-02b-036-img4",
+    "subjectId": "english",
+    "paperId": "en-115-02b",
+    "section": "Read and Write 將句子代號填入對應的圖片空格中",
+    "source": "builtin"
+  },
+  {
     "unitId": "en-u4",
-    "paperQuestionNo": "圖文配對 第3組(1)",
+    "paperQuestionNo": "圖句配對 第3組 第1圖",
     "type": "single",
     "difficulty": "medium",
     "imageUrl": "./figures/en115-02-fig44.png",
-    "prompt": "仔細看這張圖片，選出最符合圖片情境的英文句子。",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
     "options": [
       "Judy and Jim go home at five forty.",
       "The student has lunch at twelve.",
@@ -4787,11 +5270,11 @@
   },
   {
     "unitId": "en-u4",
-    "paperQuestionNo": "圖文配對 第3組(2)",
+    "paperQuestionNo": "圖句配對 第3組 第2圖",
     "type": "single",
     "difficulty": "medium",
     "imageUrl": "./figures/en115-02-fig45.png",
-    "prompt": "仔細看這張圖片，選出最符合圖片情境的英文句子。",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
     "options": [
       "Judy and Jim go home at five forty.",
       "The student has lunch at twelve.",
@@ -4807,11 +5290,53 @@
     "source": "builtin"
   },
   {
+    "unitId": "en-u4",
+    "paperQuestionNo": "圖句配對 第3組 第3圖",
+    "type": "single",
+    "difficulty": "medium",
+    "imageUrl": "./figures/pair-2-3-3.png",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
+    "options": [
+      "Judy and Jim go home at five forty.",
+      "The student has lunch at twelve.",
+      "The student goes to school at seven twenty.",
+      "I have dinner with my family at six."
+    ],
+    "answer": "The student has lunch at twelve.",
+    "explanation": "依照圖片中的活動，對應的句子是「The student has lunch at twelve.」",
+    "id": "en115-02b-038-img3",
+    "subjectId": "english",
+    "paperId": "en-115-02b",
+    "section": "Read and Write 將句子代號填入對應的圖片空格中",
+    "source": "builtin"
+  },
+  {
+    "unitId": "en-u4",
+    "paperQuestionNo": "圖句配對 第3組 第4圖",
+    "type": "single",
+    "difficulty": "medium",
+    "imageUrl": "./figures/pair-2-3-4.png",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
+    "options": [
+      "Judy and Jim go home at five forty.",
+      "The student has lunch at twelve.",
+      "The student goes to school at seven twenty.",
+      "I have dinner with my family at six."
+    ],
+    "answer": "The student goes to school at seven twenty.",
+    "explanation": "依照圖片中的活動，對應的句子是「The student goes to school at seven twenty.」",
+    "id": "en115-02b-038-img4",
+    "subjectId": "english",
+    "paperId": "en-115-02b",
+    "section": "Read and Write 將句子代號填入對應的圖片空格中",
+    "source": "builtin"
+  },
+  {
     "unitId": "en-rev",
     "paperQuestionNo": "對話排序",
     "type": "fill",
     "difficulty": "medium",
-    "prompt": "請依對話合理先後順序，由上到下填入這 4 句的順序編號（用頓號或空白分隔，例如 2、1、4、3）：\n(1) After taking a shower, she watches TV at nine o’clock.\n(2) Then, she goes to bed at ten thirty.\n(3) She goes home at seven o’clock.\n(4) What time does Lisa go home?",
+    "prompt": "請依對話合理先後順序，由上到下填入這 4 句的順序編號（用頓號或空白分隔）：\n(1) After taking a shower, she watches TV at nine o’clock.\n(2) Then, she goes to bed at ten thirty.\n(3) She goes home at seven o’clock.\n(4) What time does Lisa go home?",
     "answer": "3、4、2、1",
     "acceptedAnswers": [
       "3、4、2、1",
@@ -5824,7 +6349,7 @@
     "type": "fill",
     "difficulty": "medium",
     "passage": "Hi, I’m Sylvia. This is my sister, Cynthia. She is 19 years old. On Friday, I get up at 7:00, but she doesn’t get up at 7:00. She gets up at 8:00. I go to school at 7:30. She goes to school at 9:00. I go home after school. She goes to work in a coffee shop after school. I do my homework at 5:00. She doesn’t have homework. I take a bath at 9:00. She takes her bath at 10:00. I go to bed at 9:30. She goes to bed at 11:00.\n＊coffee shop 咖啡店",
-    "prompt": "請依短文填寫 Sylvia「get up」的時間（例如 7:00）：",
+    "prompt": "請依短文填寫 Sylvia「get up」的時間（請用「時:分」格式）：",
     "answer": "7:00",
     "acceptedAnswers": [
       "7:00"
@@ -5842,7 +6367,7 @@
     "type": "fill",
     "difficulty": "medium",
     "passage": "Hi, I’m Sylvia. This is my sister, Cynthia. She is 19 years old. On Friday, I get up at 7:00, but she doesn’t get up at 7:00. She gets up at 8:00. I go to school at 7:30. She goes to school at 9:00. I go home after school. She goes to work in a coffee shop after school. I do my homework at 5:00. She doesn’t have homework. I take a bath at 9:00. She takes her bath at 10:00. I go to bed at 9:30. She goes to bed at 11:00.\n＊coffee shop 咖啡店",
-    "prompt": "請依短文填寫 Cynthia「get up」的時間（例如 7:00）：",
+    "prompt": "請依短文填寫 Cynthia「get up」的時間（請用「時:分」格式）：",
     "answer": "8:00",
     "acceptedAnswers": [
       "8:00"
@@ -5860,7 +6385,7 @@
     "type": "fill",
     "difficulty": "medium",
     "passage": "Hi, I’m Sylvia. This is my sister, Cynthia. She is 19 years old. On Friday, I get up at 7:00, but she doesn’t get up at 7:00. She gets up at 8:00. I go to school at 7:30. She goes to school at 9:00. I go home after school. She goes to work in a coffee shop after school. I do my homework at 5:00. She doesn’t have homework. I take a bath at 9:00. She takes her bath at 10:00. I go to bed at 9:30. She goes to bed at 11:00.\n＊coffee shop 咖啡店",
-    "prompt": "請依短文填寫 Sylvia「go to school」的時間（例如 7:00）：",
+    "prompt": "請依短文填寫 Sylvia「go to school」的時間（請用「時:分」格式）：",
     "answer": "7:30",
     "acceptedAnswers": [
       "7:30"
@@ -5878,7 +6403,7 @@
     "type": "fill",
     "difficulty": "medium",
     "passage": "Hi, I’m Sylvia. This is my sister, Cynthia. She is 19 years old. On Friday, I get up at 7:00, but she doesn’t get up at 7:00. She gets up at 8:00. I go to school at 7:30. She goes to school at 9:00. I go home after school. She goes to work in a coffee shop after school. I do my homework at 5:00. She doesn’t have homework. I take a bath at 9:00. She takes her bath at 10:00. I go to bed at 9:30. She goes to bed at 11:00.\n＊coffee shop 咖啡店",
-    "prompt": "請依短文填寫 Cynthia「go to school」的時間（例如 7:00）：",
+    "prompt": "請依短文填寫 Cynthia「go to school」的時間（請用「時:分」格式）：",
     "answer": "9:00",
     "acceptedAnswers": [
       "9:00"
@@ -5896,7 +6421,7 @@
     "type": "fill",
     "difficulty": "medium",
     "passage": "Hi, I’m Sylvia. This is my sister, Cynthia. She is 19 years old. On Friday, I get up at 7:00, but she doesn’t get up at 7:00. She gets up at 8:00. I go to school at 7:30. She goes to school at 9:00. I go home after school. She goes to work in a coffee shop after school. I do my homework at 5:00. She doesn’t have homework. I take a bath at 9:00. She takes her bath at 10:00. I go to bed at 9:30. She goes to bed at 11:00.\n＊coffee shop 咖啡店",
-    "prompt": "請依短文填寫 Sylvia「do homework」的時間（例如 7:00）：",
+    "prompt": "請依短文填寫 Sylvia「do homework」的時間（請用「時:分」格式）：",
     "answer": "5:00",
     "acceptedAnswers": [
       "5:00"
@@ -5914,7 +6439,7 @@
     "type": "fill",
     "difficulty": "medium",
     "passage": "Hi, I’m Sylvia. This is my sister, Cynthia. She is 19 years old. On Friday, I get up at 7:00, but she doesn’t get up at 7:00. She gets up at 8:00. I go to school at 7:30. She goes to school at 9:00. I go home after school. She goes to work in a coffee shop after school. I do my homework at 5:00. She doesn’t have homework. I take a bath at 9:00. She takes her bath at 10:00. I go to bed at 9:30. She goes to bed at 11:00.\n＊coffee shop 咖啡店",
-    "prompt": "請依短文填寫 Cynthia「take a bath」的時間（例如 7:00）：",
+    "prompt": "請依短文填寫 Cynthia「take a bath」的時間（請用「時:分」格式）：",
     "answer": "10:00",
     "acceptedAnswers": [
       "10:00"
@@ -5932,13 +6457,12 @@
     "type": "fill",
     "difficulty": "medium",
     "passage": "Andrew and Stella are brother and sister. They go to school together at eight thirty. After school, Andrew plays basketball at four o’clock. Stella goes jogging at four thirty. They go home at five thirty. Stella takes a shower first. Then, Andrew takes a shower at six thirty. They like to listen to music in the bathroom.\nAfter taking a shower, Stella does her homework at seven thirty and surfs the Internet at eight thirty. Andrew doesn’t surf the Internet. He does his homework at eight o’clock.\nIt’s nine o’clock now. Andrew and Stella are watching TV with their mom and dad. They have a good time.\n＊form 表格",
-    "prompt": "請依短文填寫 Stella「[IMG:word/media/image2.jpeg]」的時間（例如 7:00）：",
+    "prompt": "請依短文填寫 Stella「go jogging」的時間（請用「時:分」格式）。",
     "answer": "4:30",
     "acceptedAnswers": [
       "4:30"
     ],
-    "explanation": "由短文可知 Stella「[IMG:word/media/image2.jpeg]」的時間為 4:30。",
-    "imageUrl": "./figures/en115-02-fig60.png",
+    "explanation": "短文中 Stella 的活動是 go jogging，時間為 4:30。",
     "id": "en115-02b-095",
     "subjectId": "english",
     "paperId": "en-115-02b",
@@ -5951,13 +6475,12 @@
     "type": "fill",
     "difficulty": "medium",
     "passage": "Andrew and Stella are brother and sister. They go to school together at eight thirty. After school, Andrew plays basketball at four o’clock. Stella goes jogging at four thirty. They go home at five thirty. Stella takes a shower first. Then, Andrew takes a shower at six thirty. They like to listen to music in the bathroom.\nAfter taking a shower, Stella does her homework at seven thirty and surfs the Internet at eight thirty. Andrew doesn’t surf the Internet. He does his homework at eight o’clock.\nIt’s nine o’clock now. Andrew and Stella are watching TV with their mom and dad. They have a good time.\n＊form 表格",
-    "prompt": "請依短文填寫 Andrew「[IMG:word/media/image3.jpeg]」的時間（例如 7:00）：",
+    "prompt": "請依短文填寫 Andrew「take a shower」的時間（請用「時:分」格式）。",
     "answer": "6:30",
     "acceptedAnswers": [
       "6:30"
     ],
-    "explanation": "由短文可知 Andrew「[IMG:word/media/image3.jpeg]」的時間為 6:30。",
-    "imageUrl": "./figures/en115-02-fig60.png",
+    "explanation": "短文中 Andrew 的活動是 take a shower，時間為 6:30。",
     "id": "en115-02b-096",
     "subjectId": "english",
     "paperId": "en-115-02b",
@@ -5970,13 +6493,12 @@
     "type": "fill",
     "difficulty": "medium",
     "passage": "Andrew and Stella are brother and sister. They go to school together at eight thirty. After school, Andrew plays basketball at four o’clock. Stella goes jogging at four thirty. They go home at five thirty. Stella takes a shower first. Then, Andrew takes a shower at six thirty. They like to listen to music in the bathroom.\nAfter taking a shower, Stella does her homework at seven thirty and surfs the Internet at eight thirty. Andrew doesn’t surf the Internet. He does his homework at eight o’clock.\nIt’s nine o’clock now. Andrew and Stella are watching TV with their mom and dad. They have a good time.\n＊form 表格",
-    "prompt": "請依短文填寫 Andrew「[IMG:word/media/image4.jpeg]」的時間（例如 7:00）：",
+    "prompt": "請依短文填寫 Andrew「do homework」的時間（請用「時:分」格式）。",
     "answer": "8:00",
     "acceptedAnswers": [
       "8:00"
     ],
-    "explanation": "由短文可知 Andrew「[IMG:word/media/image4.jpeg]」的時間為 8:00。",
-    "imageUrl": "./figures/en115-02-fig60.png",
+    "explanation": "短文中 Andrew 的活動是 do homework，時間為 8:00。",
     "id": "en115-02b-097",
     "subjectId": "english",
     "paperId": "en-115-02b",
@@ -5989,13 +6511,12 @@
     "type": "fill",
     "difficulty": "medium",
     "passage": "Andrew and Stella are brother and sister. They go to school together at eight thirty. After school, Andrew plays basketball at four o’clock. Stella goes jogging at four thirty. They go home at five thirty. Stella takes a shower first. Then, Andrew takes a shower at six thirty. They like to listen to music in the bathroom.\nAfter taking a shower, Stella does her homework at seven thirty and surfs the Internet at eight thirty. Andrew doesn’t surf the Internet. He does his homework at eight o’clock.\nIt’s nine o’clock now. Andrew and Stella are watching TV with their mom and dad. They have a good time.\n＊form 表格",
-    "prompt": "請依短文填寫 Stella「[IMG:word/media/image4.jpeg]」的時間（例如 7:00）：",
+    "prompt": "請依短文填寫 Stella「do homework」的時間（請用「時:分」格式）。",
     "answer": "7:30",
     "acceptedAnswers": [
       "7:30"
     ],
-    "explanation": "由短文可知 Stella「[IMG:word/media/image4.jpeg]」的時間為 7:30。",
-    "imageUrl": "./figures/en115-02-fig60.png",
+    "explanation": "短文中 Stella 的活動是 do homework，時間為 7:30。",
     "id": "en115-02b-098",
     "subjectId": "english",
     "paperId": "en-115-02b",
@@ -6008,13 +6529,12 @@
     "type": "fill",
     "difficulty": "medium",
     "passage": "Andrew and Stella are brother and sister. They go to school together at eight thirty. After school, Andrew plays basketball at four o’clock. Stella goes jogging at four thirty. They go home at five thirty. Stella takes a shower first. Then, Andrew takes a shower at six thirty. They like to listen to music in the bathroom.\nAfter taking a shower, Stella does her homework at seven thirty and surfs the Internet at eight thirty. Andrew doesn’t surf the Internet. He does his homework at eight o’clock.\nIt’s nine o’clock now. Andrew and Stella are watching TV with their mom and dad. They have a good time.\n＊form 表格",
-    "prompt": "請依短文填寫 Andrew「[IMG:word/media/image5.jpeg]」的時間（例如 7:00）：",
+    "prompt": "請依短文填寫 Andrew「watch TV」的時間（請用「時:分」格式）。",
     "answer": "9:00",
     "acceptedAnswers": [
       "9:00"
     ],
-    "explanation": "由短文可知 Andrew「[IMG:word/media/image5.jpeg]」的時間為 9:00。",
-    "imageUrl": "./figures/en115-02-fig60.png",
+    "explanation": "短文中 Andrew 的活動是 watch TV，時間為 9:00。",
     "id": "en115-02b-099",
     "subjectId": "english",
     "paperId": "en-115-02b",
@@ -6038,25 +6558,29 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Circle 仔細聽，圈出正確的發音字母或音組",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/01_01.mp3"
   },
   {
     "unitId": "en-rev",
     "paperQuestionNo": "Listen & Write 第1題",
-    "type": "fill",
+    "type": "single",
     "difficulty": "easy",
     "speakText": "oil",
-    "prompt": "仔細聽發音並依字形提示「（ee　ow　oi）  ＿＿＿＿l」，寫出空格內的發音字母或音組。",
-    "answer": "oil",
-    "acceptedAnswers": [
-      "oil"
-    ],
-    "explanation": "錄音稿為「oil」，答案為 oil。",
+    "prompt": "聽發音，選出能填入 ____l 的音組。",
+    "answer": "oi",
+    "explanation": "聽到的是 oil。題目已印出字尾 l，所以只需補上 oi。",
     "id": "en115-03a-002",
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Write 仔細聽，寫出正確的發音字母或音組",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/02_01.mp3",
+    "options": [
+      "ee",
+      "ow",
+      "oi"
+    ]
   },
   {
     "unitId": "en-rev",
@@ -6076,7 +6600,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Write 仔細聽，寫出正確的發音字母或音組",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/02_02.mp3"
   },
   {
     "unitId": "en-rev",
@@ -6096,7 +6621,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Check 仔細聽，勾選正確的發音例字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/03_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -6116,7 +6642,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Check 仔細聽，勾選正確的發音例字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/03_02.mp3"
   },
   {
     "unitId": "en-rev",
@@ -6136,7 +6663,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Choose 仔細聽，選出正確的音組",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/04_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -6156,7 +6684,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Choose 仔細聽，選出正確的音組",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/04_02.mp3"
   },
   {
     "unitId": "en-rev",
@@ -6176,7 +6705,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Choose 仔細聽，選出正確的音組",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/04_03.mp3"
   },
   {
     "unitId": "en-rev",
@@ -6196,7 +6726,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Choose 仔細聽，選出正確的音組",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/04_04.mp3"
   },
   {
     "unitId": "en-rev",
@@ -6216,7 +6747,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Choose 仔細聽，選出正確的音組",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/04_05.mp3"
   },
   {
     "unitId": "en-rev",
@@ -6231,7 +6763,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Mark O or X 仔細聽，畫線字母發音相同畫○，不同畫╳",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/05_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -6239,14 +6772,15 @@
     "type": "boolean",
     "difficulty": "medium",
     "speakText": "voice, oyster",
-    "prompt": "仔細聽下面兩個單字 voice / oyster，判斷畫線部分母音發音是否相同？（畫線比較部分：oi vs o vs y）",
+    "prompt": "聽錄音，比較 voice 的 oi 和 oyster 的 oy，母音發音是否相同？",
     "answer": "O",
-    "explanation": "錄音稿：voice, oyster（畫線比較部分：oi vs o vs y），兩字發音相同 (O)。",
+    "explanation": "voice（oi）和 oyster（oy）的母音發音相同。",
     "id": "en115-03a-012",
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Mark O or X 仔細聽，畫線字母發音相同畫○，不同畫╳",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/05_02.mp3"
   },
   {
     "unitId": "en-rev",
@@ -6254,14 +6788,15 @@
     "type": "boolean",
     "difficulty": "medium",
     "speakText": "nose, noise",
-    "prompt": "仔細聽下面兩個單字 nose / noise，判斷畫線部分母音發音是否相同？（畫線比較部分：o vs e vs oi）",
+    "prompt": "聽錄音，比較 nose 的 o_e 和 noise 的 oi，母音發音是否相同？",
     "answer": "X",
-    "explanation": "錄音稿：nose, noise（畫線比較部分：o vs e vs oi），兩字發音不同 (X)。",
+    "explanation": "nose（o_e）和 noise（oi）的母音發音不同。",
     "id": "en115-03a-013",
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Mark O or X 仔細聽，畫線字母發音相同畫○，不同畫╳",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/05_03.mp3"
   },
   {
     "unitId": "en-rev",
@@ -6269,7 +6804,7 @@
     "type": "fill",
     "difficulty": "medium",
     "speakText": "1. sour 2. sure 3. sore",
-    "prompt": "仔細聽錄音順序，依序寫出「sore / sour / sure」對應的順序編號（用頓號或空白分隔，例如：2、1、3）：",
+    "prompt": "仔細聽錄音順序，依序寫出「sore / sour / sure」對應的順序編號（用頓號或空白分隔）：",
     "answer": "3、1、2",
     "acceptedAnswers": [
       "3、1、2",
@@ -6284,7 +6819,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Number 仔細聽，依聽到的發音例字順序，寫出正確的號碼",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/06_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -6292,7 +6828,7 @@
     "type": "fill",
     "difficulty": "medium",
     "speakText": "1. join 2. jowl 3. June",
-    "prompt": "仔細聽錄音順序，依序寫出「June / jowl / join」對應的順序編號（用頓號或空白分隔，例如：2、1、3）：",
+    "prompt": "仔細聽錄音順序，依序寫出「June / jowl / join」對應的順序編號（用頓號或空白分隔）：",
     "answer": "3、2、1",
     "acceptedAnswers": [
       "3、2、1",
@@ -6307,7 +6843,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Number 仔細聽，依聽到的發音例字順序，寫出正確的號碼",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/06_02.mp3"
   },
   {
     "unitId": "en-u4",
@@ -6327,7 +6864,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Check 仔細聽，勾選正確的單字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/07_01.mp3"
   },
   {
     "unitId": "en-u4",
@@ -6347,7 +6885,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Check 仔細聽，勾選正確的單字圖片",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/08_01.mp3"
   },
   {
     "unitId": "en-u4",
@@ -6367,7 +6906,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Check 仔細聽，勾選正確的單字圖片",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/08_02.mp3"
   },
   {
     "unitId": "en-u3",
@@ -6387,7 +6927,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Check 仔細聽，勾選正確的單字圖片",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/08_03.mp3"
   },
   {
     "unitId": "en-u3",
@@ -6407,7 +6948,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Check 仔細聽，勾選正確的單字圖片",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/08_04.mp3"
   },
   {
     "unitId": "en-u3",
@@ -6428,7 +6970,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Choose 仔細聽，依聽到的句子，選出正確的單字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/09_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -6449,7 +6992,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Choose 仔細聽，依聽到的句子，選出正確的單字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/09_02.mp3"
   },
   {
     "unitId": "en-u3",
@@ -6457,7 +7001,7 @@
     "type": "fill",
     "difficulty": "medium",
     "speakText": "1. play baseball, 2. play basketball, 3. study English",
-    "prompt": "仔細聽錄音順序，依序寫出「play basketball / play baseball / study English」對應的順序編號（用頓號或空白分隔，例如：2、1、3）：",
+    "prompt": "仔細聽錄音順序，依序寫出「play basketball / play baseball / study English」對應的順序編號（用頓號或空白分隔）：",
     "answer": "2、1、3",
     "acceptedAnswers": [
       "2、1、3",
@@ -6472,7 +7016,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Number 仔細聽，將聽到的單字依序編號",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/10_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -6480,7 +7025,7 @@
     "type": "fill",
     "difficulty": "medium",
     "speakText": "1. take a shower, 2. have lunch, 3. do my homework",
-    "prompt": "仔細聽錄音順序，依序寫出「do my homework / take a shower / have lunch」對應的順序編號（用頓號或空白分隔，例如：2、1、3）：",
+    "prompt": "仔細聽錄音順序，依序寫出「do my homework / take a shower / have lunch」對應的順序編號（用頓號或空白分隔）：",
     "answer": "3、1、2",
     "acceptedAnswers": [
       "3、1、2",
@@ -6495,7 +7040,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Number 仔細聽，將聽到的單字依序編號",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/10_02.mp3"
   },
   {
     "unitId": "en-u4",
@@ -6503,7 +7049,7 @@
     "type": "fill",
     "difficulty": "medium",
     "speakText": "1. go to school, 2. get up, 3. go to bed",
-    "prompt": "仔細聽錄音順序，依序寫出「get up / go to school / go to bed」對應的順序編號（用頓號或空白分隔，例如：2、1、3）：",
+    "prompt": "仔細聽錄音順序，依序寫出「get up / go to school / go to bed」對應的順序編號（用頓號或空白分隔）：",
     "answer": "2、1、3",
     "acceptedAnswers": [
       "2、1、3",
@@ -6518,7 +7064,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Number 仔細聽，將聽到的單字依序編號",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/10_03.mp3"
   },
   {
     "unitId": "en-u3",
@@ -6526,7 +7073,7 @@
     "type": "fill",
     "difficulty": "medium",
     "speakText": "1. go jogging, 2. watch TV, 3. ride a bike",
-    "prompt": "仔細聽錄音順序，依序寫出「go jogging / watch TV / ride a bike」對應的順序編號（用頓號或空白分隔，例如：2、1、3）：",
+    "prompt": "仔細聽錄音順序，依序寫出「go jogging / watch TV / ride a bike」對應的順序編號（用頓號或空白分隔）：",
     "answer": "1、2、3",
     "acceptedAnswers": [
       "1、2、3",
@@ -6541,7 +7088,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Number 仔細聽，將聽到的單字依序編號",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/10_04.mp3"
   },
   {
     "unitId": "en-u3",
@@ -6549,7 +7097,7 @@
     "type": "fill",
     "difficulty": "medium",
     "speakText": "1. watch TV, 2. ride a bike, 3. study English",
-    "prompt": "仔細聽錄音順序，依序寫出「study English / watch TV / ride a bike」對應的順序編號（用頓號或空白分隔，例如：2、1、3）：",
+    "prompt": "仔細聽錄音順序，依序寫出「study English / watch TV / ride a bike」對應的順序編號（用頓號或空白分隔）：",
     "answer": "3、1、2",
     "acceptedAnswers": [
       "3、1、2",
@@ -6564,7 +7112,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Number 仔細聽，將聽到的單字依序編號",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/10_05.mp3"
   },
   {
     "unitId": "en-u4",
@@ -6583,7 +7132,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Write 仔細聽，寫出正確的單字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/11_01.mp3"
   },
   {
     "unitId": "en-u4",
@@ -6602,7 +7152,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Write 仔細聽，寫出正確的單字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/11_02.mp3"
   },
   {
     "unitId": "en-u4",
@@ -6621,7 +7172,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Write 仔細聽，寫出正確的單字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/11_03.mp3"
   },
   {
     "unitId": "en-u3",
@@ -6640,7 +7192,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Write 仔細聽，寫出正確的單字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/11_04.mp3"
   },
   {
     "unitId": "en-u4",
@@ -6659,7 +7212,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Write 仔細聽，寫出正確的單字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/11_05.mp3"
   },
   {
     "unitId": "en-u3",
@@ -6678,7 +7232,24 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Write 仔細聽，寫出正確的單字",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/11_06.mp3"
+  },
+  {
+    "unitId": "en-rev",
+    "paperQuestionNo": "聽短文判斷 12_01 (1)",
+    "type": "boolean",
+    "difficulty": "medium",
+    "speakText": "Josh, what time do you get up? I usually get up at 7:30, but I get up at 8:30 on weekends. What do you do on weekends? I study English and play basketball with my sister Leah on weekends.",
+    "prompt": "聽錄音，判斷這句話是否正確。\nJosh gets up at 7:30 on weekends.",
+    "answer": "X",
+    "explanation": "Josh 平常七點半起床，週末八點半才起床。",
+    "id": "en115-03a-035-part1",
+    "subjectId": "english",
+    "paperId": "en-115-03a",
+    "section": "Listen and Mark O or X 仔細聽，敘述正確的畫○，錯誤的畫╳",
+    "source": "builtin",
+    "audioUrl": "./listening/3/12_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -6693,7 +7264,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Mark O or X 仔細聽，敘述正確的畫○，錯誤的畫╳",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/12_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -6708,7 +7280,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Mark O or X 仔細聽，敘述正確的畫○，錯誤的畫╳",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/12_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -6723,7 +7296,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Mark O or X 仔細聽，敘述正確的畫○，錯誤的畫╳",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/12_02.mp3"
   },
   {
     "unitId": "en-rev",
@@ -6738,7 +7312,24 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Mark O or X 仔細聽，敘述正確的畫○，錯誤的畫╳",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/12_02.mp3"
+  },
+  {
+    "unitId": "en-rev",
+    "paperQuestionNo": "聽短文判斷 12_02 (3)",
+    "type": "boolean",
+    "difficulty": "medium",
+    "speakText": "Molly, what do you do in your free time? I watch TV with Nancy. Who’s Nancy? She’s my sister. We watch TV at 5:00. You can join us, Sam. Sorry, I can’t. I study English at 5:00.",
+    "prompt": "聽錄音，判斷這句話是否正確。\nSam studies English at 5:00.",
+    "answer": "O",
+    "explanation": "Sam 說他五點讀英文，所以沒辦法一起看電視。",
+    "id": "en115-03a-037-part3",
+    "subjectId": "english",
+    "paperId": "en-115-03a",
+    "section": "Listen and Mark O or X 仔細聽，敘述正確的畫○，錯誤的畫╳",
+    "source": "builtin",
+    "audioUrl": "./listening/3/12_02.mp3"
   },
   {
     "unitId": "en-rev",
@@ -6757,7 +7348,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Check 仔細聽，勾選出符合對話內容的句子",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/13_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -6776,7 +7368,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Check 仔細聽，勾選出符合對話內容的句子",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/13_02.mp3"
   },
   {
     "unitId": "en-rev",
@@ -6795,7 +7388,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Check 仔細聽，勾選出符合對話內容的句子",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/13_03.mp3"
   },
   {
     "unitId": "en-rev",
@@ -6814,7 +7408,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Check 仔細聽，勾選出符合對話內容的句子",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/13_04.mp3"
   },
   {
     "unitId": "en-rev",
@@ -6833,7 +7428,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Check 仔細聽，勾選出符合對話內容的句子",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/13_05.mp3"
   },
   {
     "unitId": "en-u4",
@@ -6854,7 +7450,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Choose 仔細聽，選出正確的句子",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/14_01.mp3"
   },
   {
     "unitId": "en-u4",
@@ -6875,7 +7472,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Choose 仔細聽，選出正確的句子",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/14_02.mp3"
   },
   {
     "unitId": "en-u4",
@@ -6895,7 +7493,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Choose 仔細聽，選出正確的圖片",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/15_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -6915,7 +7514,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Choose 仔細聽，選出正確的圖片",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/15_02.mp3"
   },
   {
     "unitId": "en-u3",
@@ -6935,7 +7535,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Choose 仔細聽，選出正確的圖片",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/15_03.mp3"
   },
   {
     "unitId": "en-rev",
@@ -6955,7 +7556,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Choose 仔細聽，選出正確的圖片",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/15_04.mp3"
   },
   {
     "unitId": "en-u4",
@@ -6975,7 +7577,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Choose 仔細聽，選出正確的圖片",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/15_05.mp3"
   },
   {
     "unitId": "en-rev",
@@ -6995,7 +7598,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Choose 仔細聽，選出正確的圖片",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/15_06.mp3"
   },
   {
     "unitId": "en-u3",
@@ -7015,7 +7619,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Choose 仔細聽，選出正確的圖片",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/15_07.mp3"
   },
   {
     "unitId": "en-rev",
@@ -7035,7 +7640,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Choose 仔細聽，選出適當的回應句",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/16_01.mp3"
   },
   {
     "unitId": "en-rev",
@@ -7055,7 +7661,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Choose 仔細聽，選出適當的回應句",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/16_02.mp3"
   },
   {
     "unitId": "en-rev",
@@ -7075,7 +7682,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Choose 仔細聽，選出適當的回應句",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/16_03.mp3"
   },
   {
     "unitId": "en-u3",
@@ -7091,7 +7699,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Mark O or X 仔細聽，錄音內容和圖片相符畫○，不符畫╳",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/17_01.mp3"
   },
   {
     "unitId": "en-u4",
@@ -7107,7 +7716,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Mark O or X 仔細聽，錄音內容和圖片相符畫○，不符畫╳",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/17_02.mp3"
   },
   {
     "unitId": "en-rev",
@@ -7123,7 +7733,8 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Mark O or X 仔細聽，錄音內容和圖片相符畫○，不符畫╳",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/17_03.mp3"
   },
   {
     "unitId": "en-rev",
@@ -7139,21 +7750,22 @@
     "subjectId": "english",
     "paperId": "en-115-03a",
     "section": "Listen and Mark O or X 仔細聽，錄音內容和圖片相符畫○，不符畫╳",
-    "source": "builtin"
+    "source": "builtin",
+    "audioUrl": "./listening/3/17_04.mp3"
   },
   {
     "unitId": "en-u4",
     "paperQuestionNo": "Look 第1題",
     "type": "single",
     "difficulty": "medium",
-    "prompt": "看圖選出正確的答案：",
+    "prompt": "選出與其他兩個選項不同類的單字或片語。",
     "options": [
       "have lunch",
       "have dinner",
       "study English"
     ],
     "answer": "study English",
-    "explanation": "正確答案為「study English」。",
+    "explanation": "不同類的是 study English。另外兩項都是用餐活動。",
     "id": "en115-03b-001",
     "subjectId": "english",
     "paperId": "en-115-03b",
@@ -7165,14 +7777,14 @@
     "paperQuestionNo": "Look 第2題",
     "type": "single",
     "difficulty": "medium",
-    "prompt": "看圖選出正確的答案：",
+    "prompt": "選出與其他兩個選項不同類的單字或片語。",
     "options": [
       "do my homework",
       "Singapore",
       "India"
     ],
     "answer": "do my homework",
-    "explanation": "正確答案為「do my homework」。",
+    "explanation": "不同類的是 do my homework。新加坡和印度都是國家名稱。",
     "id": "en115-03b-002",
     "subjectId": "english",
     "paperId": "en-115-03b",
@@ -7184,14 +7796,14 @@
     "paperQuestionNo": "Look 第3題",
     "type": "single",
     "difficulty": "medium",
-    "prompt": "看圖選出正確的答案：",
+    "prompt": "選出與其他兩個選項不同類的單字或片語。",
     "options": [
       "go jogging",
       "headache",
       "sore throat"
     ],
     "answer": "go jogging",
-    "explanation": "正確答案為「go jogging」。",
+    "explanation": "不同類的是 go jogging。另外兩項都是身體不適的症狀。",
     "id": "en115-03b-003",
     "subjectId": "english",
     "paperId": "en-115-03b",
@@ -7736,11 +8348,11 @@
   },
   {
     "unitId": "en-u4",
-    "paperQuestionNo": "圖文配對 第1組(1)",
+    "paperQuestionNo": "圖句配對 第1組 第1圖",
     "type": "single",
     "difficulty": "medium",
     "imageUrl": "./figures/en115-03-fig45.png",
-    "prompt": "仔細看這張圖片，選出最符合圖片情境的英文句子。",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
     "options": [
       "Tom goes to bed at 11:00.",
       "Tom has breakfast at 7:00.",
@@ -7757,11 +8369,11 @@
   },
   {
     "unitId": "en-u3",
-    "paperQuestionNo": "圖文配對 第1組(2)",
+    "paperQuestionNo": "圖句配對 第1組 第2圖",
     "type": "single",
     "difficulty": "medium",
     "imageUrl": "./figures/en115-03-fig46.png",
-    "prompt": "仔細看這張圖片，選出最符合圖片情境的英文句子。",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
     "options": [
       "Tom goes to bed at 11:00.",
       "Tom has breakfast at 7:00.",
@@ -7777,12 +8389,54 @@
     "source": "builtin"
   },
   {
+    "unitId": "en-u3",
+    "paperQuestionNo": "圖句配對 第1組 第3圖",
+    "type": "single",
+    "difficulty": "medium",
+    "imageUrl": "./figures/pair-3-1-3.png",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
+    "options": [
+      "Tom goes to bed at 11:00.",
+      "Tom has breakfast at 7:00.",
+      "Tom watches TV at 5:30.",
+      "Tom takes a shower at 9:00."
+    ],
+    "answer": "Tom goes to bed at 11:00.",
+    "explanation": "依照圖片中的活動，對應的句子是「Tom goes to bed at 11:00.」",
+    "id": "en115-03b-034-img3",
+    "subjectId": "english",
+    "paperId": "en-115-03b",
+    "section": "Read and Write 將句子代號填入對應的圖片空格中",
+    "source": "builtin"
+  },
+  {
+    "unitId": "en-u3",
+    "paperQuestionNo": "圖句配對 第1組 第4圖",
+    "type": "single",
+    "difficulty": "medium",
+    "imageUrl": "./figures/pair-3-1-4.png",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
+    "options": [
+      "Tom goes to bed at 11:00.",
+      "Tom has breakfast at 7:00.",
+      "Tom watches TV at 5:30.",
+      "Tom takes a shower at 9:00."
+    ],
+    "answer": "Tom takes a shower at 9:00.",
+    "explanation": "依照圖片中的活動，對應的句子是「Tom takes a shower at 9:00.」",
+    "id": "en115-03b-034-img4",
+    "subjectId": "english",
+    "paperId": "en-115-03b",
+    "section": "Read and Write 將句子代號填入對應的圖片空格中",
+    "source": "builtin"
+  },
+  {
     "unitId": "en-rev",
-    "paperQuestionNo": "圖文配對 第2組(1)",
+    "paperQuestionNo": "圖句配對 第2組 第1圖",
     "type": "single",
     "difficulty": "medium",
     "imageUrl": "./figures/en115-03-fig47.png",
-    "prompt": "仔細看這張圖片，選出最符合圖片情境的英文句子。",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
     "options": [
       "What time does your sister go to bed?",
       "What time does your brother take a shower?",
@@ -7799,11 +8453,11 @@
   },
   {
     "unitId": "en-rev",
-    "paperQuestionNo": "圖文配對 第2組(2)",
+    "paperQuestionNo": "圖句配對 第2組 第2圖",
     "type": "single",
     "difficulty": "medium",
     "imageUrl": "./figures/en115-03-fig48.png",
-    "prompt": "仔細看這張圖片，選出最符合圖片情境的英文句子。",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
     "options": [
       "What time does your sister go to bed?",
       "What time does your brother take a shower?",
@@ -7819,12 +8473,54 @@
     "source": "builtin"
   },
   {
+    "unitId": "en-rev",
+    "paperQuestionNo": "圖句配對 第2組 第3圖",
+    "type": "single",
+    "difficulty": "medium",
+    "imageUrl": "./figures/pair-3-2-3.png",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
+    "options": [
+      "What time does your sister go to bed?",
+      "What time does your brother take a shower?",
+      "What time does your sister get up?",
+      "What time does your brother do his homework?"
+    ],
+    "answer": "What time does your brother take a shower?",
+    "explanation": "依照圖片中的活動，對應的句子是「What time does your brother take a shower?」",
+    "id": "en115-03b-036-img3",
+    "subjectId": "english",
+    "paperId": "en-115-03b",
+    "section": "Read and Write 將句子代號填入對應的圖片空格中",
+    "source": "builtin"
+  },
+  {
+    "unitId": "en-rev",
+    "paperQuestionNo": "圖句配對 第2組 第4圖",
+    "type": "single",
+    "difficulty": "medium",
+    "imageUrl": "./figures/pair-3-2-4.png",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
+    "options": [
+      "What time does your sister go to bed?",
+      "What time does your brother take a shower?",
+      "What time does your sister get up?",
+      "What time does your brother do his homework?"
+    ],
+    "answer": "What time does your brother do his homework?",
+    "explanation": "依照圖片中的活動，對應的句子是「What time does your brother do his homework?」",
+    "id": "en115-03b-036-img4",
+    "subjectId": "english",
+    "paperId": "en-115-03b",
+    "section": "Read and Write 將句子代號填入對應的圖片空格中",
+    "source": "builtin"
+  },
+  {
     "unitId": "en-u3",
-    "paperQuestionNo": "圖文配對 第3組(1)",
+    "paperQuestionNo": "圖句配對 第3組 第1圖",
     "type": "single",
     "difficulty": "medium",
     "imageUrl": "./figures/en115-03-fig49.png",
-    "prompt": "仔細看這張圖片，選出最符合圖片情境的英文句子。",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
     "options": [
       "We have dinner at 6:30.",
       "Mia plays baseball in her free time.",
@@ -7841,11 +8537,11 @@
   },
   {
     "unitId": "en-u4",
-    "paperQuestionNo": "圖文配對 第3組(2)",
+    "paperQuestionNo": "圖句配對 第3組 第2圖",
     "type": "single",
     "difficulty": "medium",
     "imageUrl": "./figures/en115-03-fig50.png",
-    "prompt": "仔細看這張圖片，選出最符合圖片情境的英文句子。",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
     "options": [
       "We have dinner at 6:30.",
       "Mia plays baseball in her free time.",
@@ -7862,11 +8558,53 @@
   },
   {
     "unitId": "en-u4",
-    "paperQuestionNo": "圖文配對 第4組(1)",
+    "paperQuestionNo": "圖句配對 第3組 第3圖",
+    "type": "single",
+    "difficulty": "medium",
+    "imageUrl": "./figures/pair-3-3-3.png",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
+    "options": [
+      "We have dinner at 6:30.",
+      "Mia plays baseball in her free time.",
+      "Ming plays basketball in his free time.",
+      "I have breakfast at 6:30."
+    ],
+    "answer": "I have breakfast at 6:30.",
+    "explanation": "依照圖片中的活動，對應的句子是「I have breakfast at 6:30.」",
+    "id": "en115-03b-038-img3",
+    "subjectId": "english",
+    "paperId": "en-115-03b",
+    "section": "Read and Write 將句子代號填入對應的圖片空格中",
+    "source": "builtin"
+  },
+  {
+    "unitId": "en-u4",
+    "paperQuestionNo": "圖句配對 第3組 第4圖",
+    "type": "single",
+    "difficulty": "medium",
+    "imageUrl": "./figures/pair-3-3-4.png",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
+    "options": [
+      "We have dinner at 6:30.",
+      "Mia plays baseball in her free time.",
+      "Ming plays basketball in his free time.",
+      "I have breakfast at 6:30."
+    ],
+    "answer": "Mia plays baseball in her free time.",
+    "explanation": "依照圖片中的活動，對應的句子是「Mia plays baseball in her free time.」",
+    "id": "en115-03b-038-img4",
+    "subjectId": "english",
+    "paperId": "en-115-03b",
+    "section": "Read and Write 將句子代號填入對應的圖片空格中",
+    "source": "builtin"
+  },
+  {
+    "unitId": "en-u4",
+    "paperQuestionNo": "圖句配對 第4組 第1圖",
     "type": "single",
     "difficulty": "medium",
     "imageUrl": "./figures/en115-03-fig51.png",
-    "prompt": "仔細看這張圖片，選出最符合圖片情境的英文句子。",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
     "options": [
       "My brother and sister go home at 4:15.",
       "My sister does her homework at 6:45.",
@@ -7883,11 +8621,11 @@
   },
   {
     "unitId": "en-u4",
-    "paperQuestionNo": "圖文配對 第4組(2)",
+    "paperQuestionNo": "圖句配對 第4組 第2圖",
     "type": "single",
     "difficulty": "medium",
     "imageUrl": "./figures/en115-03-fig52.png",
-    "prompt": "仔細看這張圖片，選出最符合圖片情境的英文句子。",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
     "options": [
       "My brother and sister go home at 4:15.",
       "My sister does her homework at 6:45.",
@@ -7903,12 +8641,54 @@
     "source": "builtin"
   },
   {
+    "unitId": "en-u4",
+    "paperQuestionNo": "圖句配對 第4組 第3圖",
+    "type": "single",
+    "difficulty": "medium",
+    "imageUrl": "./figures/pair-3-4-3.png",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
+    "options": [
+      "My brother and sister go home at 4:15.",
+      "My sister does her homework at 6:45.",
+      "The boys ride their bikes at 5:00 after school.",
+      "The students have lunch at 12:10."
+    ],
+    "answer": "The boys ride their bikes at 5:00 after school.",
+    "explanation": "依照圖片中的活動，對應的句子是「The boys ride their bikes at 5:00 after school.」",
+    "id": "en115-03b-040-img3",
+    "subjectId": "english",
+    "paperId": "en-115-03b",
+    "section": "Read and Write 將句子代號填入對應的圖片空格中",
+    "source": "builtin"
+  },
+  {
+    "unitId": "en-u4",
+    "paperQuestionNo": "圖句配對 第4組 第4圖",
+    "type": "single",
+    "difficulty": "medium",
+    "imageUrl": "./figures/pair-3-4-4.png",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
+    "options": [
+      "My brother and sister go home at 4:15.",
+      "My sister does her homework at 6:45.",
+      "The boys ride their bikes at 5:00 after school.",
+      "The students have lunch at 12:10."
+    ],
+    "answer": "My brother and sister go home at 4:15.",
+    "explanation": "依照圖片中的活動，對應的句子是「My brother and sister go home at 4:15.」",
+    "id": "en115-03b-040-img4",
+    "subjectId": "english",
+    "paperId": "en-115-03b",
+    "section": "Read and Write 將句子代號填入對應的圖片空格中",
+    "source": "builtin"
+  },
+  {
     "unitId": "en-u3",
-    "paperQuestionNo": "圖文配對 第5組(1)",
+    "paperQuestionNo": "圖句配對 第5組 第1圖",
     "type": "single",
     "difficulty": "medium",
     "imageUrl": "./figures/en115-03-fig53.png",
-    "prompt": "仔細看這張圖片，選出最符合圖片情境的英文句子。",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
     "options": [
       "We surf the Internet after school.",
       "Willy listens to music in his free time.",
@@ -7925,11 +8705,11 @@
   },
   {
     "unitId": "en-u3",
-    "paperQuestionNo": "圖文配對 第5組(2)",
+    "paperQuestionNo": "圖句配對 第5組 第2圖",
     "type": "single",
     "difficulty": "medium",
     "imageUrl": "./figures/en115-03-fig54.png",
-    "prompt": "仔細看這張圖片，選出最符合圖片情境的英文句子。",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
     "options": [
       "We surf the Internet after school.",
       "Willy listens to music in his free time.",
@@ -7939,6 +8719,48 @@
     "answer": "We surf the Internet after school.",
     "explanation": "本圖對應句子為「We surf the Internet after school.」。",
     "id": "en115-03b-042",
+    "subjectId": "english",
+    "paperId": "en-115-03b",
+    "section": "Read and Write 將句子代號填入對應的圖片空格中",
+    "source": "builtin"
+  },
+  {
+    "unitId": "en-u3",
+    "paperQuestionNo": "圖句配對 第5組 第3圖",
+    "type": "single",
+    "difficulty": "medium",
+    "imageUrl": "./figures/pair-3-5-3.png",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
+    "options": [
+      "We surf the Internet after school.",
+      "Willy listens to music in his free time.",
+      "The students go jogging after school.",
+      "They play baseball in their free time."
+    ],
+    "answer": "Willy listens to music in his free time.",
+    "explanation": "依照圖片中的活動，對應的句子是「Willy listens to music in his free time.」",
+    "id": "en115-03b-042-img3",
+    "subjectId": "english",
+    "paperId": "en-115-03b",
+    "section": "Read and Write 將句子代號填入對應的圖片空格中",
+    "source": "builtin"
+  },
+  {
+    "unitId": "en-u3",
+    "paperQuestionNo": "圖句配對 第5組 第4圖",
+    "type": "single",
+    "difficulty": "medium",
+    "imageUrl": "./figures/pair-3-5-4.png",
+    "prompt": "看圖選出符合人物活動的句子或問句。",
+    "options": [
+      "We surf the Internet after school.",
+      "Willy listens to music in his free time.",
+      "The students go jogging after school.",
+      "They play baseball in their free time."
+    ],
+    "answer": "They play baseball in their free time.",
+    "explanation": "依照圖片中的活動，對應的句子是「They play baseball in their free time.」",
+    "id": "en115-03b-042-img4",
     "subjectId": "english",
     "paperId": "en-115-03b",
     "section": "Read and Write 將句子代號填入對應的圖片空格中",
@@ -8181,13 +9003,14 @@
     "type": "fill",
     "difficulty": "hard",
     "prompt": "看圖完成對話問句或答句：\nA: What time do you go to bed? B: ＿＿＿＿＿＿＿＿＿＿＿＿＿ ＿＿＿＿＿＿＿＿＿＿＿＿＿",
-    "answer": "I go to bed at 10:20 / ten twenty.",
+    "answer": "I go to bed at 10:20.",
     "acceptedAnswers": [
-      "I go to bed at 10:20 / ten twenty.",
-      "I go to bed at 10:20 / ten twenty",
-      "i go to bed at 10:20 / ten twenty."
+      "I go to bed at 10:20",
+      "I go to bed at 10:20.",
+      "I go to bed at ten twenty",
+      "I go to bed at ten twenty."
     ],
-    "explanation": "正確英文句子：I go to bed at 10:20 / ten twenty.。",
+    "explanation": "時間可以用數字或英文表示。例句為 I go to bed at ten twenty.",
     "imageUrl": "./figures/en115-03-fig67.png",
     "id": "en115-03b-055",
     "subjectId": "english",
@@ -8221,13 +9044,14 @@
     "type": "fill",
     "difficulty": "hard",
     "prompt": "看圖完成對話問句或答句：\nA: What time do you do your homework? B: ＿＿＿＿＿＿＿＿＿＿＿＿＿ ＿＿＿＿＿＿＿＿＿＿＿＿＿",
-    "answer": "I do my homework at 5:15 / five fifteen.",
+    "answer": "I do my homework at 5:15.",
     "acceptedAnswers": [
-      "I do my homework at 5:15 / five fifteen.",
-      "I do my homework at 5:15 / five fifteen",
-      "i do my homework at 5:15 / five fifteen."
+      "I do my homework at 5:15",
+      "I do my homework at 5:15.",
+      "I do my homework at five fifteen",
+      "I do my homework at five fifteen."
     ],
-    "explanation": "正確英文句子：I do my homework at 5:15 / five fifteen.。",
+    "explanation": "時間可以用數字或英文表示。例句為 I do my homework at five fifteen.",
     "imageUrl": "./figures/en115-03-fig69.png",
     "id": "en115-03b-057",
     "subjectId": "english",
@@ -8281,13 +9105,18 @@
     "type": "fill",
     "difficulty": "hard",
     "prompt": "看圖完成對話問句或答句：\nA: What time does he have lunch? B: ＿＿＿＿＿＿＿＿＿＿＿＿＿ ＿＿＿＿＿＿＿＿＿＿＿＿＿",
-    "answer": "He has lunch at 12:00 / twelve (o’clock).",
+    "answer": "He has lunch at 12:00.",
     "acceptedAnswers": [
-      "He has lunch at 12:00 / twelve (o’clock).",
-      "He has lunch at 12:00 / twelve (o’clock)",
-      "he has lunch at 12:00 / twelve (o’clock)."
+      "He has lunch at 12:00",
+      "He has lunch at 12:00.",
+      "He has lunch at twelve",
+      "He has lunch at twelve.",
+      "He has lunch at twelve o’clock",
+      "He has lunch at twelve o’clock.",
+      "He has lunch at noon",
+      "He has lunch at noon."
     ],
-    "explanation": "正確英文句子：He has lunch at 12:00 / twelve (o’clock).。",
+    "explanation": "時間可以用數字或英文表示。例句為 He has lunch at twelve.",
     "imageUrl": "./figures/en115-03-fig72.png",
     "id": "en115-03b-060",
     "subjectId": "english",
@@ -8812,59 +9641,65 @@
   {
     "unitId": "en-u4",
     "paperQuestionNo": "閱讀填表第2篇(1)",
-    "type": "fill",
+    "type": "single",
     "difficulty": "medium",
     "passage": "Everyone in Jessica’s family likes different things. Jessica plays baseball at the park with her sister after school. Jessica’s brother, Tom, listens to music with his friends in his free time. Her grandma watches TV in her free time. How about her mom and dad? They love reading books. They read books in their free time.",
-    "prompt": "請依短文填寫 [IMG:word/media/image2.jpeg]「Tom」的時間（例如 7:00）：",
-    "answer": "[IMG:word/media/image5.png]",
-    "acceptedAnswers": [
-      "[IMG:word/media/image5.png]"
-    ],
-    "explanation": "由短文可知 [IMG:word/media/image2.jpeg]「Tom」的時間為 [IMG:word/media/image5.png]。",
-    "imageUrl": "./figures/en115-03-fig79.png",
+    "prompt": "依短文選出相符的活動。\nTom",
+    "answer": "listen to music",
+    "explanation": "Tom 空閒時和朋友一起聽音樂。",
     "id": "en115-03b-087",
     "subjectId": "english",
     "paperId": "en-115-03b",
     "section": "Reading Comprehension 閱讀測驗",
-    "source": "builtin"
+    "source": "builtin",
+    "options": [
+      "play baseball",
+      "listen to music",
+      "watch TV",
+      "read books"
+    ]
   },
   {
     "unitId": "en-u4",
     "paperQuestionNo": "閱讀填表第2篇(2)",
-    "type": "fill",
+    "type": "single",
     "difficulty": "medium",
     "passage": "Everyone in Jessica’s family likes different things. Jessica plays baseball at the park with her sister after school. Jessica’s brother, Tom, listens to music with his friends in his free time. Her grandma watches TV in her free time. How about her mom and dad? They love reading books. They read books in their free time.",
-    "prompt": "請依短文填寫 [IMG:word/media/image4.jpeg]「Grandma」的時間（例如 7:00）：",
-    "answer": "[IMG:word/media/image5.png]",
-    "acceptedAnswers": [
-      "[IMG:word/media/image5.png]"
-    ],
-    "explanation": "由短文可知 [IMG:word/media/image4.jpeg]「Grandma」的時間為 [IMG:word/media/image5.png]。",
-    "imageUrl": "./figures/en115-03-fig79.png",
+    "prompt": "依短文選出相符的活動。\nGrandma",
+    "answer": "watch TV",
+    "explanation": "祖母空閒時看電視。",
     "id": "en115-03b-088",
     "subjectId": "english",
     "paperId": "en-115-03b",
     "section": "Reading Comprehension 閱讀測驗",
-    "source": "builtin"
+    "source": "builtin",
+    "options": [
+      "play baseball",
+      "listen to music",
+      "watch TV",
+      "read books"
+    ]
   },
   {
     "unitId": "en-u4",
     "paperQuestionNo": "閱讀填表第2篇(3)",
-    "type": "fill",
+    "type": "single",
     "difficulty": "medium",
     "passage": "Everyone in Jessica’s family likes different things. Jessica plays baseball at the park with her sister after school. Jessica’s brother, Tom, listens to music with his friends in his free time. Her grandma watches TV in her free time. How about her mom and dad? They love reading books. They read books in their free time.",
-    "prompt": "請依短文填寫 [IMG:word/media/image1.png]「Mom  and Dad」的時間（例如 7:00）：",
-    "answer": "[IMG:word/media/image5.png]",
-    "acceptedAnswers": [
-      "[IMG:word/media/image5.png]"
-    ],
-    "explanation": "由短文可知 [IMG:word/media/image1.png]「Mom  and Dad」的時間為 [IMG:word/media/image5.png]。",
-    "imageUrl": "./figures/en115-03-fig79.png",
+    "prompt": "依短文選出相符的活動。\nMom and Dad",
+    "answer": "read books",
+    "explanation": "父母喜歡在空閒時看書。",
     "id": "en115-03b-089",
     "subjectId": "english",
     "paperId": "en-115-03b",
     "section": "Reading Comprehension 閱讀測驗",
-    "source": "builtin"
+    "source": "builtin",
+    "options": [
+      "play baseball",
+      "listen to music",
+      "watch TV",
+      "read books"
+    ]
   },
   {
     "unitId": "en-u4",

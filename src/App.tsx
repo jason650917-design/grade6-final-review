@@ -79,7 +79,14 @@ const SharePackBanner: React.FC = () => {
   );
 };
 
-export const App: React.FC = () => {
+export const App: React.FC = () => <StudyProvider><ProfileScreen /></StudyProvider>;
+
+function ProfileScreen() {
+  const {activeProfileId} = useStudy();
+  return <Session key={activeProfileId} />;
+}
+
+const Session: React.FC = () => {
   const [activeTab, setActiveTab] = useState<NavTab>('dashboard');
   const [quizLaunchConfig, setQuizLaunchConfig] = useState<QuizLaunchConfig | null>(null);
   const [flashcardLaunchConfig, setFlashcardLaunchConfig] =
@@ -96,7 +103,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <StudyProvider>
+    <>
       <Layout activeTab={activeTab} onSelectTab={setActiveTab}>
         <SharePackBanner />
         {activeTab === 'dashboard' && (
@@ -128,7 +135,7 @@ export const App: React.FC = () => {
         {activeTab === 'manage' && <ManagePage />}
       </Layout>
       <BadgeToastContainer />
-    </StudyProvider>
+    </>
   );
 };
 

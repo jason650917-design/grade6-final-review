@@ -284,6 +284,9 @@ const StudyContext = createContext<StudyContextValue | null>(null);
 export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [activeProfileId, setActiveProfileId] = useState<string>(loadActiveProfileId);
   const [state, setState] = useState<StudyState>(() => loadStateFromStorage(loadActiveProfileId()));
+  // Visiting the updated site or switching profiles must not rewrite saved progress.
+  const loadedSnapshot = useRef(state);
+  const [saveError, setSaveError] = useState(false);
   const [remoteContent, setRemoteContent] = useState<ClassContentPayload | null>(loadRemoteCache);
   const [syncStatus, setSyncStatus] = useState<'idle' | 'syncing' | 'synced' | 'error'>('idle');
   const [lastSyncedAt, setLastSyncedAt] = useState<number | null>(null);
@@ -292,9 +295,18 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   useEffect(() => {
     try {
       window.localStorage.setItem(ACTIVE_PROFILE_KEY, activeProfileId);
-      window.localStorage.setItem(getProfileStorageKey(activeProfileId), JSON.stringify(state));
+      if (loadedSnapshot.current === state) return;
+      const key = getProfileStorageKey(activeProfileId);
+      const previous = window.localStorage.getItem(key);
+      if (previous) {
+        const saved = JSON.parse(previous);
+        if (!saved || typeof saved !== 'object' || Array.isArray(saved)) throw new Error('Invalid profile');
+      }
+      window.localStorage.setItem(key, JSON.stringify(state));
+      loadedSnapshot.current = state;
+      setSaveError(false);
     } catch {
-      // Ignore storage quota errors gracefully
+      setSaveError(true);
     }
   }, [state, activeProfileId]);
 
@@ -982,6 +994,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       const nextState = loadStateFromStorage(nextProfileId);
       prevUnlockedRef.current = new Set(nextState.unlockedBadges);
       prevLevelRef.current = getLevelInfo(nextState.xp).level;
+      loadedSnapshot.current = nextState;
       setActiveProfileId(nextProfileId);
       setState(nextState);
       const profileName =
@@ -1072,7 +1085,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     resetAllData,
   };
 
-  return <StudyContext.Provider value={value}>{children}</StudyContext.Provider>;
+  return <StudyContext.Provider value={value}>{saveError && <div role="alert" className="bg-red-100 p-3 text-red-900">瀏覽器無法儲存最新紀錄。請先匯出備份，再切換帳號或關閉網頁。</div>}{children}</StudyContext.Provider>;
 };
 
 export function useStudy(): StudyContextValue {

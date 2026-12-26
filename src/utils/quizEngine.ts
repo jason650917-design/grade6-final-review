@@ -9,7 +9,7 @@ export function toHalfWidth(str: string): string {
 
 /** Normalize an answer string for forgiving comparison (whitespace, full-width, casing). */
 export function normalizeAnswer(input: string): string {
-  return toHalfWidth(input).trim().replace(/\s+/g, ' ').toLowerCase();
+  return toHalfWidth(input).replace(/[‘’]/g, "'").trim().replace(/\s+/g, ' ').toLowerCase();
 }
 
 function normalizeBooleanAnswer(input: string): string {
@@ -73,6 +73,16 @@ export function checkAnswer(question: Question, userAnswer: string): boolean {
     return normalizeBooleanAnswer(userAnswer) === normalizeBooleanAnswer(question.answer);
   }
 
+  if (question.type === 'fill' && question.subjectId === 'english') {
+    const clean = (s: string) => {
+      let t = normalizeAnswer(s);
+      if (!/標點/.test(question.prompt)) t = t.replace(/[.!?。]$/, '');
+      if (/^\d{1,2}:\d{2}$/.test(question.answer)) t = t.replace(/^0(?=\d:)/, '');
+      if (/^\d(?:、\d)+$/.test(question.answer)) t = t.replace(/[、,;\s]+/g, '');
+      return t;
+    };
+    return [question.answer, ...(question.acceptedAnswers ?? [])].some(a => clean(a) === clean(userAnswer));
+  }
   const normalizedUser = normalizeAnswer(userAnswer);
   if (normalizedUser === normalizeAnswer(question.answer)) {
     return true;

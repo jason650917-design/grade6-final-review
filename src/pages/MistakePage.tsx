@@ -1,3 +1,4 @@
+import { ListeningAudio } from '../components/ListeningAudio';
 import React, { useMemo, useState } from 'react';
 import {
   AlertCircle,
@@ -10,7 +11,7 @@ import {
 } from 'lucide-react';
 import { useStudy } from '../context/StudyContext';
 import { QuizLaunchConfig, SubjectId } from '../types/study';
-import { SELF_FAIL_TOKEN, SELF_PASS_TOKEN, parseMultiSelection } from '../utils/quizEngine';
+import { checkAnswer, SELF_FAIL_TOKEN, SELF_PASS_TOKEN, parseMultiSelection } from '../utils/quizEngine';
 import { speakEnglish } from '../utils/speech';
 
 interface MistakePageProps {
@@ -194,6 +195,7 @@ export const MistakePage: React.FC<MistakePageProps> = ({ onStartMistakeDrill })
       ) : (
         <div className="space-y-4">
           {filteredMistakes.map(({ record, question }) => {
+            const rechecked = question.type !== 'selfcheck' && checkAnswer(question, record.lastUserAnswer);
             const sub = subjectsWithOverrides.find((s) => s.id === question.subjectId);
             const unit = allUnits.find((u) => u.id === question.unitId);
 
@@ -219,7 +221,7 @@ export const MistakePage: React.FC<MistakePageProps> = ({ onStartMistakeDrill })
                     )}
                     <span className="inline-flex items-center gap-1 text-xs font-bold font-mono-num px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700">
                       <AlertCircle className="w-3.5 h-3.5" />
-                      錯 {record.wrongCount} 次
+                      歷史錯題紀錄 {record.wrongCount} 次
                     </span>
                   </div>
 
@@ -273,7 +275,7 @@ export const MistakePage: React.FC<MistakePageProps> = ({ onStartMistakeDrill })
                       英聽音檔
                     </span>
                     {question.audioUrl ? (
-                      <audio controls src={question.audioUrl} className="h-8 max-w-full" />
+                      <ListeningAudio key={question.id} src={question.audioUrl} />
                     ) : (
                       question.speakText && (
                         <div className="flex flex-wrap gap-2">
@@ -303,8 +305,8 @@ export const MistakePage: React.FC<MistakePageProps> = ({ onStartMistakeDrill })
 
                 <div className="flex flex-wrap gap-4 text-xs">
                   <span className="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 font-bold">
-                    上次誤答：
-                    <span className="line-through">
+                    {rechecked ? "依新版答案重核正確，保留原紀錄：" : "上次作答："}
+                    <span className={rechecked ? "text-emerald-800" : ""}>
                       {record.lastUserAnswer === SELF_FAIL_TOKEN
                         ? '手寫自評：待加強'
                         : record.lastUserAnswer === SELF_PASS_TOKEN

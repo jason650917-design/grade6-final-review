@@ -148,7 +148,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               嗨，{state.studentName}！今天一起把六上期末考重點拿下
             </h2>
             <p className="text-sm text-slate-300 leading-relaxed">
-              完整對齊翰林國語・南一數學・康軒自然／社會・翰林英語。每完成一次練習或熟記閃卡都能累積經驗值與星星！
+              五科複習・英聽原音版。舊成績、星星與筆記都會保留。到錯題本可以查看最近錯答依新版答案核對的結果。
             </p>
 
             <div className="pt-1 flex flex-wrap gap-3">

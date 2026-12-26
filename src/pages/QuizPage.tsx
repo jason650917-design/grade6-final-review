@@ -1,3 +1,4 @@
+import { ListeningAudio } from '../components/ListeningAudio';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
@@ -1230,7 +1231,7 @@ export const QuizPage: React.FC<QuizPageProps> = ({
               <span>英語聽力題：請點選播放聽取英文內容後作答</span>
             </div>
             {currentQuestion.audioUrl ? (
-              <audio controls src={currentQuestion.audioUrl} className="h-9 max-w-full" />
+              <ListeningAudio key={currentQuestion.id} src={currentQuestion.audioUrl} />
             ) : (
               currentQuestion.speakText && (
                 <div className="flex flex-wrap items-center gap-2">

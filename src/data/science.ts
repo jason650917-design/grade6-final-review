@@ -225,9 +225,9 @@ export const SCIENCE_QUESTIONS: Question[] = [
     unitId: 'sc-u4',
     type: 'boolean',
     difficulty: 'easy',
-    prompt: '判斷正誤：電磁鐵最大的優點是「通電就有磁性，斷電磁性就消失」，而且可以控制磁力強弱與磁極方向。',
+    prompt: "判斷正誤。使用軟鐵芯的電磁鐵切斷電流後，磁力通常會大幅減弱。",
     answer: 'O',
-    explanation: '相比永久磁鐵，電磁鐵具備可開關、可調磁力強弱與可切換磁極的特性，非常適合做起重機或馬達。',
+    explanation: "切斷電流後，線圈不再產生原來的磁場。軟鐵芯可能仍有微弱殘磁。",
     source: 'builtin',
   },
   {
