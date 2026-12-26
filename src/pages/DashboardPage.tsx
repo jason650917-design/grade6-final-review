@@ -1,3 +1,5 @@
+import { HeroArt } from '../components/HeroArt';
+import { activeHero, getOutfit, heroes } from '../utils/gear';
 import React, { useState } from 'react';
 import {
   AlertTriangle,
@@ -23,6 +25,7 @@ import { getDaysUntilExam } from '../utils/gamification';
 import { SubjectIcon } from '../components/SubjectIcon';
 
 interface DashboardPageProps {
+  onGallery:()=>void;
   onStartQuiz: (config: QuizLaunchConfig) => void;
   onOpenFlashcards: (config: FlashcardLaunchConfig) => void;
   onOpenMistakes: () => void;
@@ -30,6 +33,7 @@ interface DashboardPageProps {
 }
 
 export const DashboardPage: React.FC<DashboardPageProps> = ({
+  onGallery,
   onStartQuiz,
   onOpenFlashcards,
   onOpenMistakes,
@@ -144,6 +148,10 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               </button>
             </div>
 
+            <button onClick={onGallery} className="flex gap-3 items-center rounded-2xl bg-white/10 hover:bg-white/20 pr-5 text-left">
+              <span className="block w-24 h-24"><HeroArt hero={activeHero(state)} outfit={getOutfit(state,activeHero(state))}/></span>
+              <span className="font-bold text-amber-200">{heroes[activeHero(state)].title} · {heroes[activeHero(state)].name}<span className="block text-white text-sm">欣賞角色與換裝 →</span></span>
+            </button>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
               嗨，{state.studentName}！今天一起把六上期末考重點拿下
             </h2>

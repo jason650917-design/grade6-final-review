@@ -1,3 +1,4 @@
+import { changeGear, type GearId, type Hero, heroIds } from '../utils/gear';
 import { newDraw, usePrize, type Draw, type SpinSource } from '../utils/wheel';
 import { applyReward, type RewardAction } from '../utils/rewards';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
@@ -220,6 +221,8 @@ interface StudyContextValue {
   state: StudyState;
   activeProfileId: string;
   profiles: StudentProfileMeta[];
+  selectHero: (hero:Hero)=>boolean;
+  equip: (id:GearId,action:'buy'|'wear'|'remove')=>boolean;
   spin: (source?:SpinSource) => Draw | undefined;
   redeemPrize: (record:Draw) => boolean;
   reward: (action: RewardAction) => void;
@@ -313,6 +316,10 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (previous) {
         const saved = JSON.parse(previous);
         if (!saved || typeof saved !== 'object' || Array.isArray(saved)) throw new Error('Invalid profile');
+        if (saved.hero !== loadedSnapshot.current.hero || JSON.stringify(saved.gearLog ?? []) !== JSON.stringify(loadedSnapshot.current.gearLog ?? []) ||
+            JSON.stringify(saved.outfits ?? {}) !== JSON.stringify(loadedSnapshot.current.outfits ?? {})) {
+          throw new Error('Outfit changed in another tab');
+        }
         if (JSON.stringify(saved.draws ?? []) !== JSON.stringify(loadedSnapshot.current.draws ?? [])) {
           throw new Error('Prize history changed in another tab');
         }
@@ -1043,7 +1050,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   );
 
   // Persist before animation. Reloading or leaving the shop must not allow a reroll.
-  const saveWheel = (next: StudyState) => {
+  const saveShop = (next: StudyState) => {
     if (state !== loadedSnapshot.current || next === state) return false;
     try {
       const key = getProfileStorageKey(activeProfileId);
@@ -1070,11 +1077,13 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     activeProfileId,
     profiles: STUDENT_PROFILES,
     switchProfile,
+    selectHero: hero => heroIds.includes(hero) && saveShop({...state,hero}),
+    equip: (id,action) => saveShop(changeGear(state,id,action,Date.now())),
     spin: source => {
       const draw = newDraw(state,source);
-      if (draw && saveWheel({...state,draws:[...(state.draws ?? []),draw]})) return draw;
+      if (draw && saveShop({...state,draws:[...(state.draws ?? []),draw]})) return draw;
     },
-    redeemPrize: record => saveWheel(usePrize(state,record,Date.now())),
+    redeemPrize: record => saveShop(usePrize(state,record,Date.now())),
     reward: action => {
       const now = Date.now();
       setState(prev=>applyReward(prev,action,now));

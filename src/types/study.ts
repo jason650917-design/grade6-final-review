@@ -153,6 +153,9 @@ export interface StudyState {
   xp: number;
   stars: number;
   avatarId?: string;
+  hero?: import('../utils/gear').Hero;
+  outfits?: Partial<Record<import('../utils/gear').Hero,import('../utils/gear').Outfit>>;
+  gearLog?: import('../utils/gear').Purchase[];
   draws?: import('../utils/wheel').Draw[];
   redemptions?: import('../utils/rewards').Redemption[];
   dailyStreak: number;

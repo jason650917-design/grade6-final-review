@@ -4,6 +4,7 @@ import React from 'react';
 import {
   AlertCircle,
   Award,
+  Shield,
   ClipboardList,
   FileText,
   Flame,
@@ -24,6 +25,8 @@ export type NavTab =
   | 'mistakes'
   | 'flashcards'
   | 'achievements'
+  | 'gallery'
+  | 'gear'
   | 'manage';
 
 interface LayoutProps {
@@ -87,6 +90,12 @@ export const Layout: React.FC<LayoutProps> = ({ activeTab, onSelectTab, children
       label: '成就與星星商店',
       shortLabel: '兌換',
       icon: <Award className="w-5 h-5" />,
+    },
+    {
+      id:'gallery',
+      label:'角色展示廳',
+      shortLabel:'角色',
+      icon:<Shield className="w-5 h-5" />,
     },
     {
       id: 'manage',
@@ -164,7 +173,7 @@ export const Layout: React.FC<LayoutProps> = ({ activeTab, onSelectTab, children
 
         <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
           {navItems.map((item) => {
-            const isActive = activeTab === item.id;
+            const isActive = activeTab === item.id || (activeTab==='gear' && item.id==='achievements');
             return (
               <button
                 key={item.id}
@@ -257,7 +266,7 @@ export const Layout: React.FC<LayoutProps> = ({ activeTab, onSelectTab, children
       {/* Mobile Bottom Navigation */}
       <nav className="no-print md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-[#E7E2D8] px-1 py-1.5 flex items-center justify-around shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
         {navItems.map((item) => {
-          const isActive = activeTab === item.id;
+          const isActive = activeTab === item.id || (activeTab==='gear' && item.id==='achievements');
           return (
             <button
               key={item.id}

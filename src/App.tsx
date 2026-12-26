@@ -1,3 +1,4 @@
+import { Gallery, OutfitShop } from './pages/Characters';
 import React, { useEffect, useState } from 'react';
 import { Download, Sparkles, X } from 'lucide-react';
 import { StudyProvider, useStudy } from './context/StudyContext';
@@ -92,6 +93,10 @@ const Session: React.FC = () => {
   const [flashcardLaunchConfig, setFlashcardLaunchConfig] =
     useState<FlashcardLaunchConfig | null>(null);
 
+  useEffect(()=>{
+    if (['gallery','gear','achievements'].includes(activeTab)) window.scrollTo(0,0);
+  },[activeTab]);
+
   const handleStartQuiz = (config: QuizLaunchConfig) => {
     setQuizLaunchConfig(config);
     setActiveTab('quiz');
@@ -108,6 +113,7 @@ const Session: React.FC = () => {
         <SharePackBanner />
         {activeTab === 'dashboard' && (
           <DashboardPage
+            onGallery={()=>setActiveTab('gallery')}
             onStartQuiz={handleStartQuiz}
             onOpenFlashcards={handleOpenFlashcards}
             onOpenMistakes={() => setActiveTab('mistakes')}
@@ -131,7 +137,9 @@ const Session: React.FC = () => {
             onClearLaunchConfig={() => setFlashcardLaunchConfig(null)}
           />
         )}
-        {activeTab === 'achievements' && <AchievementsPage />}
+        {activeTab === 'achievements' && <AchievementsPage onShop={()=>setActiveTab('gear')} onView={()=>setActiveTab('gallery')} />}
+        {activeTab === 'gallery' && <Gallery onShop={()=>setActiveTab('gear')}/>}
+        {activeTab === 'gear' && <OutfitShop onView={()=>setActiveTab('gallery')}/>}
         {activeTab === 'manage' && <ManagePage />}
       </Layout>
       <BadgeToastContainer />

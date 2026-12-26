@@ -18,6 +18,7 @@ export interface Redemption {
 }
 export const STAR_SPIN_COST = 9;
 export const balance = (s:StudyState) => s.stars
+  - (s.gearLog ?? []).reduce((sum,p)=>sum+p.cost,0)
   - (s.draws ?? []).reduce((sum,d)=>sum+(d.starCost ?? 0),0)
   - (s.redemptions ?? []).reduce((sum,r)=>sum+(r.status==='cancelled'?0:r.cost),0);
 export const avatar = (s:StudyState) => gifts.find(g=>g.kind==='avatar' && g.id===s.avatarId)?.icon;
