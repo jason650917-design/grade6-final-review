@@ -1,3 +1,4 @@
+import { FamilyPanel } from '../components/FamilyPanel';
 import { HeroArt } from '../components/HeroArt';
 import { activeHero, getOutfit, heroes } from '../utils/gear';
 import { PrizeWheel } from '../components/PrizeWheel';
@@ -39,7 +40,8 @@ export const AchievementsPage: React.FC<{onShop:()=>void;onView:()=>void}> = ({o
         <button onClick={onShop} className="px-4 py-3 bg-amber-300 rounded-xl text-indigo-950 font-black">試穿與購買</button>
         <button onClick={onView} className="px-4 py-3 bg-white/10 rounded-xl font-bold">欣賞角色</button>
       </section>
-      <PrizeWheel />
+      <FamilyPanel />
+      <PrizeWheel key={JSON.stringify(state.prizeList)} />
       <RewardShop />
       {/* Level & Lifetime Stats */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useStudy } from '../context/StudyContext';
 import { getLevelInfo } from '../utils/gamification';
-import { balance, gifts, avatar } from '../utils/rewards';
+import { balance, gifts, avatar, shopItems } from '../utils/rewards';
 
 export function Timer({show}: {show:boolean}) {
   const [end,setEnd] = useState(0);
@@ -34,7 +34,7 @@ export function RewardShop() {
     </div>
     <p className="text-sm text-amber-950">完成測驗滿 50、75、90 分，分別拿到 1、2、3 顆星。滿 5 題的模考全對或錯題練習答對至少 3 題，另加 1 星。兌換不扣 XP，家庭券由家長陪同確認，不能折現。</p>
     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-      {gifts.map(g=>{
+      {shopItems(state).map(g=>{
         const owned = g.kind==='avatar' && log.some(r=>r.id===g.id);
         const pending = log.some(r=>r.id===g.id && r.status==='pending');
         const disabled = level<g.level ? '需 Lv.'+g.level : pending ? '已保留' : state.avatarId===g.id ? '使用中' :
@@ -52,10 +52,14 @@ export function RewardShop() {
       })}
     </div>
     {avatar(state) && <button className="text-sm underline" onClick={()=>reward({type:'select',id:'default'})}>恢復原本頭像</button>}
+    {!!state.starGifts?.length && <details>
+      <summary className="font-bold text-sm cursor-pointer">家長贈星紀錄（{state.starGifts.length}）</summary>
+      {state.starGifts.slice().reverse().map((g,i)=><p key={i} className="py-2 text-sm">{new Date(g.date).toLocaleString('zh-TW')}　+{g.amount} ★　{g.note}</p>)}
+    </details>}
     {log.length>0 && <details open={log.some(r=>r.status==='pending')}>
       <summary className="font-bold text-sm cursor-pointer">兌換紀錄（{log.length}）</summary>
       {log.map((r,index)=><div key={index} className="flex flex-wrap gap-3 items-center text-sm py-2 border-b border-amber-200">
-        <span>{new Date(r.date).toLocaleDateString('zh-TW')}　{gifts.find(g=>g.id===r.id)?.name}　★ {r.cost}</span>
+        <span>{new Date(r.date).toLocaleDateString('zh-TW')}　{r.name ?? gifts.find(g=>g.id===r.id)?.name}　★ {r.cost}</span>
         {r.status==='pending' ? <>
           <button className="text-indigo-800 underline" onClick={()=>{if(window.confirm('請家長確認已使用這張家庭券。'))reward({type:'used',index})}}>家長確認已使用</button>
           <button className="underline" onClick={()=>reward({type:'cancelled',index})}>取消並退星</button></> :

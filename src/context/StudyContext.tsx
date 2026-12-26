@@ -1,3 +1,4 @@
+import { familyUpdate, type FamilyAction } from '../utils/family';
 import { changeGear, type GearId, type Hero, heroIds } from '../utils/gear';
 import { newDraw, usePrize, type Draw, type SpinSource } from '../utils/wheel';
 import { applyReward, type RewardAction } from '../utils/rewards';
@@ -221,6 +222,7 @@ interface StudyContextValue {
   state: StudyState;
   activeProfileId: string;
   profiles: StudentProfileMeta[];
+  manageFamily: (action:FamilyAction)=>boolean;
   selectHero: (hero:Hero)=>boolean;
   equip: (id:GearId,action:'buy'|'wear'|'remove')=>boolean;
   spin: (source?:SpinSource) => Draw | undefined;
@@ -316,6 +318,10 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (previous) {
         const saved = JSON.parse(previous);
         if (!saved || typeof saved !== 'object' || Array.isArray(saved)) throw new Error('Invalid profile');
+        if (['starGifts','familyCoupons','prizeList'].some(k=>
+          JSON.stringify(saved[k])!==JSON.stringify(loadedSnapshot.current[k as keyof StudyState]))) {
+          throw new Error('Family rewards changed in another tab');
+        }
         if (saved.hero !== loadedSnapshot.current.hero || JSON.stringify(saved.gearLog ?? []) !== JSON.stringify(loadedSnapshot.current.gearLog ?? []) ||
             JSON.stringify(saved.outfits ?? {}) !== JSON.stringify(loadedSnapshot.current.outfits ?? {})) {
           throw new Error('Outfit changed in another tab');
@@ -1077,6 +1083,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     activeProfileId,
     profiles: STUDENT_PROFILES,
     switchProfile,
+    manageFamily: action => saveShop(familyUpdate(state,action,Date.now())),
     selectHero: hero => heroIds.includes(hero) && saveShop({...state,hero}),
     equip: (id,action) => saveShop(changeGear(state,id,action,Date.now())),
     spin: source => {

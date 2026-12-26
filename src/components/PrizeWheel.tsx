@@ -1,22 +1,24 @@
 import { balance, STAR_SPIN_COST } from '../utils/rewards';
 import { useEffect, useState } from 'react';
 import { useStudy } from '../context/StudyContext';
-import { chances, sectors, xpChances, XP_STEP, type SpinSource, type Draw } from '../utils/wheel';
+import { chances, prizes, wheelFor, xpChances, XP_STEP, type SpinSource, type Draw } from '../utils/wheel';
 import { getLevelInfo } from '../utils/gamification';
 
-const gradient = 'conic-gradient('+sectors.map(p=>p.color+' '+p.start+'% '+p.end+'%').join(',')+')';
-const findPrize = (d:Draw) => sectors.find(p=>p.id===d.prize)!;
+const findPrize=(d:Draw)=>d.result ?? prizes.find(p=>p.id===d.prize) ?? {label:'過往獎項',icon:'🎁'};
 const dateLabel = (time:number) => new Date(time).toLocaleString('zh-TW',{dateStyle:'short',timeStyle:'short'});
 
 export function PrizeWheel() {
   const {state,spin,redeemPrize} = useStudy();
+  const sectors=wheelFor(state.prizeList);
+  const gradient='conic-gradient('+sectors.map(p=>p.color+' '+p.start+'% '+p.end+'%').join(',')+')';
+  const angleFor=(d:Draw)=>sectors.find(p=>p.id===d.prize)?.angle ?? sectors[0].angle;
   const records = state.draws ?? [];
   const latest = records.at(-1);
   const available = chances(state);
   const xpLeft = xpChances(state);
   const stars = balance(state);
   const info = getLevelInfo(state.xp);
-  const [angle,setAngle] = useState(latest ? 360-findPrize(latest).angle : -9);
+  const [angle,setAngle] = useState(latest ? 360-angleFor(latest) : -9);
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState(false);
   useEffect(()=>{
@@ -26,13 +28,13 @@ export function PrizeWheel() {
   },[busy]);
   function start(source:SpinSource) {
     if (busy) return;
-    if (source==='stars' && !window.confirm('確定用 '+STAR_SPIN_COST+' 顆星抽一次？抽到「下次再抽」也會扣星，抽完剩 '+(stars-STAR_SPIN_COST)+' 顆。')) return;
+    if (source==='stars' && !window.confirm('確定用 '+STAR_SPIN_COST+' 顆星抽一次？抽完剩 '+(stars-STAR_SPIN_COST)+' 顆。')) return;
     const draw = spin(source);
     setError(!draw);
     if (!draw) return;
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     setBusy(!reduced);
-    setAngle(a=>Math.ceil(a/360)*360+5*360-findPrize(draw).angle);
+    setAngle(a=>Math.ceil(a/360)*360+5*360-angleFor(draw));
   }
   const shown = busy ? records.slice(0,-1) : records;
   const pending = shown.filter(d=>d.prize!=='next' && !d.usedAt).length;
@@ -48,7 +50,7 @@ export function PrizeWheel() {
           <svg viewBox="0 0 300 300" className="w-full h-full">
             {sectors.map(p=><g key={p.id}>
               <path d="M150 150V0" stroke="#312e81" strokeWidth="2" transform={'rotate('+p.start*3.6+' 150 150)'}/>
-              <text x="150" y="39" textAnchor="middle" fontSize="24" transform={'rotate('+p.angle+' 150 150)'}>{p.icon}</text>
+              <text x="150" y="39" textAnchor="middle" fontSize={Math.min(24,p.weight*5)} transform={'rotate('+p.angle+' 150 150)'}>{p.icon}</text>
             </g>)}
           </svg>
         </div>
@@ -56,7 +58,7 @@ export function PrizeWheel() {
         <div className="absolute inset-[36%] rounded-full grid place-items-center text-yellow-300 bg-indigo-950 border-4 border-white text-3xl shadow-lg">★</div>
       </div>
       <div className="space-y-3">
-        <p className="text-sm text-indigo-100">每升一級送一次，每累積 2,000 XP 再送一次，兩種機會可累積。也能用 9 顆星抽一次。抽到「下次再抽」仍會用掉本次機會。</p>
+        <p className="text-sm text-indigo-100">每升一級送一次，每累積 2,000 XP 再送一次，兩種機會可累積。也能用 9 顆星抽一次。{sectors.some(p=>p.id==='next') && '抽到「下次再抽」仍會用掉本次機會。'}</p>
         <ul className="space-y-1">{sectors.map(p=><li key={p.id} className="flex items-center gap-2 text-sm font-bold">
           <span className="rounded-lg w-7 h-7 grid place-items-center" style={{background:p.color}}>{p.icon}</span>
           {p.label}<span className="ml-auto tabular-nums">{p.weight}%</span>
