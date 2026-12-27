@@ -3,7 +3,7 @@ import {getLevelInfo} from '../utils/gamification';
 import {useStudy} from '../context/StudyContext';
 import {available,journey,requirement,names,frame,type Party,type Slot} from '../utils/party';
 
-import {companionLayout,heroX,partyWidth} from '../utils/partyLayout';
+import {partyLayout,frontHeight,frontY} from '../utils/partyLayout';
 import {HeroArt} from './HeroArt';
 import {heroes,type Hero,type Outfit} from '../utils/gear';
 
@@ -16,16 +16,18 @@ function Sprite({slot,index,x=0,y=0,size='100%'}:{slot:Slot;index:number;x?:numb
 
 // Keep the original mount slot and indices so existing claims and teams work unchanged.
 const safeIndex=(slot:Slot,i?:number)=>i!=null&&Number.isInteger(i)&&i>=0&&i<names[slot].length?i:undefined;
-export function Team({hero,outfit,party={}}:{hero:Hero;outfit:Outfit;party?:Party}){
+export type TeamProps={hero:Hero;outfit:Outfit;party?:Party};
+export function Team({hero,outfit,party={},guarded=false}:TeamProps&{guarded?:boolean}){
   const glowId='spiritglow'+useId().replace(/\W/g,'');
   const companion=safeIndex('mount',party.mount);
   const pet=safeIndex('pet',party.pet);
   const spirit=safeIndex('spirit',party.spirit);
   const group=companion!=null||pet!=null;
-  const layout=companion!=null?companionLayout(hero,outfit,companion):undefined;
-  const cx=layout?heroX:400;
-  const base=layout?552:512;
-  const size=layout?.size??(group?(outfit.look&&outfit.look!=='base'?386:432):504);
+  const pose=partyLayout(hero,outfit,companion);
+  const {companion:layout,cx}=pose;
+  const scaled=guarded||!!layout;
+  const base=scaled?552:512;
+  const size=scaled?pose.size:(group?(outfit.look&&outfit.look!=='base'?386:432):504);
   const orbit=(back:boolean)=>spirit!=null&&<g transform={'translate('+cx+' '+(base-272)+')'} aria-hidden={back}>
     <g className={'orbit '+(back?'far':'near')}>
       <circle r="62" fill={'url(#'+glowId+')'}/>
@@ -33,7 +35,8 @@ export function Team({hero,outfit,party={}}:{hero:Hero;outfit:Outfit;party?:Part
     </g>
   </g>;
   const members=[heroes[hero].name,companion!=null&&names.mount[companion],pet!=null&&names.pet[pet],spirit!=null&&names.spirit[spirit]].filter(Boolean);
-  return <svg viewBox={layout?'0 0 '+partyWidth+' 580':group?'0 0 800 548':'90 0 620 548'} width="100%" height="100%" aria-label={members.join('、')+(members.length>1?'同行':'')}>
+  return <svg viewBox={scaled?'0 0 '+pose.width+' '+frontHeight:group?'0 0 800 548':'90 0 620 548'}
+    y={guarded?frontY:0} width={guarded?pose.width:'100%'} height={guarded?frontHeight:'100%'} aria-label={members.join('、')+(members.length>1?'同行':'')}>
     <defs>
       <radialGradient id={glowId}>
         <stop stopColor="#fff7d6" stopOpacity=".46"/>
@@ -49,7 +52,7 @@ export function Team({hero,outfit,party={}}:{hero:Hero;outfit:Outfit;party?:Part
     <svg x={cx-size/2} y={base-size*.94} width={size} height={size}>
       <HeroArt hero={hero} outfit={outfit}/>
     </svg>
-    {pet!=null&&<g transform={layout?'translate(214 40)':undefined}>
+    {pet!=null&&<g transform={scaled?'translate('+(cx-406)+' 40)':undefined}>
       <ellipse cx="681" cy="513" rx="69" ry="10" fill="#04071d" opacity=".56"/>
       <g className="pet-bob"><Sprite slot="pet" index={pet} x={597} y={356} size={168}/></g>
     </g>}

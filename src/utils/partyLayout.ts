@@ -1,36 +1,52 @@
 import {heroIds,type Hero,type Outfit} from './gear';
 import {frame,names} from './party';
+import type {Guardian} from './guardians';
 
-// Visible bounds measured at alpha > 52. For each outfit: painted height and
-// distance from the center to the leftmost pixel, relative to the hero viewport.
+// Measure painted pixels (alpha > 52), not the transparent SVG viewports.
+// Each figure has a visible height in source pixels and a left extent in viewport units.
 const figures={
-  base:[[.8205,.1369],[.8422,.1342],[.7728,.1603],[.8233,.1342]],
-  forest:[[.9017,.395],[.9047,.4612],[.915,.42],[.9076,.4023]],
-  dawn:[[.887,.2949],[.8988,.2979],[.9003,.3494],[.9164,.3655]],
-  glacier:[[.89,.3773],[.8944,.417],[.9061,.3714],[.9091,.3906]],
+  base:[[911,.1369],[935,.1342],[858,.1603],[914,.1342]],
+  forest:[[613,.395],[615,.4612],[622,.42],[617,.4023]],
+  dawn:[[603,.2949],[611,.2979],[612,.3494],[623,.3655]],
+  glacier:[[605,.3773],[608,.417],[616,.3714],[618,.3906]],
 };
 // Left, right, bottom and painted height within each source cell, in claim order.
 const animals=[
   [31,380,398,382],[15,421,390,340],[18,416,396,370],[17,400,402,396],
   [30,413,400,376],[13,429,402,383],[17,424,400,371],[8,403,401,384]
 ];
-export const hasCompanion=(i?:number)=>i!=null&&Number.isInteger(i)&&!!names.mount[i];
-export const heroX=620;
-export const partyWidth=1000;
+// Top, height, and horizontal face offset in the six 1122 x 1402 renders.
+const guardians=[
+  [0,1401,0],[2,1396,0],[7,1388,17],[0,1397,32],[9,1380,56],[12,1373,-52]
+];
+const heroHeight=340;
+export const frontHeight=580;
+export const frontY=320;
 
-export function companionLayout(hero:Hero,outfit:Outfit,index:number){
-  const [height,left]=figures[outfit.look??'base'][heroIds.indexOf(hero)];
+export function guardianLayout(id:Guardian,cx:number){
+  const [top,painted,offset]=guardians[id];
+  const scale=2*heroHeight/painted;
+  // Match the shared full-length GuardianArt and Mecha viewBox.
+  return {x:cx-(651+offset)*scale,y:24-(80+top)*scale,width:1302*scale,height:1552*scale};
+}
+
+export function partyLayout(hero:Hero,outfit:Outfit,index?:number){
+  const look=outfit.look??'base';
+  const [paintedHero,left]=figures[look][heroIds.indexOf(hero)];
+  const size=heroHeight*1030*(look==='base'?1024:627)/(950*paintedHero);
+  if(index==null||!Number.isInteger(index)||!names.mount[index]){
+    return {cx:400,width:800,size,companion:undefined};
+  }
   const [min,max,foot,painted]=animals[index];
-  const widthRatio=1.1*(max-min)/painted;
-  // Scale the pair together for broad shells and outstretched wings.
-  const h=Math.min(370,(heroX-40)/(left/height+widthRatio));
-  const size=h/height;
-  const scale=h*1.1/painted;
+  const scale=heroHeight*1.4/painted;
   const width=scale*(max-min);
-  const gap=heroX-size*left-width;
-  const start=20+(gap-40)*.55;
+  // Widen the stage for broad shells and wings instead of shrinking one member.
+  const cx=Math.ceil(width+size*left+68);
+  const start=28;
   const [, ,w,b]=frame('mount',index).box.split(' ').map(Number);
   const side=Math.max(w,b);
-  return {size,x:start-(min+(side-w)/2)*scale,y:532-(foot+(side-b)/2)*scale,
-    side:side*scale,shadow:start+width/2,radius:width*.44};
+  return {cx,width:cx+390,size,companion:{
+    x:start-(min+(side-w)/2)*scale,y:532-(foot+(side-b)/2)*scale,
+    side:side*scale,shadow:start+width/2,radius:width*.44
+  }};
 }

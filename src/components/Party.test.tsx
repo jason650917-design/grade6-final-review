@@ -1,4 +1,5 @@
-import {companionLayout} from '../utils/partyLayout';
+import {partyLayout,guardianLayout} from '../utils/partyLayout';
+import {ids} from '../utils/guardians';
 import {it,expect} from 'vitest';
 import {render} from '@testing-library/react';
 import {Team} from './Party';
@@ -24,29 +25,50 @@ it('keeps standing art in front of the guardian, companion left and zodiac pet r
     const box=team.querySelector('svg[aria-label$="造型"]')!.parentElement!;
     const x=(el:Element)=>Number(el.getAttribute('x'));
     const w=(el:Element)=>Number(el.getAttribute('width'));
-    expect(x(box)+w(box)/2).toBe(620);
+    const {cx,width}=partyLayout(hero,{look},party.mount);
+    expect(x(box)+w(box)/2).toBeCloseTo(cx);
+    expect(team.getAttribute('viewBox')).toBe('0 0 '+width+' 580');
     expect(w(friend)).toBeGreaterThan(w(box)*.95);
     expect(x(friend)+w(friend)/2).toBeLessThan(x(box));
-    expect(pet.closest('g[transform]')?.getAttribute('transform')).toBe('translate(214 40)');
+    expect(pet.closest('g[transform]')?.getAttribute('transform')).toBe('translate('+(cx-406)+' 40)');
     expect(team.querySelector('image[href*="ride-"]')).toBeNull();
     expect(box.querySelector('image')!.getAttribute('href')).toContain('party-'+(look==='base'?'adventurers':look)+'.png');
     expect(team.querySelector('.orbit.near')).toBeTruthy();
     scene.unmount();i++;
   }
 });
-it('keeps companions ten percent taller across 128 pairings, including broad wings and shells',()=>{
+it('holds guardian, hero and companion heights at 100:50:70 for every pairing',()=>{
   // Visible painted heights in pixels, in slot order, excluding transparent margins.
   const animals=[382,340,370,396,376,383,371,384];
   const heroes=[[911,935,858,914],[613,615,622,617],[603,611,612,623],[605,608,616,618]];
   for(const [row,look] of (['base',...items.map(a=>a.id)] as const).entries()){
     for(const [i,hero] of heroIds.entries())for(const [mount,painted] of animals.entries()){
-      const {size,side,x,y}=companionLayout(hero,{look},mount);
+      const {size,cx,companion}=partyLayout(hero,{look},mount);
+      const {side,x,y}=companion!;
       const height=size*950/1030*heroes[row][i]/(row===0?1024:627);
       const cell=frame('mount',mount).box.split(' ').map(Number);
-      expect(side*painted/Math.max(cell[2],cell[3])/height).toBeCloseTo(1.1,3);
-      expect(x+side/2).toBeLessThan(620-size/2);
-      expect(y).toBeGreaterThan(0);
-      expect(y+side).toBeLessThan(600);
+      expect(side*painted/Math.max(cell[2],cell[3])/height).toBeCloseTo(1.4,5);
+      expect(x+side/2).toBeLessThan(cx-size/2);
+      // Transparent cell padding may extend outside the viewport. Check the art itself.
+      const edge=Math.max(cell[2],cell[3]);
+      const foot=[398,390,396,402,400,402,400,401][mount];
+      const bottom=y+(foot+(edge-cell[3])/2)*side/edge;
+      expect(bottom).toBeCloseTo(532,5);
+      expect(bottom-painted*side/edge).toBeCloseTo(56,5);
+      for(const id of ids){
+        const back=guardianLayout(id,cx);
+        const painted=[1401,1396,1388,1397,1380,1373][id];
+        expect(back.height*painted/1552).toBeCloseTo(2*height,5);
+        expect(back.width/1302).toBeCloseTo(back.height/1552,5);
+      }
     }
+  }
+});
+it('keeps the same hero height when a companion rests or leaves the stage',()=>{
+  for(const hero of heroIds)for(const look of ['base',...items.map(a=>a.id)] as const){
+    const alone=partyLayout(hero,{look});
+    expect(alone.companion).toBeUndefined();
+    expect(alone.cx).toBe(alone.width/2);
+    expect(alone.size).toBe(partyLayout(hero,{look},1).size);
   }
 });

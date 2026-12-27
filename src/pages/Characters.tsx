@@ -1,5 +1,5 @@
 import {Guardians,ProtectedTeam} from '../components/Guardians';
-import {Team,Companions} from "../components/Party";
+import {Companions} from "../components/Party";
 import { useState } from 'react';
 import { ArrowLeft, ChevronLeft, ChevronRight, Expand, X, ShoppingBag, Sparkles } from 'lucide-react';
 import { HeroArt } from '../components/HeroArt';
@@ -21,7 +21,7 @@ function Stage({hero,outfit}:{hero:Hero;outfit:Outfit}) {
   return <div className="relative h-full w-full overflow-hidden rounded-2xl border border-white/15 bg-[#090e26] shadow-2xl">
     <img src="./stage-sanctum.jpg" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover object-center opacity-85 pointer-events-none select-none"/>
     <div className="absolute inset-0 pointer-events-none" style={{background:'radial-gradient(ellipse at 50% 56%, '+h.sky+'66 0%, rgba(13,18,50,0.45) 56%, rgba(6,9,26,0.88) 95%), linear-gradient(to top, rgba(6,9,26,0.82) 0%, transparent 28%)'}}/>
-    <div className="relative w-full h-full p-2"><ProtectedTeam key={[take,hero,outfit.look,team?.mount,team?.spirit,team?.pet].join('/')}><Team hero={hero} outfit={outfit} party={team}/></ProtectedTeam></div>
+    <div className="relative w-full h-full p-2"><ProtectedTeam key={[take,hero,outfit.look,team?.mount,team?.spirit,team?.pet].join('/')} hero={hero} outfit={outfit} party={team}/></div>
     {(state.guardians||team?.mount!=null||team?.spirit!=null||team?.pet!=null)&&<button type="button" onClick={()=>replay(n=>n+1)} className="absolute top-3 right-14 z-10 bg-slate-950/65 backdrop-blur-md border border-white/15 hover:bg-slate-900/80 rounded-full text-xs font-bold px-3 py-2 text-amber-100 cursor-pointer motion-reduce:hidden">↻ 重播動畫</button>}
   </div>;
 }
