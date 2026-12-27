@@ -3,7 +3,7 @@ import {LockKeyhole} from 'lucide-react';
 import {useStudy} from '../context/StudyContext';
 import {pinKey,unlock,validPrizes,validCoupons,type FamilyAction} from '../utils/family';
 import {balance,gifts} from '../utils/rewards';
-import {prizes} from '../utils/wheel';
+import {isRetry,prizes} from '../utils/wheel';
 
 const field='min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2 text-base text-slate-900';
 const primary='rounded-xl bg-indigo-700 px-4 py-2 text-white font-bold disabled:opacity-40';
@@ -75,11 +75,23 @@ function Gate({allow}:{allow:()=>void}){
 }
 
 function Editor(){
-  const {state,manageFamily,profiles,activeProfileId}=useStudy();
+  const {state,wheel,manageFamily,profiles,activeProfileId}=useStudy();
   const [tab,select]=useState(0);
   const [amount,change]=useState('');
   const [note,reason]=useState('');
-  const [rows,edit]=useState(state.prizeList??prizes);
+  const [draft,setDraft]=useState<{rows:typeof prizes;revision:number}>();
+  const [saving,wait]=useState(false);
+  const rows=draft?.rows??wheel.items??state.prizeList??prizes;
+  const conflict=draft&&draft.revision!==wheel.revision;
+  function edit(next:typeof prizes){setDraft({rows:next,revision:draft?.revision??wheel.revision})}
+  async function saveWheel(){
+    if(saving||conflict)return;
+    wait(true);
+    const ok=await wheel.save(rows,draft?.revision??wheel.revision);
+    if(ok)setDraft(undefined);
+    notify(ok?'已更新全家共用的轉盤獎項與機率。':'未儲存，請確認連線及其他裝置是否已更新，再重新載入。');
+    wait(false);
+  }
   const [coupons,update]=useState(state.familyCoupons??[]);
   const [message,notify]=useState('');
   const name=profiles.find(p=>p.id===activeProfileId)?.name??state.studentName;
@@ -88,7 +100,7 @@ function Editor(){
   const okCoupons=validCoupons(coupons)&&!coupons.some(c=>gifts.some(g=>g.name===c.name.trim()));
   const n=Number(amount);
   const canGive=/^[1-9]\d*$/.test(amount)&&Number.isSafeInteger(state.stars+n);
-  function save(action:FamilyAction,success:string){
+  function save(action:Exclude<FamilyAction,{type:'prizes'}>,success:string){
     const ok=manageFamily(action);
     notify(ok?success:'儲存失敗，請檢查其他分頁和儲存空間，重新載入後再試。');
     return ok;
@@ -96,7 +108,7 @@ function Editor(){
   return <div className="space-y-4 text-sm">
     <div className="rounded-xl p-3 bg-indigo-50 text-indigo-950">
       <strong className="text-base">{name}　可用 ★ {balance(state)}</strong>
-      <p className="mt-1">只變更此帳號。切換帳號、離開此頁或閒置兩分鐘會上鎖。請先儲存變更。</p>
+      <p className="mt-1">轉盤設定全家共用，贈星與家庭券只變更目前帳號。切換帳號、離開此頁或閒置兩分鐘會上鎖。請先儲存變更。</p>
     </div>
     <div className="flex flex-wrap gap-2">{['贈送星星','轉盤獎項與機率','商店家庭券'].map((label,i)=>
       <button key={i} aria-pressed={tab===i} className={tab===i?primary:secondary} onClick={()=>{select(i);notify('')}}>{label}</button>)}</div>
@@ -113,7 +125,11 @@ function Editor(){
       {(state.starGifts??[]).slice(-5).reverse().map((g,i)=><p key={i}>{new Date(g.date).toLocaleString('zh-TW')}　+{g.amount} ★　{g.note}</p>)}
     </div>}
     {tab===1&&<div className="space-y-3">
-      <p>請填整數百分比，設為 0% 可暫停。三種抽獎共用機率，已抽中的獎項不變。</p>
+      <p className="font-bold">{wheel.cloud?'儲存後，使用同一家長帳號的裝置會同步更新。':'儲存後，此瀏覽器的所有孩子會共用這份設定。跨裝置請使用私人雲端版。'}</p>
+      <p>各種抽獎共用機率，設為 0% 可暫停。「再抽一次」自動送 9 顆星，「下次再抽」未中獎。已抽中的獎項不變。</p>
+      {!wheel.ready&&<p role="alert">尚未讀取共用設定，請確認連線。</p>}
+      {conflict&&<p role="alert">其他地方已更新。<button className={secondary} onClick={()=>{setDraft(undefined);notify('')}}>捨棄草稿並讀取最新設定</button></p>}
+      <fieldset disabled={saving||!wheel.ready} className="min-w-0 space-y-3">
       {rows.map((p,i)=><div key={p.id} className="flex items-center gap-1 sm:gap-2">
         <span className="text-lg">{p.icon}</span>
         <input className={field+' flex-1 w-0'} aria-label={'獎項名稱 '+(i+1)} value={p.label} maxLength={30} placeholder="新獎項" readOnly={!p.id.startsWith('custom-')} onChange={e=>{edit(rows.map(q=>q===p?{...p,label:e.target.value}:q));notify('')}}/>
@@ -126,9 +142,12 @@ function Editor(){
           const i=rows.length-prizes.length;
           edit([...rows,{id:'custom-'+crypto.randomUUID(),label:'',weight:0,icon:icons[i%icons.length],color:colors[i%colors.length]}]);notify('');
         }}>＋ 新增獎項</button>
+        {!rows.some(p=>isRetry(p.label))&&<button className={secondary} onClick={()=>{
+          edit([...rows,{id:'custom-'+crypto.randomUUID(),label:'再抽一次',weight:0,icon:'🎡',color:'#FDE68A'}]);notify('請設定機率，並將合計調整為 100%。');
+        }}>＋ 再抽一次（送 9 顆星）</button>}
         <button className={secondary} onClick={()=>{if(window.confirm('還原六項預設機率並移除自訂獎項？按儲存後才生效。')){edit(prizes);notify('尚未儲存。')}}}>還原預設</button>
-        <button disabled={!valid} className={primary} onClick={()=>save({type:'prizes',items:rows},'已更新 '+name+' 的轉盤機率。')}>儲存轉盤設定</button>
-      </div>
+        <button disabled={!valid||conflict} className={primary} onClick={saveWheel}>{saving?'儲存中…':'儲存轉盤設定'}</button>
+      </div></fieldset>
     </div>}
     {tab===2&&<div className="space-y-3">
       <p>新增可用星星兌換的家庭券，星價須為正整數。移除後不影響原本已保留的券。</p>

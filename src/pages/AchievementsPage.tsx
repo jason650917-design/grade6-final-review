@@ -12,7 +12,7 @@ import { getLevelInfo, levelAt } from '../utils/gamification';
 import { BadgeIcon } from '../components/SubjectIcon';
 
 export const AchievementsPage: React.FC<{onShop:()=>void;onView:()=>void}> = ({onShop,onView}) => {
-  const { state } = useStudy();
+  const { state,wheel } = useStudy();
   const levelInfo = getLevelInfo(state.xp);
   const unlockedSet = new Set(state.unlockedBadges);
   const accuracy =
@@ -42,7 +42,7 @@ export const AchievementsPage: React.FC<{onShop:()=>void;onView:()=>void}> = ({o
         <button onClick={onView} className="px-4 py-3 bg-white/10 rounded-xl font-bold">欣賞角色</button>
       </section>
       <FamilyPanel />
-      <PrizeWheel key={JSON.stringify(state.prizeList)} />
+      <PrizeWheel key={JSON.stringify(wheel.items??state.prizeList)} />
       <RewardShop />
       <MissionBoard/>
       {/* Level & Lifetime Stats */}

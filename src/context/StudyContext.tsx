@@ -4,7 +4,8 @@ import {gain,select,type Slot} from "../utils/party";
 import {answerMission,mockMission,payLevels} from '../utils/missions';
 import { familyUpdate, type FamilyAction } from '../utils/family';
 import { changeGear, type GearId, type Hero, heroIds } from '../utils/gear';
-import { newDraw, usePrize, type Draw, type SpinSource } from '../utils/wheel';
+import {useSharedWheel} from '../utils/sharedWheel';
+import { recordDraw, newDraw, usePrize, type Draw, type SpinSource } from '../utils/wheel';
 import { applyReward, type RewardAction } from '../utils/rewards';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -227,7 +228,8 @@ interface StudyContextValue {
   state: StudyState;
   activeProfileId: string;
   profiles: StudentProfileMeta[];
-  manageFamily: (action:FamilyAction)=>boolean;
+  wheel: ReturnType<typeof useSharedWheel>;
+  manageFamily: (action:Exclude<FamilyAction,{type:'prizes'}>)=>boolean;
   guard: (id:Guardian,action:GuardAction)=>boolean;
   follow: (slot:Slot,index?:number)=>boolean;
   selectHero: (hero:Hero)=>boolean;
@@ -1115,7 +1117,9 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   };
 
+  const wheel=useSharedWheel();
   const value: StudyContextValue = {
+    wheel,
     state,
     activeProfileId,
     profiles: STUDENT_PROFILES,
@@ -1126,8 +1130,9 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     selectHero: hero => heroIds.includes(hero) && saveShop({...state,hero}),
     equip: (id,action) => saveShop(changeGear(state,id,action,Date.now())),
     spin: source => {
-      const draw = newDraw(state,source);
-      if (draw && saveShop({...state,draws:[...(state.draws ?? []),draw]})) return draw;
+      if(!wheel.current())return;
+      const draw = newDraw({...state,prizeList:wheel.items??state.prizeList},source);
+      if (draw && saveShop(recordDraw(state,draw))) return draw;
     },
     redeemPrize: record => saveShop(usePrize(state,record,Date.now())),
     reward: action => {

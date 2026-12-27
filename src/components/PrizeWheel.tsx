@@ -2,15 +2,15 @@ import {extraSpins} from '../utils/guardians';
 import { balance, STAR_SPIN_COST } from '../utils/rewards';
 import { useEffect, useState } from 'react';
 import { useStudy } from '../context/StudyContext';
-import { chances, prizes, wheelFor, xpChances, XP_STEP, type SpinSource, type Draw } from '../utils/wheel';
+import { isRetry, chances, prizes, wheelFor, xpChances, XP_STEP, type SpinSource, type Draw } from '../utils/wheel';
 import { getLevelInfo } from '../utils/gamification';
 
 const findPrize=(d:Draw)=>d.result ?? prizes.find(p=>p.id===d.prize) ?? {label:'過往獎項',icon:'🎁'};
 const dateLabel = (time:number) => new Date(time).toLocaleString('zh-TW',{dateStyle:'short',timeStyle:'short'});
 
 export function PrizeWheel() {
-  const {state,spin,redeemPrize} = useStudy();
-  const sectors=wheelFor(state.prizeList);
+  const {state,spin,redeemPrize,wheel} = useStudy();
+  const sectors=wheelFor(wheel.items??state.prizeList);
   const gradient='conic-gradient('+sectors.map(p=>p.color+' '+p.start+'% '+p.end+'%').join(',')+')';
   const angleFor=(d:Draw)=>sectors.find(p=>p.id===d.prize)?.angle ?? sectors[0].angle;
   const records = state.draws ?? [];
@@ -29,7 +29,7 @@ export function PrizeWheel() {
   },[busy]);
   function start(source:SpinSource) {
     if (busy) return;
-    if (source==='stars' && !window.confirm('確定用 '+STAR_SPIN_COST+' 顆星抽一次？抽完剩 '+(stars-STAR_SPIN_COST)+' 顆。')) return;
+    if (source==='stars' && !window.confirm('確定用 '+STAR_SPIN_COST+' 顆星抽一次？扣除後剩 '+(stars-STAR_SPIN_COST)+' 顆，中獎回饋另計。')) return;
     const draw = spin(source);
     setError(!draw);
     if (!draw) return;
@@ -62,24 +62,25 @@ export function PrizeWheel() {
         <p className="text-sm text-indigo-100">每升一級送一次，每累積 2,000 XP 再送一次，兩種機會可累積。也能用 9 顆星抽一次。{sectors.some(p=>p.id==='next') && '抽到「下次再抽」仍會用掉本次機會。'}</p>
         <ul className="space-y-1">{sectors.map(p=><li key={p.id} className="flex items-center gap-2 text-sm font-bold">
           <span className="rounded-lg w-7 h-7 grid place-items-center" style={{background:p.color}}>{p.icon}</span>
-          {p.label}<span className="ml-auto tabular-nums">{p.weight}%</span>
+          {p.label}{isRetry(p.label)&&'（自動加 9 顆星）'}<span className="ml-auto tabular-nums">{p.weight}%</span>
         </li>)}</ul>
-        {extraSpins(state)>0&&<button disabled={busy} onClick={()=>start('guardian')} className="w-full rounded-2xl bg-orange-200 p-3 text-indigo-950 font-bold">守護神加抽 · 剩 {extraSpins(state)} 次</button>}
-        <button type="button" disabled={busy || !available.count} onClick={()=>start('level')}
+        {extraSpins(state)>0&&<button disabled={!wheel.ready || busy} onClick={()=>start('guardian')} className="w-full rounded-2xl bg-orange-200 p-3 text-indigo-950 font-bold">守護神加抽 · 剩 {extraSpins(state)} 次</button>}
+        <button type="button" disabled={!wheel.ready || busy || !available.count} onClick={()=>start('level')}
           className="w-full bg-yellow-300 text-indigo-950 disabled:bg-indigo-800 disabled:text-indigo-100 rounded-2xl p-3 font-black hover:brightness-105">
           {busy?'轉盤旋轉中…':available.count?'升級 · 開始抽獎 · 剩 '+available.count+' 次':'升級還需 '+(info.nextLevelXp-state.xp)+' XP'}
         </button>
-        <button type="button" disabled={busy || !xpLeft} onClick={()=>start('xp')}
+        <button type="button" disabled={!wheel.ready || busy || !xpLeft} onClick={()=>start('xp')}
           className="w-full bg-emerald-300 text-indigo-950 disabled:bg-indigo-800 disabled:text-indigo-100 rounded-2xl p-3 font-bold">
           {xpLeft ? 'XP 抽獎 · 剩 '+xpLeft+' 次' : '再累積 '+(XP_STEP-state.xp%XP_STEP).toLocaleString('zh-TW')+' XP 可再抽一次'}
         </button>
-        <button type="button" disabled={busy || stars<STAR_SPIN_COST} onClick={()=>start('stars')}
+        <button type="button" disabled={!wheel.ready || busy || stars<STAR_SPIN_COST} onClick={()=>start('stars')}
           className="w-full bg-sky-200 text-indigo-950 disabled:bg-indigo-800 disabled:text-indigo-100 rounded-2xl p-3 font-bold">
           用 {STAR_SPIN_COST} 顆星抽獎 · 可用 {stars} 顆
         </button>
+        {!wheel.ready && <p role="status">轉盤設定尚未同步，請確認連線後重新整理。暫停抽獎，不會扣星。</p>}
         {error && <p role="alert">無法儲存，請確認瀏覽器儲存空間並重新載入。這次操作未完成。</p>}
         <div role="status" className="text-center text-yellow-200 font-bold">
-          {!busy && latest && (latest.prize==='next'?'🌙 下次再抽，繼續加油！':'最近抽到 '+findPrize(latest).icon+' '+findPrize(latest).label)}
+          {!busy && latest && (latest.prize==='next'?'🌙 下次再抽，繼續加油！':'最近抽到 '+findPrize(latest).icon+' '+findPrize(latest).label+(latest.bonusStars?' · 已入帳 9 顆星':''))}
         </div>
       </div>
     </div>
@@ -89,11 +90,12 @@ export function PrizeWheel() {
       {shown.slice().reverse().map((d,i)=><div key={shown.length-i} className="flex items-center justify-between gap-2 flex-wrap border-t border-slate-200 pt-3 mt-3">
         <div><strong>{findPrize(d).icon} {findPrize(d).label}</strong>
           <p className="text-xs text-slate-500">{d.source==='guardian'?'守護神加抽':d.source==='stars' ? '使用 '+d.starCost+' 顆星' : d.source==='xp' ? d.milestone+' XP 獎勵' : '升級 Lv.'+d.level} · {dateLabel(d.date)}</p></div>
-        {d.prize==='next'?<span className="text-sm">未中獎</span>:d.usedAt?
+        {d.prize==='next'?<span className="text-sm">未中獎</span>:d.bonusStars?<span className="text-emerald-700 font-bold">已入帳 +{d.bonusStars} ★</span>:d.usedAt?
           <span className="text-sm text-slate-600">已使用 · {dateLabel(d.usedAt)}</span>:
           <button type="button" className="text-sm bg-indigo-100 text-indigo-900 rounded-xl p-2 font-bold" onClick={()=>{
+            if(isRetry(d.result?.label))return setError(!redeemPrize(d));
             if (window.confirm('請家長確認已使用「'+findPrize(d).label+'」。確認後會留下使用紀錄。')) setError(!redeemPrize(d));
-          }}>家長確認已使用</button>}
+          }}>{isRetry(d.result?.label)?'領取 9 顆星':'家長確認已使用'}</button>}
       </div>)}
     </div>
   </section>;

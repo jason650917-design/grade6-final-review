@@ -35,6 +35,7 @@ export type Draw = {
   result?:{label:string;icon:string};
   date:number;
   usedAt?:number;
+  bonusStars?:number;
 };
 
 export function chances(s:StudyState) {
@@ -57,6 +58,15 @@ export function xpChances(s:StudyState) {
   return Math.max(0,Math.floor(s.xp/XP_STEP)-claimed);
 }
 
+export function isRetry(label?:string){
+  return /^再抽(一|1)次([（(]\+?9顆?星星?[）)])?$/.test((label??'').normalize('NFKC').replace(/\s/g,''));
+}
+
+export function recordDraw(s:StudyState,draw:Draw):StudyState {
+  if(s.draws?.includes(draw))return s;
+  return {...s,stars:s.stars+(draw.bonusStars??0),draws:[...(s.draws??[]),draw]};
+}
+
 export function newDraw(s:StudyState,source:SpinSource='level'):Draw | undefined {
   const level = source==='level' ? chances(s).next : getLevelInfo(s.xp).level;
   if (!level) return;
@@ -69,11 +79,15 @@ export function newDraw(s:StudyState,source:SpinSource='level'):Draw | undefined
   const byte = new Uint8Array(1);
   do { crypto.getRandomValues(byte); } while (byte[0]>=200);
   const p=pickPrize(byte[0]%100,wheelFor(s.prizeList));
-  return {level,source,...cost,prize:p.id,result:{label:p.label,icon:p.icon},date:Date.now()};
+  const date=Date.now();
+  const reward=isRetry(p.label)?{bonusStars:STAR_SPIN_COST,usedAt:date}:{};
+  return {level,source,...cost,prize:p.id,result:{label:p.label,icon:p.icon},date,...reward};
 }
 
 export function usePrize(s:StudyState,record:Draw,now:number):StudyState {
 
   if (!s.draws?.includes(record) || record.usedAt || record.prize==='next') return s;
-  return {...s,draws:s.draws!.map(d=>d===record?{...d,usedAt:now}:d)};
+  const bonus=isRetry(record.result?.label)&&!record.bonusStars?STAR_SPIN_COST:0;
+  return {...s,stars:s.stars+bonus,draws:s.draws.map(d=>d===record?
+    {...d,usedAt:now,...(bonus?{bonusStars:bonus}:{})}:d)};
 }

@@ -152,3 +152,33 @@ it('grants only unclaimed levels above the previous cap and persists them separa
   expect(xpChances(ctx.state)).toBe(2);
   expect(balance(ctx.state)).toBe(15);
 });
+
+it('refunds a paid retry atomically and never pays twice or for the moon',()=>{
+  const items=[{id:'custom-1',label:'再抽一次',weight:50,color:'#FFFFFF',icon:'🎡'},
+    {id:'next',label:'下次再抽',weight:50,color:'#CBD5E1',icon:'🌙'}];
+  localStorage.setItem('g6_family_wheel_v1',JSON.stringify({revision:2,items}));
+  localStorage.setItem(key,JSON.stringify({...createInitialState(),xp:2000,stars:9,totalAnswered:10}));
+  open(0,12,99);
+  act(()=>{ctx.spin('stars')});
+  const win=ctx.state.draws![0];
+  expect(win).toMatchObject({bonusStars:9,starCost:9,usedAt:win.date});
+  expect(balance(ctx.state)).toBe(9);
+  expect(ctx.redeemPrize(win)).toBe(false);
+  act(()=>{ctx.spin('xp')});
+  expect(balance(ctx.state)).toBe(18);
+  act(()=>{ctx.spin('stars')});
+  expect(ctx.state.draws![2].prize).toBe('next');
+  expect(balance(ctx.state)).toBe(9);
+  cleanup();open();
+  expect(balance(ctx.state)).toBe(9);
+  expect(ctx.state.draws).toHaveLength(3);
+});
+it('credits a previously unclaimed retry once and leaves previously redeemed prizes alone',()=>{
+  const old={date:123,level:3,prize:'custom-old',result:{label:'再抽一次',icon:'🎁'}};
+  const used={...old,usedAt:124};
+  const state={...createInitialState(),stars:4,draws:[old,used]};
+  expect(usePrize(state,used,300)).toBe(state);
+  const updated=usePrize(state,old,300);
+  expect(updated.stars).toBe(13);
+  expect(usePrize(updated,updated.draws![0],301)).toBe(updated);
+});
