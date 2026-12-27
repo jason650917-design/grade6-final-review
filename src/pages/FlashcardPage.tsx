@@ -417,7 +417,7 @@ export const FlashcardPage: React.FC<FlashcardPageProps> = ({
               }`}
             >
               <CheckCircle2 className="w-4 h-4" />
-              {masteredSet.has(currentCard.id) ? '已熟記（點擊取消）' : '我記住了！(+5 XP)'}
+              {masteredSet.has(currentCard.id) ? '已熟記（點擊取消）' : state.masteryBonuses?.includes('f:'+currentCard.id) ? '標記為已熟記' : '首次熟記 +5 XP'}
             </button>
 
             <button

@@ -112,7 +112,7 @@ export const MistakePage: React.FC<MistakePageProps> = ({ onStartMistakeDrill })
           <p className="text-xs font-bold text-slate-500">特訓獎勵</p>
           <p className="text-sm font-bold text-slate-800 mt-1.5 flex items-center gap-1">
             <Sparkles className="w-4 h-4 text-amber-500" />
-            學會每題 +10 XP
+            每題首次學會 +10 XP
           </p>
         </div>
       </div>

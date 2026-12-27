@@ -1,3 +1,4 @@
+import {answerMission,mockMission,payLevels} from '../utils/missions';
 import { familyUpdate, type FamilyAction } from '../utils/family';
 import { changeGear, type GearId, type Hero, heroIds } from '../utils/gear';
 import { newDraw, usePrize, type Draw, type SpinSource } from '../utils/wheel';
@@ -268,7 +269,7 @@ interface StudyContextValue {
     examDate?: string;
     dailyGoalQuestions?: number;
   }) => void;
-  recordAnswer: (questionId: string, userAnswer: string, isCorrect: boolean) => void;
+  recordAnswer: (questionId: string, userAnswer: string, isCorrect: boolean, selfCheck?:boolean) => void;
   completeQuizSession: (attempt: QuizAttempt) => void;
   updateMistakeNote: (questionId: string, note: string) => void;
   toggleMistakeMastered: (questionId: string, mastered: boolean) => void;
@@ -322,6 +323,9 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           JSON.stringify(saved[k])!==JSON.stringify(loadedSnapshot.current[k as keyof StudyState]))) {
           throw new Error('Family rewards changed in another tab');
         }
+        if (JSON.stringify(saved.bonusHistory??[])!==JSON.stringify(loadedSnapshot.current.bonusHistory??[])) {
+          throw new Error('Bonus history changed in another tab');
+        }
         if (saved.hero !== loadedSnapshot.current.hero || JSON.stringify(saved.gearLog ?? []) !== JSON.stringify(loadedSnapshot.current.gearLog ?? []) ||
             JSON.stringify(saved.outfits ?? {}) !== JSON.stringify(loadedSnapshot.current.outfits ?? {})) {
           throw new Error('Outfit changed in another tab');
@@ -370,10 +374,19 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   );
 
   const prevUnlockedRef = useRef<Set<string>>(new Set(state.unlockedBadges));
+  const prevAward=useRef(state.bonusHistory?.[0]);
   const prevLevelRef = useRef<number>(getLevelInfo(state.xp).level);
 
   useEffect(() => {
     const newToasts: ToastNotification[] = [];
+    const bonuses=state.bonusHistory??[];
+    const index=prevAward.current?bonuses.indexOf(prevAward.current):-1;
+    const fresh=bonuses.slice(0,index<0?bonuses.length:index);
+    prevAward.current=bonuses[0];
+    if(fresh.length) newToasts.push({
+      id:'bonus-'+Date.now(),kind:'info',title:'獎勵入帳 ★ +'+fresh.reduce((sum,b)=>sum+b.stars,0),
+      subtitle:fresh.map(b=>b.label).join('、'),color:'#047857',
+    });
     const currentLevel = getLevelInfo(state.xp);
     if (currentLevel.level > prevLevelRef.current) {
       newToasts.push({
@@ -407,10 +420,11 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (newToasts.length > 0) {
       enqueueToasts(newToasts);
     }
-  }, [state.unlockedBadges, state.xp, enqueueToasts]);
+  }, [state.unlockedBadges, state.xp, state.bonusHistory, enqueueToasts]);
 
   const applyBadgeAndLevelCheck = useCallback(
     (_prevXp: number, nextState: StudyState, latestAttempt?: QuizAttempt): StudyState => {
+      nextState=payLevels(nextState,_prevXp);
       const newBadgeIds = evaluateNewBadges(nextState, latestAttempt);
       if (newBadgeIds.length === 0) return nextState;
       return {
@@ -431,7 +445,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     [],
   );
 
-  const recordAnswer = useCallback((questionId: string, userAnswer: string, isCorrect: boolean) => {
+  const recordAnswer = useCallback((questionId: string, userAnswer: string, isCorrect: boolean, selfCheck=false) => {
     setState((prev) => {
       const today = getTodayDateString();
       const prevTodayAnswered = prev.todayDate === today ? prev.todayAnswered : 0;
@@ -467,7 +481,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           : [...prev.masteredQuestionIds, questionId]
         : prev.masteredQuestionIds.filter((id) => id !== questionId);
 
-      return {
+      const updated = {
         ...prev,
         todayDate: today,
         todayAnswered: prevTodayAnswered + 1,
@@ -477,6 +491,9 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         questionStats: nextQuestionStats,
         masteredQuestionIds: nextMasteredQuestions,
       };
+      if(selfCheck || !userAnswer.trim()) return updated;
+      const repair=!!existingMistake && !existingMistake.mastered && (existingMistake.correctStreak??0)===0;
+      return answerMission(updated,questionId,isCorrect,repair,today);
     });
   }, []);
 
@@ -484,6 +501,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     (attempt: QuizAttempt) => {
       setState((prev) => {
         const today = getTodayDateString();
+        if(prev.quizHistory.some(q=>q.id===attempt.id))return prev;
         const streakUpdate = updateDailyStreak(prev.lastStudyDate, prev.dailyStreak, today);
         const prevPerfectPapers = prev.perfectPaperIds ?? [];
         const nextPerfectPapers =
@@ -504,7 +522,8 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           perfectPaperIds: nextPerfectPapers,
           quizHistory: [attempt, ...prev.quizHistory].slice(0, 60),
         };
-        return applyBadgeAndLevelCheck(prev.xp, nextState, attempt);
+        const settled=attempt.mode==='mock'?mockMission(nextState,attempt.gradedCount??0,attempt.gradedCorrect??0,today):nextState;
+        return applyBadgeAndLevelCheck(prev.xp, settled, attempt);
       });
     },
     [applyBadgeAndLevelCheck],
@@ -529,10 +548,13 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setState((prev) => {
         const target = prev.mistakes[questionId];
         if (!target) return prev;
-        const bonusXp = mastered && !target.mastered ? 10 : 0;
+        const key='q:'+questionId;
+        const paid=prev.masteryBonuses??[];
+        const bonusXp = mastered && !target.mastered && !paid.includes(key) ? 10 : 0;
         const nextState: StudyState = {
           ...prev,
           xp: prev.xp + bonusXp,
+          masteryBonuses: paid.includes(key)?paid:[...paid,key],
           mistakes: {
             ...prev.mistakes,
             [questionId]: {
@@ -555,10 +577,13 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         const nextIds = exists
           ? prev.masteredFlashcardIds.filter((id) => id !== flashcardId)
           : [...prev.masteredFlashcardIds, flashcardId];
-        const bonusXp = exists ? 0 : 5;
+        const key='f:'+flashcardId;
+        const paid=prev.masteryBonuses??[];
+        const bonusXp = exists || paid.includes(key) ? 0 : 5;
         const nextState: StudyState = {
           ...prev,
           xp: prev.xp + bonusXp,
+          masteryBonuses: paid.includes(key)?paid:[...paid,key],
           masteredFlashcardIds: nextIds,
         };
         return applyBadgeAndLevelCheck(prev.xp, nextState);
@@ -856,6 +881,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, []);
 
   const restoreFullBackup = useCallback((nextState: StudyState) => {
+    prevAward.current=nextState.bonusHistory?.[0];
     setState(nextState);
   }, []);
 
@@ -1023,6 +1049,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (nextProfileId === activeProfileId) return;
       const nextState = loadStateFromStorage(nextProfileId);
       prevUnlockedRef.current = new Set(nextState.unlockedBadges);
+      prevAward.current=nextState.bonusHistory?.[0];
       prevLevelRef.current = getLevelInfo(nextState.xp).level;
       loadedSnapshot.current = nextState;
       lastSavedRaw.current = readProfileRaw(nextProfileId);

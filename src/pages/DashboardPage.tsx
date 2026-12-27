@@ -1,3 +1,4 @@
+import { MissionBoard } from '../components/MissionBoard';
 import { HeroArt } from '../components/HeroArt';
 import { activeHero, getOutfit, heroes } from '../utils/gear';
 import React, { useState } from 'react';
@@ -93,7 +94,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
   const handleSaveProfile = (e: React.FormEvent) => {
     e.preventDefault();
-    const parsedGoal = Math.max(5, Math.min(100, Number(goalInput) || 15));
+    const parsedGoal = Math.max(5, Math.min(100, Math.round(Number(goalInput) || 15)));
     updateProfile({
       studentName: nameInput.trim() || '小六衝刺王',
       examDate: dateInput || state.examDate,
@@ -213,10 +214,10 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             <div className="space-y-1 text-sm">
               <p className="font-bold text-white flex items-center gap-1.5">
                 <Target className="w-4 h-4 text-emerald-400" />
-                今日練習目標
+                練習次數目標
               </p>
               <p className="text-slate-200 font-mono-num">
-                已完成 <strong>{state.todayAnswered}</strong> / {state.dailyGoalQuestions} 題
+                已作答 <strong>{state.todayAnswered}</strong> / {state.dailyGoalQuestions} 次（含重做）
               </p>
               <p className="text-xs text-slate-300">
                 累計正確率：{overallAccuracy !== null ? `${overallAccuracy}%` : '尚無紀錄'}
@@ -281,6 +282,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         )}
       </section>
 
+      <MissionBoard start={mode=>mode==='mistake'?onOpenMistakes():onStartQuiz({mode,subjectId:'all',autoStart:true,mission:true})}/>
       {/* 24-Paper Full Practice Highlight Card */}
       <section className="bg-white rounded-3xl border-2 border-blue-200 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1.5 flex-1">

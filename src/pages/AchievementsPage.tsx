@@ -1,3 +1,4 @@
+import { MissionBoard } from '../components/MissionBoard';
 import { FamilyPanel } from '../components/FamilyPanel';
 import { HeroArt } from '../components/HeroArt';
 import { activeHero, getOutfit, heroes, items, owns } from '../utils/gear';
@@ -43,6 +44,7 @@ export const AchievementsPage: React.FC<{onShop:()=>void;onView:()=>void}> = ({o
       <FamilyPanel />
       <PrizeWheel key={JSON.stringify(state.prizeList)} />
       <RewardShop />
+      <MissionBoard/>
       {/* Level & Lifetime Stats */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="lg:col-span-2 bg-white rounded-3xl border border-[#E7E2D8] p-6 space-y-5 shadow-xs">

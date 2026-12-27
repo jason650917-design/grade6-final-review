@@ -118,6 +118,8 @@ export const QuizPage: React.FC<QuizPageProps> = ({
   const [lastResult, setLastResult] = useState<QuizAttempt | null>(null);
   const [reviewFilter, setReviewFilter] = useState<'all' | 'wrong'>('all');
 
+  const submitted = useRef(false);
+  const startStars = useRef(0);
   const fillInputRef = useRef<HTMLInputElement | null>(null);
 
   const availableUnits = useMemo(() => {
@@ -160,6 +162,7 @@ export const QuizPage: React.FC<QuizPageProps> = ({
       const picked = selectQuestions(activeQuestions, {
         subjectId: launchConfig.subjectId,
         unitIds: launchConfig.unitIds,
+        types:launchConfig.mission?['single','multi','boolean','fill']:undefined,
         count: 10,
         mistakes: state.mistakes,
         prioritizeWeak: true,
@@ -208,6 +211,8 @@ export const QuizPage: React.FC<QuizPageProps> = ({
     paperId: string | null = null,
     isFullPaperRun = false,
   ) => {
+    submitted.current=false;
+    startStars.current=state.stars;
     setSessionTitle(title);
     setSessionPaperId(paperId);
     setSessionIsFullPaper(isFullPaperRun);
@@ -245,6 +250,8 @@ export const QuizPage: React.FC<QuizPageProps> = ({
   };
 
   const finishQuiz = (onlyChecked = false) => {
+    if(submitted.current)return;
+    submitted.current=true;
     const targetQuestions =
       onlyChecked && mode !== 'mock'
         ? sessionQuestions.filter((q) => Boolean(checkedMap[q.id]))
@@ -286,10 +293,10 @@ export const QuizPage: React.FC<QuizPageProps> = ({
 
       // In mock mode, record all answers upon submission
       if (mode === 'mock') {
-        recordAnswer(q.id, userAns, isRight);
+        recordAnswer(q.id, userAns, isRight,q.type==='selfcheck');
       } else if (!checkedMap[q.id]) {
         // In practice/mistake mode, record any unsubmitted answer on finish
-        recordAnswer(q.id, userAns, isRight);
+        recordAnswer(q.id, userAns, isRight,q.type==='selfcheck');
       }
     });
 
@@ -304,7 +311,10 @@ export const QuizPage: React.FC<QuizPageProps> = ({
       maxCombo: bestSessionCombo,
     });
 
+    const graded = new Map(targetQuestions.filter(q=>q.type!=='selfcheck').map(q=>[q.id,checkAnswer(q,answers[q.id]??'')]));
     const attempt: QuizAttempt = {
+      gradedCount:graded.size,
+      gradedCorrect:[...graded.values()].filter(Boolean).length,
       id: `quiz-${Date.now()}`,
       mode,
       subjectId,
@@ -389,7 +399,7 @@ export const QuizPage: React.FC<QuizPageProps> = ({
     setAnswers((prev) => ({ ...prev, [currentQuestion.id]: token }));
     setCheckedMap((prev) => ({ ...prev, [currentQuestion.id]: true }));
     if (mode !== 'mock') {
-      recordAnswer(currentQuestion.id, token, passed);
+      recordAnswer(currentQuestion.id, token, passed,true);
       if (passed) {
         setCurrentCombo((prev) => {
           const next = prev + 1;
@@ -789,6 +799,8 @@ export const QuizPage: React.FC<QuizPageProps> = ({
             </div>
           </div>
 
+          {state.stars-startStars.current>lastResult.earnedStars &&
+            <p className="mt-3 font-bold text-emerald-800">任務與升級另得 ★ {state.stars-startStars.current-lastResult.earnedStars}，本次共獲得 ★ {state.stars-startStars.current}</p>}
           {/* Per-unit breakdown */}
           <div className="mt-6 pt-5 border-t border-slate-100 space-y-2.5">
             <h3 className="text-sm font-bold text-slate-800">各單元答對率分布</h3>

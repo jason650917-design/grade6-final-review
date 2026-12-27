@@ -71,3 +71,38 @@ it('keeps rewards separate from XP, lifetime stars and the other profile',()=>{
   expect(ctx.state.redemptions?.map(r=>r.status)).toEqual(['used','cancelled','used']);
   expect(balance(ctx.state)).toBe(12);
 });
+
+it('settles individual missions, level bonuses and normal quiz earnings across reloads',()=>{
+  localStorage.setItem(a,JSON.stringify({...createInitialState(),stars:20,xp:140,dailyGoalQuestions:5}));
+  const v=openSite();
+  act(()=>{
+    for(let i=0;i<5;i++){
+      ctx.recordAnswer('self'+i,'__SELF_PASS__',true,true);
+      ctx.recordAnswer('skip'+i,'',false);
+    }
+  });
+  expect(ctx.state.stars).toBe(20);
+  act(()=>{
+    for(let i=0;i<5;i++){
+      ctx.recordAnswer('q'+i,'wrong',false);
+      ctx.recordAnswer('q'+i,'right',true);
+    }
+    ctx.toggleFlashcardMastered('fc');
+    ctx.toggleFlashcardMastered('fc');
+    ctx.toggleFlashcardMastered('fc');
+  });
+  expect(ctx.state.xp).toBe(145);
+  expect(ctx.state.stars).toBe(25);
+  const attempt={id:'mock-123',mode:'mock' as const,subjectId:'all' as const,unitIds:[],totalQuestions:10,
+    correctCount:9,gradedCount:10,gradedCorrect:9,score:90,durationSeconds:60,earnedXp:100,earnedStars:3,maxCombo:3,completedAt:Date.now(),unitBreakdown:{}};
+  act(()=>{ctx.completeQuizSession(attempt);ctx.completeQuizSession(attempt)});
+  expect(ctx.state.stars).toBe(33);
+  expect(ctx.state.xp).toBe(245);
+  expect(ctx.state.quizHistory).toHaveLength(1);
+  v.unmount();openSite();
+  expect(ctx.state.stars).toBe(33);
+  act(()=>ctx.switchProfile('anzhu'));
+  expect(ctx.state.bonusHistory).toBeUndefined();
+  act(()=>ctx.switchProfile('anbo'));
+  expect(ctx.state.bonusHistory).toHaveLength(5);
+});

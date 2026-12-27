@@ -99,6 +99,8 @@ export interface QuizAttempt {
   durationSeconds: number;
   earnedXp: number;
   earnedStars: number;
+  gradedCount?: number;
+  gradedCorrect?: number;
   maxCombo: number;
   completedAt: number;
   unitBreakdown: Record<string, { correct: number; total: number }>;
@@ -158,6 +160,10 @@ export interface StudyState {
   gearLog?: import('../utils/gear').Purchase[];
   prizeList?: import('../utils/family').Prize[];
   familyCoupons?: import('../utils/family').Coupon[];
+  missions?: import('../utils/missions').DayProgress;
+  bonusHistory?: import('../utils/missions').Bonus[];
+  rewardedLevel?: number;
+  masteryBonuses?: string[];
   starGifts?: import('../utils/family').Gift[];
   draws?: import('../utils/wheel').Draw[];
   redemptions?: import('../utils/rewards').Redemption[];
@@ -196,6 +202,7 @@ export interface QuizLaunchConfig {
   isFullPaperRun?: boolean;
   preserveOrder?: boolean;
   autoStart?: boolean;
+  mission?: boolean;
 }
 
 export interface FlashcardLaunchConfig {
