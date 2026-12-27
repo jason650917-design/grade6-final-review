@@ -3,7 +3,7 @@ import { it, vi, expect, afterEach } from 'vitest';
 import App from '../App';
 import { STORAGE_KEY, createInitialState } from '../context/StudyContext';
 import { balance } from '../utils/rewards';
-import { changeGear, items, heroIds, itemName, getOutfit } from '../utils/gear';
+import { changeGear, items, heroIds, owns, getOutfit } from '../utils/gear';
 import { exportFullBackupJson, parseFullBackupJson } from '../utils/importExport';
 import { chances } from '../utils/wheel';
 
@@ -21,7 +21,7 @@ function setup(){
 }
 const click=(text:string)=>fireEvent.click(screen.getByText(text));
 it('covers every gear piece on every hero including unlocks and duplicate purchase prevention',()=>{
-  expect(items.filter(i=>i.cost)).toHaveLength(12);
+  expect(items.filter(i=>i.cost)).toHaveLength(3);
   for (const hero of heroIds) for (const i of items){
     const s={...before,hero};
     if (i.cost) {
@@ -31,40 +31,54 @@ it('covers every gear piece on every hero including unlocks and duplicate purcha
     }
     const t=changeGear(s,i.id,i.cost?'buy':'wear',2);
     expect(balance(t)).toBe(194-i.cost);
-    expect(getOutfit(t,hero)[i.slot]).toBe(i.id);
+    expect(getOutfit(t,hero).look).toBe(i.id);
     expect(changeGear(t,i.id,'buy',3)).toBe(t);
     const u=changeGear(t,i.id,'remove',4);
-    expect(getOutfit(u,hero)[i.slot]).toBeUndefined();
+    expect(getOutfit(u,hero).look).toBe('base');
     expect(balance(changeGear(u,i.id,'wear',5))).toBe(balance(t));
     expect(chances(t)).toEqual(chances(s));
     expect(parseFullBackupJson(exportFullBackupJson(t)).state?.outfits).toEqual(t.outfits);
   }
-  for(const item of items.filter(i=>i.slot==='hand')) expect(new Set(heroIds.map(h=>itemName(item,h))).size).toBe(4);
+  for(const item of items) expect(new Set(item.details).size).toBe(4);
+});
+it('recognizes all paid legacy pieces without recharging them or rewriting old outfits',()=>{
+  const ids=['sprout','ears','crown','ranger','mage','armor','cape','wings','dragon','star','moon','crystal'] as const;
+  for(const id of ids){
+    const s={...before,xp:0,outfits:{warrior:{back:id}},gearLog:[{id,cost:40,date:1,hero:'warrior' as const}]};
+    const sets=items.filter(i=>owns(s,i));
+    expect(sets).toHaveLength(1);
+    expect(getOutfit(s,'warrior').look).toBe(sets[0].id);
+    expect(changeGear(s,sets[0].id,'buy',4)).toBe(s);
+    const next=changeGear(s,sets[0].id,'remove',3);
+    expect(getOutfit(next,'warrior').look).toBe('base');
+    expect(next.outfits!.warrior!.back).toBe(id);
+    expect(balance(changeGear(next,sets[0].id,'wear',5))).toBe(balance(s));
+  }
 });
 it('previews, buys, shares gear across heroes, saves separately across profiles, reloads gallery',()=>{
   const view=setup();
-  click('成就與星星商店');click('試穿與購買');click('星霜龍翼');
+  click('成就與星星商店');click('試穿與購買');click('霜翼龍騎');
   expect(screen.getByText('試穿中')).toBeTruthy();
   expect(localStorage.getItem(a)).toBe(JSON.stringify(before));
-  click('取消試穿');click('手持');click('流星大劍');click('購買並裝備 ★ 40');
-  click('魔法師');click('我的衣櫃');click('流星魔杖');click('穿上裝備');
-  click('髮色');click('栗棕');click('穿上裝備');
+  click('取消試穿');click('翠林旅團');click('購買並裝備 ★ 50');
+  click('魔法師');click('我的衣櫃');click('翠林旅團');click('穿上裝備');
+
   const saved=JSON.parse(localStorage.getItem(a)!);
-  expect(saved).toMatchObject({...before,hero:'wizard',outfits:{wizard:{hair:'chestnut',hand:'star'},warrior:{hand:'star'}}});
-  expect(balance(saved)).toBe(154);
+  expect(saved).toMatchObject({...before,hero:'wizard',outfits:{wizard:{look:'forest'},warrior:{look:'forest'}}});
+  expect(balance(saved)).toBe(144);
   expect(saved.gearLog).toHaveLength(1);
   view.unmount();render(<App/>);
   click('欣賞角色與換裝 →');
-  expect(screen.getByText('流星魔杖')).toBeTruthy();
+  expect(screen.getByText('翠林旅團')).toBeTruthy();
   click('刺客');
-  expect(screen.queryByText('流星魔杖')).toBeNull();
+  expect(screen.queryByText('翠林旅團')).toBeNull();
   click('設為出場角色');
   fireEvent.click(screen.getAllByText('安筑')[0]);
   expect(JSON.parse(localStorage.getItem(b)!).gearLog).toBeUndefined();
   expect(JSON.parse(localStorage.getItem(a)!).hero).toBe('rogue');
 });
 it('declining a purchase or failed storage leaves the previous account unchanged',()=>{
-  setup();click('成就與星星商店');click('試穿與購買');click('紅蓮披風');
+  setup();click('成就與星星商店');click('試穿與購買');click('翠林旅團');
   vi.stubGlobal('confirm',()=>false);click('購買並裝備 ★ 50');
   expect(localStorage.getItem(a)).toBe(JSON.stringify(before));
   vi.stubGlobal('confirm',()=>true);

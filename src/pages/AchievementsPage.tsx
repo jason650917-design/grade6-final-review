@@ -1,6 +1,6 @@
 import { FamilyPanel } from '../components/FamilyPanel';
 import { HeroArt } from '../components/HeroArt';
-import { activeHero, getOutfit, heroes } from '../utils/gear';
+import { activeHero, getOutfit, heroes, items, owns } from '../utils/gear';
 import { PrizeWheel } from '../components/PrizeWheel';
 import { RewardShop } from '../components/RewardShop';
 import React from 'react';
@@ -35,7 +35,7 @@ export const AchievementsPage: React.FC<{onShop:()=>void;onView:()=>void}> = ({o
       <section className="flex gap-3 items-center flex-wrap p-4 text-white rounded-3xl bg-gradient-to-r from-indigo-950 to-indigo-700">
         <div className="w-24 h-28"><HeroArt hero={activeHero(state)} outfit={getOutfit(state,activeHero(state))}/></div>
         <div className="grow"><h3 className="font-black text-amber-200 text-xl">星光裝備店</h3>
-          <p className="text-sm mt-1">{heroes[activeHero(state)].name} · 已收藏 {state.gearLog?.length??0} / 12 件</p>
+          <p className="text-sm mt-1">{heroes[activeHero(state)].name} · 已收藏 {items.filter(i=>owns(state,i)).length} / {items.length} 套</p>
         </div>
         <button onClick={onShop} className="px-4 py-3 bg-amber-300 rounded-xl text-indigo-950 font-black">試穿與購買</button>
         <button onClick={onView} className="px-4 py-3 bg-white/10 rounded-xl font-bold">欣賞角色</button>
