@@ -1,3 +1,4 @@
+import {GuardianFilm,guardianFilms} from './GuardianFilm';
 import {Team,type TeamProps} from './Party';
 import {partyLayout,guardianLayout,frontY,frontHeight} from '../utils/partyLayout';
 import {GuardianArt,models,traits,bays} from './GuardianArt';
@@ -83,6 +84,11 @@ export function Guardians(){
   const free=freeChoice(g);
   const [current]=visibleGuards(g,now);
   const [inspect,open]=useState<Guardian>();
+  const [film,play]=useState<Guardian>();
+  function preview(id:Guardian){
+    open(id);
+    if(guardianFilms[id])play(id);
+  }
   const [error,fail]=useState(false);
   function act(i:Guardian,action:GuardAction){
     if(action==='claim'&&!confirm('免費選擇「'+guardians[i]+'」？每個帳號限領一次，確認後無法重選。'))return;
@@ -90,28 +96,31 @@ export function Guardians(){
     if(action==='trial'&&!confirm('每尊只能試用一次，現在開始計時 5 分鐘？'))return;
     if(!guard(i,action))return fail(true);
     fail(false);
-    if(action!=='toggle'||!visibleGuards(g,now).includes(i))document.querySelector('[aria-label="放大欣賞"]')?.scrollIntoView?.({block:'center'});
+    if(action==='toggle'&&current===i)return;
+    if(guardianFilms[i])play(i);
+    document.querySelector('[aria-label="放大欣賞"]')?.scrollIntoView?.({block:'center'});
   }
   const button='rounded-lg px-3 py-2 text-xs sm:text-sm font-bold bg-amber-200 text-slate-950 disabled:opacity-50 cursor-pointer hover:bg-amber-100';
   return <section className="p-4 rounded-2xl bg-gradient-to-br from-[#272343] to-[#081024] border border-amber-200/25 space-y-3">
     <h3 className="text-xl font-black text-amber-200">守護神殿</h3>
-    {inspect!=null&&<Showcase id={inspect} close={()=>open(undefined)}/>}
+    {film!=null?<GuardianFilm id={film} finish={()=>play(undefined)}/>:inspect!=null&&<Showcase id={inspect} close={()=>open(undefined)}/>}
     <p className="text-sm">每個帳號可免費自選一隻。其餘每隻需 {GUARDIAN_COST} 顆星和一張滿分資格，兌換後可加抽一次。連續 3 次完整測驗都得 100 分即可獲得一張資格。可收藏六隻，每次只有一隻站在角色身後。切換免費，試用時間會繼續計算。</p>
     <p className="text-xs text-indigo-200">純自評與提前只結算部分題目的測驗不計。點圖可免費看動畫，沙薩比和獨角獸鋼彈還能換色。每尊可試用同行 5 分鐘一次，離開頁面仍會計時。</p>
     <p className="text-amber-100 font-bold">連續滿分 {g.streak} / 3　資格 {g.passes} 張　★ {balance(state)}</p>
+    {current!=null&&guardianFilms[current]&&<button type="button" className="rounded-xl bg-cyan-100 px-4 py-2 font-bold text-slate-950 cursor-pointer" onClick={()=>play(current)}>重播{guardians[current]}出場動畫</button>}
     <p className="text-sm text-cyan-100" aria-live="polite">{current!=null?guardians[current]+' 正在守護你':free?'請先選一隻守護神，免星星、免資格。':'守護神休息中'}</p>
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">{ids.map(i=>{
       const shown=current===i;
       const seconds=Math.max(0,Math.ceil(((g.trial[i]??0)-now)/1000));
       return <div key={i} className={'relative rounded-2xl overflow-hidden bg-slate-950/75 text-center pb-3 flex flex-col border transition-all '+(shown?'border-amber-300/80 ring-2 ring-amber-300/60 shadow-lg shadow-amber-500/15':'border-white/10 hover:border-white/25')}>
         {shown&&<span className="pointer-events-none absolute top-2 left-2 z-10 rounded-full bg-amber-300 text-slate-950 px-2.5 py-0.5 text-[11px] font-black shadow">守護中</span>}
-        <button className={'relative block w-full pb-3 overflow-hidden cursor-pointer '+bays[i]} onClick={()=>open(i)} aria-label={'查看'+guardians[i]+'啟動動畫'}>
+        <button className={'relative block w-full pb-3 overflow-hidden cursor-pointer '+bays[i]} onClick={()=>preview(i)} aria-label={'查看'+guardians[i]+'啟動動畫'}>
           <img src="./guardian-altar.jpg" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover object-bottom opacity-65 pointer-events-none select-none"/>
           <span className="absolute inset-0 bay-tint pointer-events-none"/>
           <span className="relative block aspect-[4/5] p-1"><GuardianArt id={i} paint={g.paint?.[i]}/></span>
           <span className="relative block font-mono tracking-widest text-[11px] text-slate-200">{models[i]}</span>
           <b className="relative block text-base sm:text-lg text-white">{guardians[i]}</b>
-          <span className="relative text-cyan-200 text-xs">放大看啟動動畫</span>
+          <span className="relative text-cyan-200 text-xs">{guardianFilms[i]?'播放 10 秒出場動畫':'放大看啟動動畫'}</span>
         </button>
         <div className="flex-1"/>
         <div className="flex gap-1.5 justify-center flex-wrap px-2 pt-2">{g.owned[i]?

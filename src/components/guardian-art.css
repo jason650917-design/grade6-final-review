@@ -34,3 +34,10 @@
   .spirit-ribbon{stroke-dasharray:44 56;opacity:.75}
   .spirit-ribbon-core{stroke-dasharray:26 74;opacity:.85}
 }
+.guardian-film {
+  width:min(96vw,1080px,calc((100dvh - 84px) * 16 / 9));
+  max-width:96vw;
+  max-height:98dvh;
+  padding:0;
+  border:1px solid #475569;
+}
