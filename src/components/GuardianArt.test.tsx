@@ -7,7 +7,7 @@ it('offers the four beasts and two mecha in order',()=>{
  const scene=render(<>{ids.map(id=><GuardianArt id={id} key={id}/>)}</>);
  expect(guardians).toEqual(['鹿角金獅','月華九尾','黑甲牛角獅','碧霄龍麟','沙薩比','獨角獸鋼彈']);
  expect([...scene.container.querySelectorAll('image')].map(el=>el.getAttribute('href'))).toEqual(
-  ['sunlion','moonfox','blacklion','qilin','sazabi','unicorn'].map(name=>'./assets/'+name+'.webp'));
+  ['sunlion','moonfox','blacklion','qilin','sazabi','unicorn'].map((name,i)=>'./assets/'+name+'.webp'+(i<4?'?v=team1227':'')));
  scene.unmount();
 });
 it('starts six independent animations after their images load',()=>{

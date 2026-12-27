@@ -8,21 +8,21 @@ export const traits=['鹿角匯光 · 日輪展開','九尾流光 · 月印甦�
 export const bays=['bay sun','bay moon','bay ember','bay jade','bay ember','bay ice'];
 const files=['sunlion','moonfox','blacklion','qilin'];
 const tones=['#ffaf30','#cb82ff','#ff3b2f','#23ffcb'];
-// Landmarks measured on each transparent 1122 × 1402 cinema-grade 3D render.
+// Landmarks on each transparent 1122 × 1402 render, in image coordinates.
 const marks=[
-  [518,252,608,252,570,672],[515,378,605,378,606,622],
-  [478,260,630,260,556,682],[532,290,636,290,648,650]
+  [514,256,631,256,586,678],[529,371,606,371,649,638],
+  [507,245,657,245,584,685],[545,266,655,266,718,645]
 ];
 const trails=[
-  ['M445 205Q315 170 218 118T142 52M310 155Q235 90 210 30M365 162Q340 85 368 25',
-   'M680 205Q810 170 892 118T968 58M805 155Q875 90 905 32M755 162Q778 88 758 28'],
-  ['M556 300A42 42 0 0 1 545 256A32 32 0 1 0 568 256A42 42 0 0 1 556 300'],
-  ['M410 185Q245 180 315 62','M700 185Q865 180 785 62',
-   'M375 615L556 682 720 612'],
-  ['M508 195Q385 155 298 65','M660 195Q785 155 868 68',
-   'M648 650Q545 720 455 815T320 960']
+  ['M423 213Q335 161 272 180T118 133M258 175Q166 122 162 48M315 177Q224 124 322 9',
+   'M725 208Q769 158 887 181T1016 111M888 176Q949 120 940 45M820 169Q894 109 830 5'],
+  ['M563 289A47 47 0 0 1 554 239A37 37 0 1 0 582 239A47 47 0 0 1 563 289'],
+  ['M391 180Q225 222 316 93Q431 54 398 10','M735 181Q895 202 802 84Q680 24 712 8',
+   'M343 463L389 597 583 878 760 673 817 476'],
+  ['M574 278Q422 210 355 149T135 207Q235 199 270 236','M624 263Q702 164 799 155T990 211Q951 171 907 181',
+   'M719 637Q658 687 707 749L616 863 581 809']
 ];
-const tails=[[602,108],[365,118],[748,130],[152,232],[968,235],[78,438],[1076,422],[118,725],[975,765]];
+const tails=[[540,54],[325,65],[793,82],[154,197],[977,197],[70,391],[1059,392],[67,718],[1053,722]];
 // 3 tilted 3D-perspective luminous orbital bands wrapping behind & around the Guardian body (never blocking face).
 const rings=[
   {cx:561,cy:985,rx:455,ry:112,rot:-11,dur:'4.4s',delay:'0s'},
@@ -74,7 +74,7 @@ function Power({id,tint}:{id:Guardian;tint:string}){
         <circle r="77" fill={tint}/><path d="M0 -50L6 -6L37 0L6 6L0 50L-6 6L-37 0L-6 -6Z" fill="white"/>
       </g>
     </g>)}
-    <g transform={id===2?'translate(556 370)':id===3?'translate(580 900) scale(1 .46)':'translate('+x+' '+y+')'} fill="none" stroke="currentColor">
+    <g transform={id===2?'translate(590 361)':id===3?'translate(591 722) scale(1 .48)':'translate('+x+' '+y+')'} fill="none" stroke="currentColor">
       {[0,1,2].map(n=><g key={n} className="spirit-wave" opacity="0" style={after(1.27+n*.58)}>
         <circle r={id===3?560:427} strokeWidth={id===2?10:5} strokeDasharray={['2 9','86 11','620 5','80 9 5 9'][id]}/>
         <circle r={id===3?542:411} strokeWidth="2" opacity=".7"/>
@@ -90,7 +90,7 @@ export function GuardianArt(props:ArtProps){
 function Spirit({id,play=false,detail=false,team=false}:{id:Guardian;play?:boolean;detail?:boolean;team?:boolean}){
   const k='guardian'+useId().replace(/\W/g,'');
   const [ready,setReady]=useState(false);
-  const url='./assets/'+files[id]+'.webp';
+  const url='./assets/'+files[id]+'.webp?v=team1227';
   useEffect(()=>{
     if(!play||ready)return;
     const img=new Image();

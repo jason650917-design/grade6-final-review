@@ -34,7 +34,7 @@ export function ProtectedTeam({children}:{children:ReactNode}){
       <GuardianArt id={id} paint={guards(state).paint?.[id]} play team/>
     </svg>
     <ellipse cx="380" cy="672" rx="230" ry="44" fill={'url(#'+key+'hero)'}/>
-    <svg x="105" y="276" width="550" height="474">
+    <svg x="10" y="254" width="740" height="498">
       {children}
     </svg>
   </svg>;

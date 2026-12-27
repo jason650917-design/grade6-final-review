@@ -4,7 +4,7 @@ import {getLevelInfo} from './gamification';
 
 export const names={
   spirit:['蝶翼','星光','天使','惡魔'],
-  mount:['白銀戰馬','玄甲巨龜','夜影豹','銀背猩猩','翡翠巨龍','太古龍龜','混沌饕餮','赤霄窮奇'],
+  mount:['白銀戰馬','玄甲巨龜','夜影豹','熾羽神鳥','銀背猩猩','紫晶蠍','烈焰暴龍','翡翠巨龍'],
   pet:['寶石鼠','翡翠牛','琥珀虎','花月兔','青玉龍','靈翠蛇','流星馬','雪絨羊','金鈴猴','朝陽雞','暖陽犬','桃花豬']
 };
 export type Slot=keyof typeof names;
@@ -65,14 +65,11 @@ export function select(s:StudyState,k:Slot,i?:number):StudyState{
   return {...s,journey:{...j,claimed:owned?j.claimed:[...j.claimed,k+':'+i],team:{...j.team,[k]:i}}};
 }
 export function frame(k:Slot,i:number){
-  if(k==='spirit'){
-    const x=(i%2)*627,y=Math.floor(i/2)*627;
-    return {w:1254,h:1254,box:[x,y,627,627].join(' ')};
-  }
-  if(k==='mount'){
-    const x=(i%4)*600,y=Math.floor(i/4)*600;
-    return {w:2400,h:1200,box:[x,y,600,600].join(' ')};
-  }
-  const x=(i%4)*500,y=Math.floor(i/4)*500;
-  return {w:2000,h:1500,box:[x,y,500,500].join(' ')};
+  const n=k==='mount'?[1,4,6,5,2,7,3,0][i]:i;
+  const cols=k==='spirit'?2:4;
+  const [w,h]=k==='mount'?[1774,887]:k==='pet'?[1448,1086]:[1254,1254];
+  const dx=w/cols,row=Math.floor(n/cols);
+  const y=(r:number)=>k==='pet'&&r===1?360:Math.round(r*dx);
+  const x=Math.round(n%cols*dx);
+  return {w,h,box:[x,y(row),Math.round((n%cols+1)*dx)-x,y(row+1)-y(row)].join(' ')};
 }

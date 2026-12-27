@@ -89,19 +89,14 @@ body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .arrival { animation: ride-in 1.3s cubic-bezier(.23,.76,.32,1) both; }
-  @keyframes ride-in {
-    0% { transform: translate(-48px,-11px); opacity: 1; }
-    40% { transform: translate(-20px,0); opacity: 1; }
-    68% { transform: translate(-7px,-5px); opacity: 1; }
-    100% { transform: translate(0,0); opacity: 1; }
+  .companion-arrival { animation: join-party 1.45s ease-out both; }
+  @keyframes join-party {
+    0% { transform: translate(-12px,-4px);opacity:0 }
+    35% { transform: translate(-6px,0);opacity:1 }
+    68% { transform: translate(-3px,-4px) }
+    100% { transform: translate(0,0) }
   }
-  .hero-idle { animation: hero-float 3.6s ease-in-out infinite; }
-  @keyframes hero-float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
-  }
-  .pet-bob { animation: pet-hop 2.8s ease-in-out infinite; }
+  .pet-bob { animation: pet-hop 2.1s ease-in-out 2; }
   @keyframes pet-hop {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-5px); }
@@ -111,30 +106,20 @@ body {
   @keyframes foreground {0%,49.99% {opacity:0} 50%,100% {opacity:1}}
   @keyframes background-pass {0%,49.99% {opacity:1} 50%,100% {opacity:0}}
   @keyframes revolutions {
-    0% {transform:translate(-158px,-24px) scale(1.00)}
-    5% {transform:translate(-150px,-30px) scale(0.92)}
-    10% {transform:translate(-128px,-36px) scale(0.84)}
-    15% {transform:translate(-94px,-40px) scale(0.78)}
-    20% {transform:translate(-49px,-43px) scale(0.74)}
-    25% {transform:translate(0px,-45px) scale(0.72)}
-    30% {transform:translate(49px,-43px) scale(0.74)}
-    35% {transform:translate(94px,-40px) scale(0.78)}
-    40% {transform:translate(128px,-36px) scale(0.84)}
-    45% {transform:translate(150px,-30px) scale(0.92)}
-    50% {transform:translate(158px,-24px) scale(1.00)}
-    55% {transform:translate(150px,6px) scale(1.03)}
-    60% {transform:translate(128px,32px) scale(1.05)}
-    65% {transform:translate(94px,52px) scale(1.07)}
-    70% {transform:translate(49px,65px) scale(1.08)}
-    75% {transform:translate(0px,70px) scale(1.08)}
-    80% {transform:translate(-49px,65px) scale(1.08)}
-    85% {transform:translate(-94px,52px) scale(1.07)}
-    90% {transform:translate(-128px,32px) scale(1.05)}
-    95% {transform:translate(-150px,6px) scale(1.03)}
-    100% {transform:translate(-145px,-28px) scale(1.02)}
+    0% {transform:translate(210px,-92px)}
+    12% {transform:translate(151px,-111px) scale(.86)}
+    25% {transform:translate(0px,-118px) scale(.7)}
+    38% {transform:translate(-151px,-111px) scale(.86)}
+    50% {transform:translate(-210px,-92px)}
+    57% {transform:translate(-224px,18px)}
+    64% {transform:translate(-175px,87px) scale(1.04)}
+    75% {transform:translate(0px,115px) scale(1.08)}
+    86% {transform:translate(175px,87px) scale(1.04)}
+    93% {transform:translate(224px,18px)}
+    100% {transform:translate(210px,-92px)}
   }
 }
 @media (prefers-reduced-motion: reduce){
   .orbit.far{display:none}
-  .orbit.near{transform:translate(-145px,-28px)}
+  .orbit.near{transform:translate(210px,-92px)}
 }
