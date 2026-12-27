@@ -1,4 +1,5 @@
 import {getLevelInfo,getTodayDateString,levelAt} from './gamification';
+import {track,journey} from './party';
 import type {StudyState} from '../types/study';
 
 export type TaskId='correct'|'goal'|'repair'|'mock';
@@ -46,13 +47,14 @@ function addUnique(ids:string[],id:string,limit:number){
 }
 export function answerMission(s:StudyState,id:string,right:boolean,repair:boolean,day:string){
   const p=progress(s,day);
-  return settle(s,{...p,answered:addUnique(p.answered,id,100),
+  return settle(track(s,id,right,repair),{...p,answered:addUnique(p.answered,id,100),
     correct:right?addUnique(p.correct,id,5):p.correct,
     fixed:right&&repair?addUnique(p.fixed,id,3):p.fixed});
 }
 export function mockMission(s:StudyState,graded:number,correct:number,day:string){
   if(graded<10 || correct<0 || correct>graded)return s;
   const p=progress(s,day);
+  if(correct*10>=graded*9)s={...s,journey:{...journey(s),mock:true}};
   return settle(s,{...p,bestMock:Math.max(p.bestMock,Math.floor(correct*100/graded))});
 }
 export function levelStars(n:number){

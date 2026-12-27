@@ -1,4 +1,4 @@
-import {available,type Slot} from "../utils/party";
+import {gain,select,type Slot} from "../utils/party";
 import {answerMission,mockMission,payLevels} from '../utils/missions';
 import { familyUpdate, type FamilyAction } from '../utils/family';
 import { changeGear, type GearId, type Hero, heroIds } from '../utils/gear';
@@ -321,9 +321,9 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (previous) {
         const saved = JSON.parse(previous);
         if (!saved || typeof saved !== 'object' || Array.isArray(saved)) throw new Error('Invalid profile');
-        if (['starGifts','familyCoupons','prizeList'].some(k=>
+        if (['starGifts','familyCoupons','prizeList','journey'].some(k=>
           JSON.stringify(saved[k])!==JSON.stringify(loadedSnapshot.current[k as keyof StudyState]))) {
-          throw new Error('Family rewards changed in another tab');
+          throw new Error('Profile rewards changed in another tab');
         }
         if (JSON.stringify(saved.bonusHistory??[])!==JSON.stringify(loadedSnapshot.current.bonusHistory??[])) {
           throw new Error('Bonus history changed in another tab');
@@ -426,7 +426,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const applyBadgeAndLevelCheck = useCallback(
     (_prevXp: number, nextState: StudyState, latestAttempt?: QuizAttempt): StudyState => {
-      nextState=payLevels(nextState,_prevXp);
+      nextState=payLevels(gain(nextState,nextState.xp-_prevXp),_prevXp);
       const newBadgeIds = evaluateNewBadges(nextState, latestAttempt);
       if (newBadgeIds.length === 0) return nextState;
       return {
@@ -1113,7 +1113,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     profiles: STUDENT_PROFILES,
     switchProfile,
     manageFamily: action => saveShop(familyUpdate(state,action,Date.now())),
-    follow: (slot,index) => (index===undefined || available(state,slot,index)) && saveShop({...state,party:{...state.party,[slot]:index}}),
+    follow: (slot,index) => saveShop(select(state,slot,index)),
     selectHero: hero => heroIds.includes(hero) && saveShop({...state,hero}),
     equip: (id,action) => saveShop(changeGear(state,id,action,Date.now())),
     spin: source => {

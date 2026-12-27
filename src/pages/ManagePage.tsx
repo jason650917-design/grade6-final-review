@@ -595,6 +595,8 @@ export const ManagePage: React.FC = () => {
         setBackupError(error ?? '還原失敗');
         return;
       }
+      const summary=(s:typeof state)=>s.studentName+' · '+s.totalAnswered+' 題 · '+s.xp+' XP';
+      if(!window.confirm('還原將覆蓋目前紀錄，無法合併。\\n目前　'+summary(state)+'\\n備份　'+summary(parsed)+'\\n確定要覆蓋嗎？'))return;
       restoreFullBackup(parsed);
       pushInfoToast('備份還原成功', '已恢復所有學習紀錄與自訂題庫。');
     };
@@ -1514,7 +1516,7 @@ export const ManagePage: React.FC = () => {
             <div className="bg-white rounded-3xl border border-[#E7E2D8] p-6 space-y-4 shadow-xs">
               <h3 className="font-extrabold text-slate-900 text-lg">整站資料備份與還原</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                下載本機所有學習進度、XP、錯題筆記與草稿題庫備份，方便更換裝置時匯入還原。
+                請先確認目前選擇的孩子。還原會覆蓋這個檔案的進度，不會合併。更換瀏覽器或裝置前，請先各自下載備份。
               </p>
               <div className="flex flex-wrap gap-3">
                 <button

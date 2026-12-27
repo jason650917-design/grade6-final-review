@@ -24,7 +24,7 @@ function Stage({hero,outfit}:{hero:Hero;outfit:Outfit}) {
       {Array.from({length:48},(_,i)=><circle key={i} cx={(i*137)%400} cy={(i*i*47)%389} r={i%4===0?1.7:.8} fill="white" opacity={.25+i%5*.14}/>)}
       <path d="M0 285L54 330 98 300 158 359 250 330 320 278 355 308 400 263V420H0Z" fill="#0b1235" opacity=".5"/>
     </svg>
-    <div className="relative w-full h-full p-2"><Team hero={hero} outfit={outfit} party={state.party}/></div>
+    <div className="relative w-full h-full p-2"><Team hero={hero} outfit={outfit} party={state.journey?.team}/></div>
   </div>;
 }
 

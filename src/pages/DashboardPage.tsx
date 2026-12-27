@@ -149,6 +149,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               </button>
             </div>
 
+            {/Line\//i.test(navigator.userAgent) && <p className="rounded-xl bg-amber-100 p-3 text-sm font-bold text-amber-950">
+              你正從 LINE 開啟。如果平常使用桌面捷徑，請回到桌面捷徑查看進度。這裡顯示 0 不代表原紀錄消失。
+            </p>}
             <button onClick={onGallery} className="flex gap-3 items-center rounded-2xl bg-white/10 hover:bg-white/20 pr-5 text-left">
               <span className="block w-24 h-24"><HeroArt hero={activeHero(state)} outfit={getOutfit(state,activeHero(state))}/></span>
               <span className="font-bold text-amber-200">{heroes[activeHero(state)].title} · {heroes[activeHero(state)].name}<span className="block text-white text-sm">欣賞角色與換裝 →</span></span>
@@ -157,7 +160,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               嗨，{state.studentName}！今天一起把六上期末考重點拿下
             </h2>
             <p className="text-sm text-slate-300 leading-relaxed">
-              五科複習・英聽原音版。舊成績、星星與筆記都會保留。到錯題本可以查看最近錯答依新版答案核對的結果。
+              學習紀錄只存在目前的瀏覽器。LINE、其他瀏覽器和不同裝置之間不會自動同步。上方同步按鈕只更新題庫。
             </p>
 
             <div className="pt-1 flex flex-wrap gap-3">
