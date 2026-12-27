@@ -24,6 +24,7 @@ export interface Redemption {
 }
 export const STAR_SPIN_COST = 9;
 export const balance = (s:StudyState) => s.stars
+  - Object.values(s.guardians?.owned??{}).filter(Boolean).length*100
   - (s.gearLog ?? []).reduce((sum,p)=>sum+p.cost,0)
   - (s.draws ?? []).reduce((sum,d)=>sum+(d.starCost ?? 0),0)
   - (s.redemptions ?? []).reduce((sum,r)=>sum+(r.status==='cancelled'?0:r.cost),0);

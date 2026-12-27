@@ -313,6 +313,7 @@ export const QuizPage: React.FC<QuizPageProps> = ({
 
     const graded = new Map(targetQuestions.filter(q=>q.type!=='selfcheck').map(q=>[q.id,checkAnswer(q,answers[q.id]??'')]));
     const attempt: QuizAttempt = {
+      partial:targetQuestions.length!==sessionQuestions.length,
       gradedCount:graded.size,
       gradedCorrect:[...graded.values()].filter(Boolean).length,
       id: `quiz-${Date.now()}`,
@@ -637,9 +638,9 @@ export const QuizPage: React.FC<QuizPageProps> = ({
             </div>
 
             <div className="space-y-2">
-              <label className="block text-sm font-bold text-slate-800">測驗題數</label>
+              <label className="block text-sm font-bold text-slate-800">測驗題數（最多 100 題，題目不足時取全部）</label>
               <div className="flex flex-wrap gap-1.5">
-                {[5, 10, 15, 20, 0].map((cnt) => (
+                {[5, 10, 15, 20, 50, 100].map((cnt) => (
                   <button
                     key={cnt}
                     type="button"
@@ -650,7 +651,7 @@ export const QuizPage: React.FC<QuizPageProps> = ({
                         : 'bg-white text-slate-600 border-slate-200'
                     }`}
                   >
-                    {cnt === 0 ? '全部' : `${cnt} 題`}
+                    {cnt} 題
                   </button>
                 ))}
               </div>
@@ -742,6 +743,7 @@ export const QuizPage: React.FC<QuizPageProps> = ({
                 <span className="text-xs font-bold mt-1">分</span>
               </div>
               <div className="space-y-1">
+                <p className="text-sm font-bold text-indigo-800">守護神 · 連續滿分 {state.guardians?.streak??0} / 3　可兌換資格 {state.guardians?.passes??0} 張</p>
                 <span
                   className={`inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-0.5 rounded-full ${
                     (lastResult.wrongCount ?? 0) === 0

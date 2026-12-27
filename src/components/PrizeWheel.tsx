@@ -1,3 +1,4 @@
+import {extraSpins} from '../utils/guardians';
 import { balance, STAR_SPIN_COST } from '../utils/rewards';
 import { useEffect, useState } from 'react';
 import { useStudy } from '../context/StudyContext';
@@ -63,6 +64,7 @@ export function PrizeWheel() {
           <span className="rounded-lg w-7 h-7 grid place-items-center" style={{background:p.color}}>{p.icon}</span>
           {p.label}<span className="ml-auto tabular-nums">{p.weight}%</span>
         </li>)}</ul>
+        {extraSpins(state)>0&&<button disabled={busy} onClick={()=>start('guardian')} className="w-full rounded-2xl bg-orange-200 p-3 text-indigo-950 font-bold">守護神加抽 · 剩 {extraSpins(state)} 次</button>}
         <button type="button" disabled={busy || !available.count} onClick={()=>start('level')}
           className="w-full bg-yellow-300 text-indigo-950 disabled:bg-indigo-800 disabled:text-indigo-100 rounded-2xl p-3 font-black hover:brightness-105">
           {busy?'轉盤旋轉中…':available.count?'升級 · 開始抽獎 · 剩 '+available.count+' 次':'升級還需 '+(info.nextLevelXp-state.xp)+' XP'}
@@ -86,7 +88,7 @@ export function PrizeWheel() {
       {!shown.length && <p className="text-sm text-slate-600 mt-2">抽獎結果會保存在這台裝置的目前帳號。</p>}
       {shown.slice().reverse().map((d,i)=><div key={shown.length-i} className="flex items-center justify-between gap-2 flex-wrap border-t border-slate-200 pt-3 mt-3">
         <div><strong>{findPrize(d).icon} {findPrize(d).label}</strong>
-          <p className="text-xs text-slate-500">{d.source==='stars' ? '使用 '+d.starCost+' 顆星' : d.source==='xp' ? d.milestone+' XP 獎勵' : '升級 Lv.'+d.level} · {dateLabel(d.date)}</p></div>
+          <p className="text-xs text-slate-500">{d.source==='guardian'?'守護神加抽':d.source==='stars' ? '使用 '+d.starCost+' 顆星' : d.source==='xp' ? d.milestone+' XP 獎勵' : '升級 Lv.'+d.level} · {dateLabel(d.date)}</p></div>
         {d.prize==='next'?<span className="text-sm">未中獎</span>:d.usedAt?
           <span className="text-sm text-slate-600">已使用 · {dateLabel(d.usedAt)}</span>:
           <button type="button" className="text-sm bg-indigo-100 text-indigo-900 rounded-xl p-2 font-bold" onClick={()=>{

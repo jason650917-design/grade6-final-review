@@ -99,6 +99,7 @@ export interface QuizAttempt {
   durationSeconds: number;
   earnedXp: number;
   earnedStars: number;
+  partial?: boolean;
   gradedCount?: number;
   gradedCorrect?: number;
   maxCombo: number;
@@ -161,6 +162,7 @@ export interface StudyState {
   prizeList?: import('../utils/family').Prize[];
   familyCoupons?: import('../utils/family').Coupon[];
   missions?: import('../utils/missions').DayProgress;
+  guardians?: import("../utils/guardians").GuardData;
   journey?: import("../utils/party").Journey;
   party?: import("../utils/party").Party;
   medals?: Partial<Record<import("../utils/missions").TaskId,boolean>>;

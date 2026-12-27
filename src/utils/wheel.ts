@@ -1,3 +1,4 @@
+import {extraSpins} from './guardians';
 import { validPrizes, type Prize } from './family';
 import { balance, STAR_SPIN_COST } from './rewards';
 import type { StudyState } from '../types/study';
@@ -24,7 +25,7 @@ export function wheelFor(rows?:Prize[]) {
 export const sectors=wheelFor();
 
 export const XP_STEP = 2000;
-export type SpinSource = 'level' | 'xp' | 'stars';
+export type SpinSource = 'level' | 'xp' | 'stars' | 'guardian';
 export type Draw = {
   source?:SpinSource; // Older draws always used a level.
   starCost?:number;
@@ -59,6 +60,7 @@ export function xpChances(s:StudyState) {
 export function newDraw(s:StudyState,source:SpinSource='level'):Draw | undefined {
   const level = source==='level' ? chances(s).next : getLevelInfo(s.xp).level;
   if (!level) return;
+  if (source==='guardian'&&!extraSpins(s))return;
   if (source==='stars' && balance(s)<STAR_SPIN_COST) return;
   if (source==='xp' && !xpChances(s)) return;
   const cost = source==='stars' ? {starCost:STAR_SPIN_COST} :

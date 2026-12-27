@@ -1,3 +1,4 @@
+import {changeGuard,grade,type Guardian,type GuardAction} from '../utils/guardians';
 import {cloud,profile,saveCloud,switchCloud} from "../utils/cloud";
 import {gain,select,type Slot} from "../utils/party";
 import {answerMission,mockMission,payLevels} from '../utils/missions';
@@ -227,6 +228,7 @@ interface StudyContextValue {
   activeProfileId: string;
   profiles: StudentProfileMeta[];
   manageFamily: (action:FamilyAction)=>boolean;
+  guard: (id:Guardian,action:GuardAction)=>boolean;
   follow: (slot:Slot,index?:number)=>boolean;
   selectHero: (hero:Hero)=>boolean;
   equip: (id:GearId,action:'buy'|'wear'|'remove')=>boolean;
@@ -323,7 +325,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (previous) {
         const saved = JSON.parse(previous);
         if (!saved || typeof saved !== 'object' || Array.isArray(saved)) throw new Error('Invalid profile');
-        if (['starGifts','familyCoupons','prizeList','journey'].some(k=>
+        if (['starGifts','familyCoupons','prizeList','journey','guardians'].some(k=>
           JSON.stringify(saved[k])!==JSON.stringify(loadedSnapshot.current[k as keyof StudyState]))) {
           throw new Error('Profile rewards changed in another tab');
         }
@@ -519,6 +521,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
         const nextState: StudyState = {
           ...prev,
+          guardians:grade(prev,attempt),
           xp: prev.xp + attempt.earnedXp,
           stars: prev.stars + attempt.earnedStars,
           bestCombo: Math.max(prev.bestCombo, attempt.maxCombo),
@@ -1118,6 +1121,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     profiles: STUDENT_PROFILES,
     switchProfile,
     manageFamily: action => saveShop(familyUpdate(state,action,Date.now())),
+    guard: (id,action) => saveShop(changeGuard(state,id,action,Date.now())),
     follow: (slot,index) => saveShop(select(state,slot,index)),
     selectHero: hero => heroIds.includes(hero) && saveShop({...state,hero}),
     equip: (id,action) => saveShop(changeGear(state,id,action,Date.now())),
