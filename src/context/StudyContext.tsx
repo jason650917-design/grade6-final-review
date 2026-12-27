@@ -1,3 +1,4 @@
+import {cloud,profile,saveCloud,switchCloud} from "../utils/cloud";
 import {gain,select,type Slot} from "../utils/party";
 import {answerMission,mockMission,payLevels} from '../utils/missions';
 import { familyUpdate, type FamilyAction } from '../utils/family';
@@ -90,6 +91,7 @@ function getProfileStorageKey(profileId: string): string {
 }
 
 function loadActiveProfileId(): string {
+  if(cloud)return profile;
   if (typeof window === 'undefined') return 'anbo';
   try {
     const saved = window.localStorage.getItem(ACTIVE_PROFILE_KEY);
@@ -338,6 +340,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }
       const serialized = JSON.stringify(state);
       window.localStorage.setItem(key, serialized);
+      saveCloud(activeProfileId,state);
       lastSavedRaw.current = serialized;
       loadedSnapshot.current = state;
       setSaveError(false);
@@ -1049,6 +1052,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const switchProfile = useCallback(
     (nextProfileId: string) => {
       if (nextProfileId === activeProfileId) return;
+      if(cloud)return switchCloud(nextProfileId);
       const nextState = loadStateFromStorage(nextProfileId);
       prevUnlockedRef.current = new Set(nextState.unlockedBadges);
       prevAward.current=nextState.bonusHistory?.[0];
@@ -1097,6 +1101,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (saved && saved.xp !== state.xp) return false;
       const serialized = JSON.stringify(next);
       localStorage.setItem(key, serialized);
+      saveCloud(activeProfileId,next);
       lastSavedRaw.current = serialized;
       loadedSnapshot.current = next;
       setState(next);

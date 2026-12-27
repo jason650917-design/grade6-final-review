@@ -89,9 +89,42 @@ body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .familiar { animation: familiar-flight 3.8s ease-in-out infinite; }
-  @keyframes familiar-flight {
-    0%,100% { transform: translate(0, 0); }
-    50% { transform: translate(-12px, -32px); }
+  .arrival { animation: ride-in 1.5s cubic-bezier(.23,.76,.32,1) both; }
+  @keyframes ride-in {
+    from { transform: translate(-48px,-11px); opacity:0; }
+    40% { transform: translate(-20px,0); opacity:1; }
+    68% { transform: translate(-7px,-5px); }
+    to { transform: translate(0,0); }
   }
+  .orbit {animation: revolutions 4.2s linear both, foreground 4.2s linear both}
+  .orbit.far {animation-name:revolutions,background-pass}
+  @keyframes foreground {0%,49.99% {opacity:0} 50%,100% {opacity:1}}
+  @keyframes background-pass {0%,49.99% {opacity:1} 50%,100% {opacity:0}}
+  @keyframes revolutions {
+    0% {transform:translate(-140px,0px) scale(1.00)}
+    5% {transform:translate(-133px,-6px) scale(0.90)}
+    10% {transform:translate(-113px,-11px) scale(0.81)}
+    15% {transform:translate(-82px,-16px) scale(0.74)}
+    20% {transform:translate(-43px,-19px) scale(0.70)}
+    25% {transform:translate(0px,-20px) scale(0.68)}
+    30% {transform:translate(43px,-19px) scale(0.70)}
+    35% {transform:translate(82px,-16px) scale(0.74)}
+    40% {transform:translate(113px,-11px) scale(0.81)}
+    45% {transform:translate(133px,-6px) scale(0.90)}
+    50% {transform:translate(140px,0px) scale(1.00)}
+    55% {transform:translate(133px,35px) scale(1.03)}
+    60% {transform:translate(113px,67px) scale(1.06)}
+    65% {transform:translate(82px,93px) scale(1.08)}
+    70% {transform:translate(43px,109px) scale(1.10)}
+    75% {transform:translate(0px,115px) scale(1.10)}
+    80% {transform:translate(-43px,109px) scale(1.10)}
+    85% {transform:translate(-82px,93px) scale(1.08)}
+    90% {transform:translate(-113px,67px) scale(1.06)}
+    95% {transform:translate(-133px,35px) scale(1.03)}
+    100% {transform:translate(-140px,0px) scale(1.00)}
+  }
+}
+@media (prefers-reduced-motion: reduce){
+  .orbit.far{display:none}
+  .orbit.near{transform:translate(-140px,0)}
 }

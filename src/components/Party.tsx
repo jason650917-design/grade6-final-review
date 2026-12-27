@@ -4,7 +4,7 @@ import {useStudy} from '../context/StudyContext';
 import {available,journey,requirement,names,frame,type Party,type Slot} from '../utils/party';
 
 import {HeroArt} from './HeroArt';
-import type {Hero,Outfit} from '../utils/gear';
+import {heroIds,heroes,type Hero,type Outfit} from '../utils/gear';
 
 function Sprite({slot,index,x=0,y=0,size='100%'}:{slot:Slot;index:number;x?:number;y?:number;size?:number|string}){
   const f=frame(slot,index);
@@ -13,23 +13,54 @@ function Sprite({slot,index,x=0,y=0,size='100%'}:{slot:Slot;index:number;x?:numb
   </svg>;
 }
 
+// Saddle anchors measured in each 444-unit mount cell. Rider hip and
+// stirrup positions vary with the silhouette of the costume.
+const saddles=[
+  [196,160,265],[204,130,264],[207,161,266],[213,154,251],
+  [145,116,230],[220,185,206],[193,132,258],[207,173,230]
+];
+const seats={
+  adventurers:[[305,426],[307,426],[305,425],[315,424]],
+  forest:[[330,449],[326,444],[326,440],[330,436]],
+  dawn:[[338,430],[322,430],[323,435],[335,432]],
+  glacier:[[314,410],[327,415],[324,408],[328,415]]
+};
+
 export function Team({hero,outfit,party={}}:{hero:Hero;outfit:Outfit;party?:Party}){
   const {mount,pet,spirit}=party;
-  if(mount==null&&pet==null&&spirit==null)return <HeroArt hero={hero} outfit={outfit}/>;
-  const shift=mount==null?0:810;
-  return <svg viewBox={'0 0 '+(1310+shift)+' 1130'} width="100%" height="100%">
-    {mount!=null&&<g>
-      <ellipse cx="416" cy="983" rx="380" ry="35" fill="#070927" opacity=".6"/>
-      <Sprite slot="mount" index={mount} x={8} y={[256,271,260,247,253,247,253,251][mount]} size={816}/>
-    </g>}
-    <svg x={shift} y="34" width="1000" height="1030"><HeroArt hero={hero} outfit={outfit}/></svg>
+  const mounted=mount!=null;
+  const [sx,sy,scale]=saddles[mount??0];
+  const index=heroIds.indexOf(hero);
+  const look=outfit.look&&outfit.look!=='base'?outfit.look:'adventurers';
+  const [hx,hy]=seats[look][index];
+  const y=525-Math.round([400,394,396,405,401,404,399,397][mount??0]);
+  const top=mounted?y+sy-hy*scale/627:50;
+  const cx=mounted?92+sx:310;
+  const cy=top+(mounted?42:90);
+  const orbit=(back:boolean)=>spirit!=null&&<g transform={'translate('+cx+' '+cy+')'} aria-hidden={back}>
+    <g className={'orbit '+(back?'far':'near')}>
+      <circle r="36" fill="#fef3c7" opacity=".13"/>
+      <Sprite slot="spirit" index={spirit} x={-45} y={-45} size={90}/>
+    </g>
+  </g>;
+  return <svg viewBox="0 0 620 570" width="100%" height="100%" aria-label={mounted?heroes[hero].name+'騎乘'+names.mount[mount]:heroes[hero].name}>
+    {orbit(true)}
+    {mounted?<g transform={'translate(92 '+y+')'}>
+      <ellipse cx="220" cy={525-y} rx="193" ry="17" fill="#070927" opacity=".55"/>
+      <g className="arrival">
+        <Sprite slot="mount" index={mount} size={444}/>
+        <ellipse cx={sx} cy={sy+10} rx="48" ry="15" fill="#150818" opacity=".36"/>
+        <svg x={sx-hx*scale/627} y={sy-hy*scale/627} width={scale} height={scale}
+          viewBox={[(index%2)*627,index<2?0:627,627,627].join(' ')} overflow="hidden">
+          <image href={'./ride-'+look+'.png'} width="1254" height="1254"/>
+        </svg>
+      </g>
+    </g>:<svg x="68" y="28" width="484" height="515"><HeroArt hero={hero} outfit={outfit}/></svg>}
     {pet!=null&&<g>
-      <ellipse cx={shift+1060} cy="1050" rx="145" ry="20" fill="#070927" opacity=".65"/>
-      <Sprite slot="pet" index={pet} x={shift+905} y={750} size={318}/>
+      <ellipse cx="534" cy="544" rx="66" ry="9" fill="#070927" opacity=".65"/>
+      <Sprite slot="pet" index={pet} x={469} y={418} size={132}/>
     </g>}
-    {spirit!=null&&<g className="familiar">
-      <Sprite slot="spirit" index={spirit} x={shift+960} y={54} size={340}/>
-    </g>}
+    {orbit(false)}
   </svg>;
 }
 

@@ -1,3 +1,4 @@
+import {cloud} from "../utils/cloud";
 import React, { useMemo, useState } from 'react';
 import {
   AlertTriangle,
@@ -595,6 +596,7 @@ export const ManagePage: React.FC = () => {
         setBackupError(error ?? '還原失敗');
         return;
       }
+      if(cloud && (parsed.studentName!==state.studentName || (parsed.totalAnswered===0 && state.totalAnswered>0))){setBackupError("孩子不符或備份是空白，已停止還原。");return}
       const summary=(s:typeof state)=>s.studentName+' · '+s.totalAnswered+' 題 · '+s.xp+' XP';
       if(!window.confirm('還原將覆蓋目前紀錄，無法合併。\\n目前　'+summary(state)+'\\n備份　'+summary(parsed)+'\\n確定要覆蓋嗎？'))return;
       restoreFullBackup(parsed);
