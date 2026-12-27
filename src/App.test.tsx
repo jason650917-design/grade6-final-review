@@ -36,13 +36,13 @@ it('shows the release notes and keeps just one guardian in the gallery after swi
   expect(screen.getByText(/每次只有一隻站在角色正後方/)).toBeTruthy();
   fireEvent.click(screen.getByText('角色展示廳'));
   const active=()=>document.querySelectorAll('svg[aria-label] > image[href^="./assets/"]');
-  expect(active()).toHaveLength(5); // four gallery cards and exactly one in the scene
+  expect(active()).toHaveLength(7); // six gallery cards and exactly one in the scene
   fireEvent.click(screen.getByText('切換守護神'));
-  expect(active()).toHaveLength(5);
+  expect(active()).toHaveLength(7);
   expect(screen.getByText('鹿角金獅 正在守護你')).toBeTruthy();
   expect(JSON.parse(localStorage.getItem(key)!).guardians.owned).toEqual({0:1,1:2});
   fireEvent.click(screen.getByText('守護中 · 休息'));
-  expect(active()).toHaveLength(4);
+  expect(active()).toHaveLength(6);
 });
 
 it('offers the first guardian free in the gallery, then switches to 300-star redemptions',()=>{
@@ -54,10 +54,10 @@ it('offers the first guardian free in the gallery, then switches to 300-star red
     guardians:{owned:{},trial:{},hidden:{},passes:1,streak:0}}));
   render(<App/>);
   fireEvent.click(screen.getByText('角色展示廳'));
-  expect(screen.getAllByText('免費選這隻')).toHaveLength(4);
+  expect(screen.getAllByText('免費選這隻')).toHaveLength(6);
   fireEvent.click(screen.getAllByText('免費選這隻')[1]);
   expect(screen.queryByText('免費選這隻')).toBeNull();
-  expect(screen.getAllByText('★ 300 兌換')).toHaveLength(3);
+  expect(screen.getAllByText('★ 300 兌換')).toHaveLength(5);
   fireEvent.click(screen.getAllByText('★ 300 兌換')[0]);
   expect(JSON.parse(localStorage.getItem(key)!).guardians.costs).toEqual({0:300,1:0});
   expect(screen.getByText('鹿角金獅 正在守護你')).toBeTruthy();

@@ -2,7 +2,7 @@ import {GuardianArt,models,traits,bays} from './GuardianArt';
 import {useId,useEffect,useState,type ReactNode} from 'react';
 import {useStudy} from '../context/StudyContext';
 import {balance,GUARDIAN_COST} from '../utils/rewards';
-import {freeChoice,ids,guards,guardians,visibleGuards,type Guardian,type GuardAction} from '../utils/guardians';
+import {palettes,freeChoice,ids,guards,guardians,visibleGuards,type Guardian,type GuardAction} from '../utils/guardians';
 
 function useGuardTime(){
   const {state}=useStudy(), g=guards(state);
@@ -30,8 +30,8 @@ export function ProtectedTeam({children}:{children:ReactNode}){
     </defs>
     <ellipse cx="380" cy="642" rx="345" ry="96" fill={'url(#'+key+')'}/>
     {[318,302,250].map((r,n)=><ellipse key={r} cx="380" cy="642" rx={r} ry={r*.25} fill="none" stroke="#fde6b1" opacity=".34" strokeWidth={n===1?3.2:1.4} strokeDasharray={n===1?'2 10':undefined}/>)}
-    <svg key={id} x={[115,115,108,102][id]} y="-12" width="530" height="632" overflow="visible">
-      <GuardianArt id={id} play team/>
+    <svg key={id} x={[115,115,108,102,92,136][id]} y="-12" width="530" height="632" overflow="visible">
+      <GuardianArt id={id} paint={guards(state).paint?.[id]} play team/>
     </svg>
     <ellipse cx="380" cy="672" rx="230" ry="44" fill={'url(#'+key+'hero)'}/>
     <svg x="105" y="276" width="550" height="474">
@@ -41,6 +41,9 @@ export function ProtectedTeam({children}:{children:ReactNode}){
 }
 
 function Showcase({id,close}:{id:Guardian;close:()=>void}){
+  const {state,guard}=useStudy();
+  const colors=palettes[id-4],paint=guards(state).paint?.[id]??0;
+  const [failed,setFailed]=useState(false);
   const [detail,zoom]=useState(false);
   const [take,replay]=useState(0);
   return <dialog aria-label={guardians[id]+'守護神展示'} ref={el=>{if(el&&!el.open)el.showModal()}} onCancel={close}
@@ -54,10 +57,17 @@ function Showcase({id,close}:{id:Guardian;close:()=>void}){
       <div className={'relative flex-1 min-h-0 overflow-hidden '+bays[id]}>
         <img src="./guardian-altar.jpg" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover object-bottom opacity-60 pointer-events-none select-none"/>
         <div className="absolute inset-0 bay-tint pointer-events-none"/>
-        <div className="absolute inset-0"><GuardianArt key={take} id={id} play detail={detail}/></div>
+        <div className="absolute inset-0"><GuardianArt key={take} id={id} paint={paint} play detail={detail}/></div>
       </div>
       <div className="text-center p-3 bg-slate-950">
         <p className="text-slate-300 text-sm mb-3">{traits[id]}</p>
+        {colors&&<div className="mb-3 flex flex-wrap gap-2 items-center justify-center" role="group" aria-label="裝甲配色">
+          {colors.map(([name,hex],i)=><button key={name} aria-pressed={paint===i}
+            className={'rounded-full px-2 py-1.5 text-sm border '+(paint===i?'border-cyan-200 bg-sky-900':'border-slate-700')}
+            onClick={()=>{if(paint!==i){setFailed(!guard(id,i));replay(n=>n+1)}}}>
+            <span className="inline-block w-3 h-3 rounded-full mr-1" style={{background:hex}}/>{name}</button>)}
+        </div>}
+        {failed&&<p role="alert">配色未儲存，請重新整理。</p>}
         <div className="flex justify-center gap-2">
           <button className="bg-white/10 hover:bg-white/20 rounded-xl px-4 py-2 cursor-pointer" onClick={()=>{zoom(!detail);replay(n=>n+1)}}>{detail?'看全身':'放大細節'}</button>
           <button className="motion-reduce:hidden bg-cyan-200 text-slate-950 rounded-xl px-4 py-2 font-bold cursor-pointer" onClick={()=>replay(n=>n+1)}>重播啟動</button>
@@ -84,8 +94,8 @@ export function Guardians(){
   return <section className="p-4 rounded-2xl bg-gradient-to-br from-[#272343] to-[#081024] border border-amber-200/25 space-y-3">
     <h3 className="text-xl font-black text-amber-200">守護神殿</h3>
     {inspect!=null&&<Showcase id={inspect} close={()=>open(undefined)}/>}
-    <p className="text-sm">每個帳號可免費自選一隻。其餘每隻需 {GUARDIAN_COST} 顆星和一張滿分資格，兌換後可加抽一次。連續 3 次完整測驗都得 100 分即可獲得一張資格。可收藏四隻，每次只有一隻站在角色身後。切換免費，試用時間會繼續計算。</p>
-    <p className="text-xs text-indigo-200">純自評與提前只結算部分題目的測驗不計。點圖可免費看動畫。每尊可試用同行 5 分鐘一次，離開頁面仍會計時。</p>
+    <p className="text-sm">每個帳號可免費自選一隻。其餘每隻需 {GUARDIAN_COST} 顆星和一張滿分資格，兌換後可加抽一次。連續 3 次完整測驗都得 100 分即可獲得一張資格。可收藏六隻，每次只有一隻站在角色身後。切換免費，試用時間會繼續計算。</p>
+    <p className="text-xs text-indigo-200">純自評與提前只結算部分題目的測驗不計。點圖可免費看動畫，沙薩比和獨角獸鋼彈還能換色。每尊可試用同行 5 分鐘一次，離開頁面仍會計時。</p>
     <p className="text-amber-100 font-bold">連續滿分 {g.streak} / 3　資格 {g.passes} 張　★ {balance(state)}</p>
     <p className="text-sm text-cyan-100" aria-live="polite">{current!=null?guardians[current]+' 正在守護你':free?'請先選一隻守護神，免星星、免資格。':'守護神休息中'}</p>
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">{ids.map(i=>{
@@ -96,7 +106,7 @@ export function Guardians(){
         <button className={'relative block w-full pb-3 overflow-hidden cursor-pointer '+bays[i]} onClick={()=>open(i)} aria-label={'查看'+guardians[i]+'啟動動畫'}>
           <img src="./guardian-altar.jpg" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover object-bottom opacity-65 pointer-events-none select-none"/>
           <span className="absolute inset-0 bay-tint pointer-events-none"/>
-          <span className="relative block aspect-[4/5] p-1"><GuardianArt id={i}/></span>
+          <span className="relative block aspect-[4/5] p-1"><GuardianArt id={i} paint={g.paint?.[i]}/></span>
           <span className="relative block font-mono tracking-widest text-[11px] text-slate-200">{models[i]}</span>
           <b className="relative block text-base sm:text-lg text-white">{guardians[i]}</b>
           <span className="relative text-cyan-200 text-xs">放大看啟動動畫</span>

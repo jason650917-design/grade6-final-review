@@ -2,10 +2,15 @@ import type {QuizAttempt,StudyState} from '../types/study';
 import {balance,guardianPaid,GUARDIAN_COST} from './rewards';
 
 // IDs 0 and 1 retain the original purchases, trial end times and bonus history.
-export const guardians=['鹿角金獅','月華九尾','黑甲牛角獅','碧霄龍麟'] as const;
-export type Guardian=0|1|2|3;
-export type GuardAction='claim'|'trial'|'buy'|'toggle';
+export const guardians=['鹿角金獅','月華九尾','黑甲牛角獅','碧霄龍麟','沙薩比','獨角獸鋼彈'] as const;
+export type Guardian=0|1|2|3|4|5;
+export const palettes=[
+  [['赤紅','#c62336'],['蒼藍','#3878fa'],['紫晶','#aa53ef'],['翡翠','#19c999'],['琥珀','#ffa21b'],['黑鋼','#454961']],
+  [['珍珠白','#fff'],['冰藍','#95d8ff'],['櫻粉','#ffb7d4'],['薰衣草','#cfafff'],['薄荷','#99ffcf'],['香檳金','#ffe1a9']]
+] as const;
+export type GuardAction='claim'|'trial'|'buy'|'toggle'|number;
 export type GuardData={
+  paint?:Partial<Record<Guardian,number>>;
   costs?:Partial<Record<Guardian,number>>;
   formation?:Guardian[];
   resting?:boolean;
@@ -14,7 +19,7 @@ export type GuardData={
   owned:Partial<Record<Guardian,number>>;
   hidden:Partial<Record<Guardian,boolean>>;
 };
-export const ids:Guardian[]=[0,1,2,3];
+export const ids:Guardian[]=[0,1,2,3,4,5];
 export function guards(s:StudyState):GuardData{
   return s.guardians??{streak:0,passes:0,trial:{},owned:{},hidden:{}};
 }
@@ -29,7 +34,12 @@ export const freeChoice=(g:GuardData)=>!ids.some(id=>g.owned[id]&&g.costs?.[id]=
 export function changeGuard(s:StudyState,id:Guardian,action:GuardAction,now:number){
   const g=guards(s);
   if(!ids.includes(id))return s;
-  const formation=[...(g.formation??ids).filter(i=>i!==id),id];
+  if(typeof action==='number'){
+    if(!Number.isInteger(action)||!palettes[id-4]?.[action])return s;
+    return {...s,guardians:{...g,paint:{...g.paint,[id]:action}}};
+  }
+  const formation=[...ids.filter(i=>!g.formation?.includes(i)),...(g.formation??[])].filter(i=>i!==id);
+  formation.push(id);
   const summon={...g,resting:false,formation,hidden:{...g.hidden,[id]:false}};
   if(action==='toggle'&&(g.owned[id]||(g.trial[id]??0)>now)){
     return {...s,guardians:visibleGuards(g,now).includes(id)?{...g,resting:true}:summon};

@@ -1,10 +1,11 @@
 import {useEffect,useId,useState} from 'react';
+import {Mecha} from './Mecha';
 import {guardians,type Guardian} from '../utils/guardians';
 import './guardian-art.css';
 
-export const models=['日曜','月華','赤焰','碧霄'];
-export const traits=['鹿角匯光 · 日輪展開','九尾流光 · 月印甦醒','雙角燃起 · 赤焰獅吼','龍鱗蓄光 · 碧玉環繞'];
-export const bays=['bay sun','bay moon','bay ember','bay jade'];
+export const models=['日曜','月華','赤焰','碧霄','MSN-04','RX-0'];
+export const traits=['鹿角匯光 · 日輪展開','九尾流光 · 月印甦醒','雙角燃起 · 赤焰獅吼','龍鱗蓄光 · 碧玉環繞','三重光環 · 全身共鳴','感應框架發光 · 盾牌充能'];
+export const bays=['bay sun','bay moon','bay ember','bay jade','bay ember','bay ice'];
 const files=['sunlion','moonfox','blacklion','qilin'];
 const tones=['#ffaf30','#cb82ff','#ff3b2f','#23ffcb'];
 // Landmarks measured on each transparent 1122 × 1402 cinema-grade 3D render.
@@ -82,7 +83,11 @@ function Power({id,tint}:{id:Guardian;tint:string}){
   </g>
 }
 
-export function GuardianArt({id,play=false,detail=false,team=false}:{id:Guardian;play?:boolean;detail?:boolean;team?:boolean}){
+type ArtProps={id:Guardian;play?:boolean;detail?:boolean;team?:boolean;paint?:number};
+export function GuardianArt(props:ArtProps){
+  return props.id>=4?<Mecha {...props} id={props.id===4?0:1}/>:<Spirit {...props}/>;
+}
+function Spirit({id,play=false,detail=false,team=false}:{id:Guardian;play?:boolean;detail?:boolean;team?:boolean}){
   const k='guardian'+useId().replace(/\W/g,'');
   const [ready,setReady]=useState(false);
   const url='./assets/'+files[id]+'.webp';

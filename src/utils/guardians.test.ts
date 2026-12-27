@@ -80,3 +80,17 @@ it('switches freely between all four and persists one selection or rest after re
  expect(visibleGuards(guards(s),223)).toEqual([]);
  expect(visibleGuards(guards(changeGuard(s,0,'toggle',224)),225)).toEqual([0]);
 });
+it('can add a mecha to a legacy four-guardian order without another free pick',()=>{
+ const s={...start,guardians:{streak:0,passes:1,owned:{0:15},trial:{},hidden:{},formation:[0,1,2,3] as (0|1|2|3)[]}};
+ const first=changeGuard(s,4,'claim',79);
+ expect(visibleGuards(guards(first),80)).toEqual([4]);
+ expect(changeGuard(first,5,'claim',81)).toBe(first);
+ const second=changeGuard(first,5,'buy',82);
+ const painted=changeGuard(changeGuard(second,4,1,84),5,4,85);
+ expect(guards(painted).paint).toEqual({4:1,5:4});
+ expect(visibleGuards(guards(painted),86)).toEqual([5]);
+ expect(balance(painted)).toBe(200);
+ expect(extraSpins(painted)).toBe(2);
+ expect(changeGuard(painted,5,6,87)).toBe(painted);
+ expect(changeGuard(painted,0,1,88)).toBe(painted);
+});
