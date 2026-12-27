@@ -23,7 +23,6 @@ const xOffsets: Record<string, readonly [number, number, number, number]> = {
 export function HeroArt({hero,outfit}:{hero:Hero;outfit:Outfit}) {
   const uid=useId().replace(/[^a-zA-Z0-9]/g,'');
   const shadow=uid+'ground';
-  const clip=uid+'clip';
   const f=frameFor(hero,outfit);
   const i=heroIds.indexOf(hero);
   const isBase=f.file==='adventurers';
@@ -40,18 +39,13 @@ export function HeroArt({hero,outfit}:{hero:Hero;outfit:Outfit}) {
         <stop offset=".55" stopColor="#03061d" stopOpacity=".46"/>
         <stop offset="1" stopColor="#03061d" stopOpacity="0"/>
       </radialGradient>
-      <clipPath id={clip}>
-        <rect x={sx} y={sy} width={width} height={height}/>
-      </clipPath>
     </defs>
     <ellipse cx="500" cy="968" rx={isBase?255:375} ry={isBase?44:52} fill={'url(#'+shadow+')'}/>
-    <g style={{filter:'drop-shadow(0 8px 16px rgba(3,6,29,0.55))'}}>
-      <g clipPath={'url(#'+clip+')'}>
-        <svg x={sx} y={sy} width={width} height={height}
-          viewBox={[f.x,f.y,f.width,f.height].join(' ')} overflow="hidden">
-          <image href={'./'+f.file+'.webp'} width={f.w} height={f.h}/>
-        </svg>
-      </g>
+    <g className="hero-idle">
+      <svg x={sx} y={sy} width={width} height={height}
+        viewBox={[f.x,f.y,f.width,f.height].join(' ')} overflow="hidden">
+        <image href={'./'+f.file+'.png'} width={f.w} height={f.h}/>
+      </svg>
     </g>
   </svg>;
 }

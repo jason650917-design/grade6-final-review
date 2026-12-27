@@ -188,7 +188,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           </div>
 
           {/* Daily Goal Ring */}
-          <div className="flex items-center gap-5 bg-white/10 border border-white/15 rounded-2xl p-4 sm:p-5 backdrop-blur-sm self-start lg:self-center">
+          <div className="shrink-0 flex items-center gap-5 bg-white/10 border border-white/15 rounded-2xl p-4 sm:p-5 backdrop-blur-sm self-start lg:self-center">
             <div className="relative w-20 h-20 shrink-0">
               <svg className="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
                 <circle

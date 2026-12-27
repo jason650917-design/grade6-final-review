@@ -34,7 +34,7 @@ export function ProtectedTeam({children}:{children:ReactNode}){
       <GuardianArt id={id} play team/>
     </svg>
     <ellipse cx="380" cy="672" rx="230" ry="44" fill={'url(#'+key+'hero)'}/>
-    <svg x="105" y="276" width="550" height="474" style={{filter:'drop-shadow(0 10px 14px rgba(3,6,24,0.85))'}}>
+    <svg x="105" y="276" width="550" height="474">
       {children}
     </svg>
   </svg>;
@@ -52,7 +52,7 @@ function Showcase({id,close}:{id:Guardian;close:()=>void}){
         <button className="text-sm px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 cursor-pointer" onClick={close}>關閉</button>
       </div>
       <div className={'relative flex-1 min-h-0 overflow-hidden '+bays[id]}>
-        <img src="./guardian-altar.webp" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover object-bottom opacity-60 pointer-events-none select-none"/>
+        <img src="./guardian-altar.jpg" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover object-bottom opacity-60 pointer-events-none select-none"/>
         <div className="absolute inset-0 bay-tint pointer-events-none"/>
         <div className="absolute inset-0"><GuardianArt key={take} id={id} play detail={detail}/></div>
       </div>
@@ -94,7 +94,7 @@ export function Guardians(){
       return <div key={i} className={'relative rounded-2xl overflow-hidden bg-slate-950/75 text-center pb-3 flex flex-col border transition-all '+(shown?'border-amber-300/80 ring-2 ring-amber-300/60 shadow-lg shadow-amber-500/15':'border-white/10 hover:border-white/25')}>
         {shown&&<span className="pointer-events-none absolute top-2 left-2 z-10 rounded-full bg-amber-300 text-slate-950 px-2.5 py-0.5 text-[11px] font-black shadow">守護中</span>}
         <button className={'relative block w-full pb-3 overflow-hidden cursor-pointer '+bays[i]} onClick={()=>open(i)} aria-label={'查看'+guardians[i]+'啟動動畫'}>
-          <img src="./guardian-altar.webp" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover object-bottom opacity-65 pointer-events-none select-none"/>
+          <img src="./guardian-altar.jpg" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover object-bottom opacity-65 pointer-events-none select-none"/>
           <span className="absolute inset-0 bay-tint pointer-events-none"/>
           <span className="relative block aspect-[4/5] p-1"><GuardianArt id={i}/></span>
           <span className="relative block font-mono tracking-widest text-[11px] text-slate-200">{models[i]}</span>

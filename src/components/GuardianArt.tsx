@@ -7,21 +7,21 @@ export const traits=['鹿角匯光 · 日輪展開','九尾流光 · 月印甦�
 export const bays=['bay sun','bay moon','bay ember','bay jade'];
 const files=['sunlion','moonfox','blacklion','qilin'];
 const tones=['#ffaf30','#cb82ff','#ff2a19','#23ffcb'];
-// Landmarks on each transparent 1122 × 1402 render, in image coordinates.
+// Landmarks on each transparent 1122 × 1402 Nano Banana 3 render, in image coordinates.
 const marks=[
-  [514,256,631,256,586,678],[529,371,606,371,649,638],
-  [507,245,657,245,584,685],[545,266,655,266,718,645]
+  [462,426,558,426,495,816],[498,498,612,498,555,805],
+  [454,364,574,364,452,822],[352,378,444,378,336,826]
 ];
 const trails=[
-  ['M423 213Q335 161 272 180T118 133M258 175Q166 122 162 48M315 177Q224 124 322 9',
-   'M725 208Q769 158 887 181T1016 111M888 176Q949 120 940 45M820 169Q894 109 830 5'],
-  ['M563 289A47 47 0 0 1 554 239A37 37 0 1 0 582 239A47 47 0 0 1 563 289'],
-  ['M391 180Q225 222 316 93Q431 54 398 10','M735 181Q895 202 802 84Q680 24 712 8',
-   'M343 463L389 597 583 878 760 673 817 476'],
-  ['M574 278Q422 210 355 149T135 207Q235 199 270 236','M624 263Q702 164 799 155T990 211Q951 171 907 181',
-   'M719 637Q658 687 707 749L616 863 581 809']
+  ['M395 315Q260 260 165 165T172 42M305 215Q240 135 222 45M352 230Q340 155 352 92',
+   'M625 315Q760 260 845 165T832 85M710 215Q745 130 758 52M668 230Q660 175 665 128'],
+  ['M555 415A44 44 0 0 1 540 365A34 34 0 1 0 570 365A44 44 0 0 1 555 415'],
+  ['M365 222Q205 210 172 52','M642 220Q805 210 828 58',
+   'M340 752L452 822 572 752'],
+  ['M332 232Q260 155 224 52','M475 232Q535 165 572 72',
+   'M336 826Q495 815 620 775T835 675']
 ];
-const tails=[[540,54],[325,65],[793,82],[154,197],[977,197],[70,391],[1059,392],[67,718],[1053,722]];
+const tails=[[556,108],[318,178],[808,178],[78,378],[1045,355],[42,608],[1072,578],[92,945],[1032,912]];
 const after=(seconds:number)=>({animationDelay:seconds+'s'});
 
 function Power({id,tint}:{id:Guardian;tint:string}){
@@ -40,7 +40,7 @@ function Power({id,tint}:{id:Guardian;tint:string}){
         <circle r="77" fill={tint}/><path d="M0 -50L6 -6L37 0L6 6L0 50L-6 6L-37 0L-6 -6Z" fill="white"/>
       </g>
     </g>)}
-    <g transform={id===2?'translate(590 361)':id===3?'translate(591 722) scale(1 .48)':'translate('+x+' '+y+')'} fill="none" stroke="currentColor">
+    <g transform={id===2?'translate(514 410)':id===3?'translate(530 1000) scale(1 .48)':'translate('+x+' '+y+')'} fill="none" stroke="currentColor">
       {[0,1,2].map(n=><g key={n} className="spirit-wave" opacity="0" style={after(1.27+n*.58)}>
         <circle r={id===3?582:427} strokeWidth={id===2?10:5} strokeDasharray={['2 9','86 11','620 5','80 9 5 9'][id]}/>
         <circle r={id===3?565:411} strokeWidth="2" opacity=".7"/>

@@ -19,7 +19,7 @@ function Stage({hero,outfit}:{hero:Hero;outfit:Outfit}) {
   const series=collection(outfit.look??'');
   const h=series ? {color:series.color,sky:{forest:'#246059',dawn:'#8f4541',glacier:'#3068a2'}[series.id]} : heroes[hero];
   return <div className="relative h-full w-full overflow-hidden rounded-2xl border border-white/15 bg-[#090e26] shadow-2xl">
-    <img src="./stage-sanctum.webp" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover object-center opacity-85 pointer-events-none select-none"/>
+    <img src="./stage-sanctum.jpg" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover object-center opacity-85 pointer-events-none select-none"/>
     <div className="absolute inset-0 pointer-events-none" style={{background:'radial-gradient(ellipse at 50% 56%, '+h.sky+'66 0%, rgba(13,18,50,0.45) 56%, rgba(6,9,26,0.88) 95%), linear-gradient(to top, rgba(6,9,26,0.82) 0%, transparent 28%)'}}/>
     <div className="relative w-full h-full p-2"><ProtectedTeam key={[take,hero,outfit.look,team?.mount,team?.spirit,team?.pet].join('/')}><Team hero={hero} outfit={outfit} party={team}/></ProtectedTeam></div>
     {(state.guardians||team?.mount!=null||team?.spirit!=null)&&<button type="button" onClick={()=>replay(n=>n+1)} className="absolute top-3 right-14 z-10 bg-slate-950/65 backdrop-blur-md border border-white/15 hover:bg-slate-900/80 rounded-full text-xs font-bold px-3 py-2 text-amber-100 cursor-pointer motion-reduce:hidden">↻ 重播動畫</button>}
@@ -37,9 +37,9 @@ function Picker({hero,onPick}:{hero:Hero;onPick:(id:Hero)=>void}) {
   return <div className="grid grid-cols-4 gap-2">
     {heroIds.map(id=><button type="button" key={id} aria-pressed={id===hero} onClick={()=>onPick(id)}
       className={'flex flex-col items-center gap-1 rounded-xl border-2 p-1.5 font-bold text-xs sm:text-sm cursor-pointer transition-all '+(id===hero?'border-amber-300 bg-indigo-900/90 text-amber-200 shadow-md shadow-amber-400/20':'border-white/10 bg-white/5 hover:bg-white/15 hover:border-white/25')}>
-      <span className="w-12 h-12 sm:w-14 sm:h-14 rounded-lg bg-gradient-to-b from-indigo-950/90 to-slate-900/90 border border-white/10 overflow-hidden flex items-center justify-center">
-        <svg viewBox={headViews[id]} className="w-full h-full" aria-hidden="true">
-          <image href="./adventurers.webp" width="1536" height="1024"/>
+      <span className="block w-12 h-12 sm:w-14 sm:h-14 rounded-lg bg-gradient-to-b from-indigo-950/90 to-slate-900/90 border border-white/10 overflow-hidden">
+        <svg viewBox={headViews[id]} className="block w-full h-full" aria-hidden="true">
+          <image href="./adventurers.png" width="1536" height="1024"/>
         </svg>
       </span>
       {heroes[id].name}
