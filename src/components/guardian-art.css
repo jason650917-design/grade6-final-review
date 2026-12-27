@@ -1,9 +1,10 @@
 .suit-dialog{width:min(98vw,900px);height:96dvh;max-width:none;max-height:none;border:1px solid #4b6583;padding:0}
-.bay{background:radial-gradient(ellipse at 50% 45%,var(--bay-light),transparent 69%),linear-gradient(#080e21,#162340 70%,#070b1a)}
-.sun{--bay-light:#936027}
-.moon{--bay-light:#70598d}
-.ember{--bay-light:#853447}
-.jade{--bay-light:#14635c}
+.bay{background:linear-gradient(#060b1c,#101930 70%,#050814)}
+.bay-tint{background:radial-gradient(ellipse at 50% 42%,var(--bay-light),transparent 68%),linear-gradient(to top,rgba(5,8,20,0.92) 0%,transparent 36%)}
+.sun{--bay-light:rgba(195,130,44,0.42)}
+.moon{--bay-light:rgba(148,108,204,0.42)}
+.ember{--bay-light:rgba(182,56,74,0.44)}
+.jade{--bay-light:rgba(28,158,142,0.42)}
 @media(max-height:520px) and (orientation:landscape){
   .suit-dialog>div{display:grid;grid-template-columns:1fr 48%;grid-template-rows:auto 1fr}
   .suit-dialog>div>div:nth-child(2){grid-column:1;grid-row:1/3}

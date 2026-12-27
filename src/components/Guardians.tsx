@@ -23,18 +23,18 @@ export function ProtectedTeam({children}:{children:ReactNode}){
   const key='platform'+useId().replace(/\W/g,'');
   const [id]=visibleGuards(guards(state),now);
   if(id==null)return <>{children}</>;
-  return <svg width="100%" height="100%" viewBox="0 0 720 714">
+  return <svg width="100%" height="100%" viewBox="0 0 760 760">
     <defs>
-      <radialGradient id={key}><stop stopColor="#5471b3"/><stop offset=".65" stopColor="#24334d"/><stop offset="1" stopColor="#060b21" stopOpacity="0"/></radialGradient>
-      <radialGradient id={key+'light'}><stop stopColor="#ffe8bc" stopOpacity=".74"/><stop offset="1" stopColor="#86eaff" stopOpacity="0"/></radialGradient>
+      <radialGradient id={key}><stop stopColor="#435c9c" stopOpacity=".42"/><stop offset=".65" stopColor="#1e2948" stopOpacity=".24"/><stop offset="1" stopColor="#060b21" stopOpacity="0"/></radialGradient>
+      <radialGradient id={key+'hero'}><stop stopColor="#03071d" stopOpacity=".72"/><stop offset=".6" stopColor="#03071d" stopOpacity=".35"/><stop offset="1" stopColor="#03071d" stopOpacity="0"/></radialGradient>
     </defs>
-    <ellipse cx="360" cy="575" rx="384" ry="130" fill={'url(#'+key+')'}/>
-    {[332,319,265].map((r,n)=><ellipse key={r} cx="360" cy="566" rx={r} ry={r*.305} fill="none" stroke="#ffe6b1" opacity=".48" strokeWidth={n===1?4:1.5} strokeDasharray={n===1?'2 10':undefined}/>)}
-    <svg key={id} x={[87,87,77,69][id]} y="0" width="546" height="651" overflow="visible">
+    <ellipse cx="380" cy="642" rx="345" ry="96" fill={'url(#'+key+')'}/>
+    {[318,302,250].map((r,n)=><ellipse key={r} cx="380" cy="642" rx={r} ry={r*.25} fill="none" stroke="#fde6b1" opacity=".34" strokeWidth={n===1?3.2:1.4} strokeDasharray={n===1?'2 10':undefined}/>)}
+    <svg key={id} x={[115,115,108,102][id]} y="-12" width="530" height="632" overflow="visible">
       <GuardianArt id={id} play team/>
     </svg>
-    <ellipse cx="360" cy="485" rx="221" ry="208" fill={'url(#'+key+'light)'}/>
-    <svg x="139" y="280" width="442" height="407" style={{filter:'drop-shadow(0 5px 7px #050925)'}}>
+    <ellipse cx="380" cy="672" rx="230" ry="44" fill={'url(#'+key+'hero)'}/>
+    <svg x="105" y="276" width="550" height="474" style={{filter:'drop-shadow(0 10px 14px rgba(3,6,24,0.85))'}}>
       {children}
     </svg>
   </svg>;
@@ -46,19 +46,21 @@ function Showcase({id,close}:{id:Guardian;close:()=>void}){
   return <dialog aria-label={guardians[id]+'守護神展示'} ref={el=>{if(el&&!el.open)el.showModal()}} onCancel={close}
     className="suit-dialog m-auto bg-slate-950 rounded-2xl text-white backdrop:bg-black/90">
     <div className="flex flex-col h-full">
-      <div className="flex justify-between items-center gap-2 px-4 pt-3">
+      <div className="flex justify-between items-center gap-2 px-4 pt-3 pb-2">
         <div><span className="font-mono text-xs tracking-widest text-cyan-200">{models[id]}</span>
           <h3 className="font-black text-xl">{guardians[id]}</h3></div>
-        <button className="text-sm px-4 py-2 rounded-full bg-white/15" onClick={close}>關閉</button>
+        <button className="text-sm px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 cursor-pointer" onClick={close}>關閉</button>
       </div>
-      <div className={'relative flex-1 min-h-0 '+bays[id]}>
+      <div className={'relative flex-1 min-h-0 overflow-hidden '+bays[id]}>
+        <img src="./guardian-altar.webp" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover object-bottom opacity-60 pointer-events-none select-none"/>
+        <div className="absolute inset-0 bay-tint pointer-events-none"/>
         <div className="absolute inset-0"><GuardianArt key={take} id={id} play detail={detail}/></div>
       </div>
       <div className="text-center p-3 bg-slate-950">
         <p className="text-slate-300 text-sm mb-3">{traits[id]}</p>
         <div className="flex justify-center gap-2">
-          <button className="bg-white/10 rounded-xl px-4 py-2" onClick={()=>{zoom(!detail);replay(n=>n+1)}}>{detail?'看全身':'放大細節'}</button>
-          <button className="motion-reduce:hidden bg-cyan-200 text-slate-950 rounded-xl px-4 py-2 font-bold" onClick={()=>replay(n=>n+1)}>重播啟動</button>
+          <button className="bg-white/10 hover:bg-white/20 rounded-xl px-4 py-2 cursor-pointer" onClick={()=>{zoom(!detail);replay(n=>n+1)}}>{detail?'看全身':'放大細節'}</button>
+          <button className="motion-reduce:hidden bg-cyan-200 text-slate-950 rounded-xl px-4 py-2 font-bold cursor-pointer" onClick={()=>replay(n=>n+1)}>重播啟動</button>
         </div>
       </div>
     </div>
@@ -78,29 +80,32 @@ export function Guardians(){
     fail(false);
     if(action!=='toggle'||!visibleGuards(g,now).includes(i))document.querySelector('[aria-label="放大欣賞"]')?.scrollIntoView?.({block:'center'});
   }
-  const button='rounded-lg px-3 py-2 text-sm font-bold bg-amber-200 text-slate-950 disabled:opacity-50';
-  return <section className="p-4 rounded-2xl bg-gradient-to-br from-[#302949] to-[#091327] border border-amber-200/30 space-y-3">
+  const button='rounded-lg px-3 py-2 text-xs sm:text-sm font-bold bg-amber-200 text-slate-950 disabled:opacity-50 cursor-pointer hover:bg-amber-100';
+  return <section className="p-4 rounded-2xl bg-gradient-to-br from-[#272343] to-[#081024] border border-amber-200/25 space-y-3">
     <h3 className="text-xl font-black text-amber-200">守護神殿</h3>
     {inspect!=null&&<Showcase id={inspect} close={()=>open(undefined)}/>}
     <p className="text-sm">每個帳號可免費自選一隻。其餘每隻需 {GUARDIAN_COST} 顆星和一張滿分資格，兌換後可加抽一次。連續 3 次完整測驗都得 100 分即可獲得一張資格。可收藏四隻，每次只有一隻站在角色身後。切換免費，試用時間會繼續計算。</p>
     <p className="text-xs text-indigo-200">純自評與提前只結算部分題目的測驗不計。點圖可免費看動畫。每尊可試用同行 5 分鐘一次，離開頁面仍會計時。</p>
     <p className="text-amber-100 font-bold">連續滿分 {g.streak} / 3　資格 {g.passes} 張　★ {balance(state)}</p>
     <p className="text-sm text-cyan-100" aria-live="polite">{current!=null?guardians[current]+' 正在守護你':free?'請先選一隻守護神，免星星、免資格。':'守護神休息中'}</p>
-    <div className="grid grid-cols-2 gap-3">{ids.map(i=>{
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">{ids.map(i=>{
       const shown=current===i;
       const seconds=Math.max(0,Math.ceil(((g.trial[i]??0)-now)/1000));
-      return <div key={i} className="rounded-xl overflow-hidden bg-white/5 text-center pb-3">
-        <button className={'block w-full pb-3 '+bays[i]} onClick={()=>open(i)} aria-label={'查看'+guardians[i]+'啟動動畫'}>
-          <span className="block aspect-[5/6]"><GuardianArt id={i}/></span>
-          <span className="block font-mono tracking-widest text-xs text-slate-300">{models[i]}</span>
-          <b className="block text-lg">{guardians[i]}</b>
-          <span className="text-cyan-200 text-sm">放大看啟動動畫</span>
+      return <div key={i} className={'relative rounded-2xl overflow-hidden bg-slate-950/75 text-center pb-3 flex flex-col border transition-all '+(shown?'border-amber-300/80 ring-2 ring-amber-300/60 shadow-lg shadow-amber-500/15':'border-white/10 hover:border-white/25')}>
+        {shown&&<span className="pointer-events-none absolute top-2 left-2 z-10 rounded-full bg-amber-300 text-slate-950 px-2.5 py-0.5 text-[11px] font-black shadow">守護中</span>}
+        <button className={'relative block w-full pb-3 overflow-hidden cursor-pointer '+bays[i]} onClick={()=>open(i)} aria-label={'查看'+guardians[i]+'啟動動畫'}>
+          <img src="./guardian-altar.webp" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover object-bottom opacity-65 pointer-events-none select-none"/>
+          <span className="absolute inset-0 bay-tint pointer-events-none"/>
+          <span className="relative block aspect-[4/5] p-1"><GuardianArt id={i}/></span>
+          <span className="relative block font-mono tracking-widest text-[11px] text-slate-200">{models[i]}</span>
+          <b className="relative block text-base sm:text-lg text-white">{guardians[i]}</b>
+          <span className="relative text-cyan-200 text-xs">放大看啟動動畫</span>
         </button>
-        <div className="h-3"/>
-        <div className="flex gap-2 justify-center flex-wrap">{g.owned[i]?
+        <div className="flex-1"/>
+        <div className="flex gap-1.5 justify-center flex-wrap px-2 pt-2">{g.owned[i]?
           <button className={button} onClick={()=>act(i,'toggle')}>{shown?'守護中 · 休息':current!=null?'切換守護神':'召喚守護神'}</button>:<>
           {seconds>0&&<button className={button} onClick={()=>act(i,'toggle')}>{shown?'休息':'召喚守護神'}</button>}
-          <button className="rounded-lg px-2 text-sm py-2 border border-white/30" disabled={!!g.trial[i]} onClick={()=>act(i,'trial')}>
+          <button className="rounded-lg px-2 text-xs py-2 border border-white/30 hover:bg-white/10 cursor-pointer disabled:opacity-50" disabled={!!g.trial[i]} onClick={()=>act(i,'trial')}>
             {seconds?'試用 '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0'):g.trial[i]?'已試用':'試用 5 分鐘'}</button>
           {free?<button className={button} onClick={()=>act(i,'claim')}>免費選這隻</button>:
           <button className={button} disabled={!g.passes||balance(state)<GUARDIAN_COST} onClick={()=>act(i,'buy')}>★ {GUARDIAN_COST} 兌換</button>}</>}</div>

@@ -156,8 +156,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               你正從 LINE 開啟。如果平常使用桌面捷徑，請回到桌面捷徑查看進度。這裡顯示 0 不代表原紀錄消失。
             </p>}
             {!cloud&&<LocalTransfer/>}
-            <button data-cloud-home onClick={onGallery} className="flex gap-3 items-center rounded-2xl bg-white/10 hover:bg-white/20 pr-5 text-left">
-              <span className="block w-24 h-24"><HeroArt hero={activeHero(state)} outfit={getOutfit(state,activeHero(state))}/></span>
+            <button data-cloud-home onClick={onGallery} className="flex gap-3 items-center rounded-2xl bg-white/10 hover:bg-white/20 p-1.5 pr-5 text-left transition-colors cursor-pointer">
+              <span className="block w-24 h-24 rounded-xl bg-gradient-to-b from-indigo-950/85 to-slate-900/95 border border-white/15 p-1 shrink-0"><HeroArt hero={activeHero(state)} outfit={getOutfit(state,activeHero(state))}/></span>
               <span className="font-bold text-amber-200">{heroes[activeHero(state)].title} · {heroes[activeHero(state)].name}<span className="block text-white text-sm">欣賞角色與換裝 →</span></span>
             </button>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">

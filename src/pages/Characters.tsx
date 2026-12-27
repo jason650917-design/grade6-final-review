@@ -18,27 +18,31 @@ function Stage({hero,outfit}:{hero:Hero;outfit:Outfit}) {
   const team=state.journey?.team;
   const series=collection(outfit.look??'');
   const h=series ? {color:series.color,sky:{forest:'#246059',dawn:'#8f4541',glacier:'#3068a2'}[series.id]} : heroes[hero];
-  return <div className="relative h-full w-full overflow-hidden rounded-2xl" style={{background:'radial-gradient(ellipse at 50% 65%, '+h.sky+' 0%, #232858 54%, #0d1232 90%)'}}>
-    <svg viewBox="0 0 400 420" className="absolute w-full h-full" aria-hidden="true">
-      <g stroke={h.color} opacity=".29" fill="none">
-        <circle cx="200" cy="190" r="152"/><circle cx="200" cy="190" r="142" strokeDasharray="1 8" strokeWidth="5"/>
-        <path d="M200 14L238 152 376 190 238 228 200 366 162 228 24 190 162 152Z"/>
-      </g>
-      {Array.from({length:48},(_,i)=><circle key={i} cx={(i*137)%400} cy={(i*i*47)%389} r={i%4===0?1.7:.8} fill="white" opacity={.25+i%5*.14}/>)}
-      <path d="M0 285L54 330 98 300 158 359 250 330 320 278 355 308 400 263V420H0Z" fill="#0b1235" opacity=".5"/>
-    </svg>
+  return <div className="relative h-full w-full overflow-hidden rounded-2xl border border-white/15 bg-[#090e26] shadow-2xl">
+    <img src="./stage-sanctum.webp" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover object-center opacity-85 pointer-events-none select-none"/>
+    <div className="absolute inset-0 pointer-events-none" style={{background:'radial-gradient(ellipse at 50% 56%, '+h.sky+'66 0%, rgba(13,18,50,0.45) 56%, rgba(6,9,26,0.88) 95%), linear-gradient(to top, rgba(6,9,26,0.82) 0%, transparent 28%)'}}/>
     <div className="relative w-full h-full p-2"><ProtectedTeam key={[take,hero,outfit.look,team?.mount,team?.spirit,team?.pet].join('/')}><Team hero={hero} outfit={outfit} party={team}/></ProtectedTeam></div>
-    {(state.guardians||team?.mount!=null||team?.spirit!=null)&&<button onClick={()=>replay(n=>n+1)} className="absolute left-2 top-2 bg-black/50 rounded-full text-xs px-3 py-2 motion-reduce:hidden">↻ 重播動畫</button>}
+    {(state.guardians||team?.mount!=null||team?.spirit!=null)&&<button type="button" onClick={()=>replay(n=>n+1)} className="absolute top-3 right-14 z-10 bg-slate-950/65 backdrop-blur-md border border-white/15 hover:bg-slate-900/80 rounded-full text-xs font-bold px-3 py-2 text-amber-100 cursor-pointer motion-reduce:hidden">↻ 重播動畫</button>}
   </div>;
 }
+
+const headViews: Record<Hero, string> = {
+  warrior: '30 28 324 324',
+  ninja: '414 14 324 324',
+  wizard: '798 76 324 324',
+  rogue: '1194 26 324 324',
+};
 
 function Picker({hero,onPick}:{hero:Hero;onPick:(id:Hero)=>void}) {
   return <div className="grid grid-cols-4 gap-2">
     {heroIds.map(id=><button type="button" key={id} aria-pressed={id===hero} onClick={()=>onPick(id)}
-      className={'flex flex-col items-center rounded-xl border-2 py-2 font-bold text-xs sm:text-sm '+(id===hero?'border-amber-300 bg-indigo-800 text-amber-200':'border-transparent bg-white/10 hover:bg-white/20')}>
-      <svg viewBox={(heroIds.indexOf(id)*384)+' 0 384 358'} className="w-12 h-11 sm:w-16 sm:h-14 overflow-hidden" aria-hidden="true">
-        <image href="./adventurers.png" width="1536" height="1024"/>
-      </svg>{heroes[id].name}
+      className={'flex flex-col items-center gap-1 rounded-xl border-2 p-1.5 font-bold text-xs sm:text-sm cursor-pointer transition-all '+(id===hero?'border-amber-300 bg-indigo-900/90 text-amber-200 shadow-md shadow-amber-400/20':'border-white/10 bg-white/5 hover:bg-white/15 hover:border-white/25')}>
+      <span className="w-12 h-12 sm:w-14 sm:h-14 rounded-lg bg-gradient-to-b from-indigo-950/90 to-slate-900/90 border border-white/10 overflow-hidden flex items-center justify-center">
+        <svg viewBox={headViews[id]} className="w-full h-full" aria-hidden="true">
+          <image href="./adventurers.webp" width="1536" height="1024"/>
+        </svg>
+      </span>
+      {heroes[id].name}
     </button>)}
   </div>;
 }
@@ -57,15 +61,15 @@ export function Gallery({onShop}:{onShop:()=>void}) {
       <span className="text-sm">{state.studentName}　Lv.{getLevelInfo(state.xp).level}　★ {balance(state)}</span>
     </div>
     <div className="grid lg:grid-cols-2 gap-5">
-      <div className="relative h-[min(53vh,500px)] lg:h-auto lg:min-h-[500px]">
+      <div className="relative h-[min(56vh,540px)] lg:h-[540px]">
         <Stage hero={hero} outfit={outfit}/>
-        <button aria-label="放大欣賞" className="absolute right-2 top-2 rounded-xl p-2 bg-black/30" onClick={()=>expand(true)}><Expand/></button>
-        {[-1,1].map(n=><button key={n} className={'absolute bottom-1 p-1 bg-black/30 rounded-full '+(n<0?'left-1':'right-1')} aria-label={n<0?'上一位':'下一位'} onClick={()=>move(n)}>{n<0?<ChevronLeft/>:<ChevronRight/>}</button>)}
+        <button type="button" aria-label="放大欣賞" className="absolute right-3 top-3 z-10 rounded-full p-2 bg-slate-950/60 backdrop-blur-md border border-white/15 hover:bg-white/20 cursor-pointer" onClick={()=>expand(true)}><Expand size={18}/></button>
+        {[-1,1].map(n=><button type="button" key={n} className={'absolute bottom-3 z-10 p-2 bg-slate-950/60 backdrop-blur-md border border-white/15 hover:bg-white/20 rounded-full cursor-pointer '+(n<0?'left-3':'right-3')} aria-label={n<0?'上一位':'下一位'} onClick={()=>move(n)}>{n<0?<ChevronLeft size={18}/>:<ChevronRight size={18}/>}</button>)}
       </div>
       <div className="space-y-4 self-center">
         <Picker hero={hero} onPick={pick}/>
         <h3 className="text-xl font-bold" style={{color:h.color}}>{h.title} · {h.name}</h3>
-        <div className="rounded-2xl bg-white/10 p-4 space-y-2">
+        <div className="rounded-2xl bg-white/10 border border-white/10 p-4 space-y-2">
           <p className="text-xs text-indigo-200">目前造型</p>
           <b className="text-xl" style={{color:series?.color}}>{series?.name ?? '初始造型'}</b>
           <p className="text-sm text-indigo-100">{series?.details[heroIds.indexOf(hero)] ?? '穿上專屬套裝，看看不同的戰鬥姿勢。'}</p>
@@ -83,9 +87,9 @@ export function Gallery({onShop}:{onShop:()=>void}) {
     <Guardians/>
     <Companions/>
     {large && <dialog aria-label="角色大圖" ref={el=>{if(el&&!el.open)el.showModal()}} onCancel={()=>expand(false)}
-      className="m-auto w-[96vw] h-[94dvh] max-w-none max-h-none rounded-3xl bg-indigo-950 text-white backdrop:bg-black/85">
+      className="m-auto w-[96vw] h-[94dvh] max-w-none max-h-none p-0 rounded-3xl bg-indigo-950 text-white backdrop:bg-black/85 overflow-hidden">
       <Stage hero={hero} outfit={outfit}/>
-      <button className="absolute top-4 right-4 p-3 bg-black/50 rounded-full" aria-label="關閉大圖" onClick={()=>expand(false)}><X/></button>
+      <button type="button" className="absolute top-3 right-3 z-20 p-2.5 bg-slate-950/70 backdrop-blur-md border border-white/20 hover:bg-white/20 rounded-full cursor-pointer" aria-label="關閉大圖" onClick={()=>expand(false)}><X/></button>
     </dialog>}
   </section>;
 }
@@ -122,30 +126,30 @@ export function OutfitShop({onView}:{onView:()=>void}) {
     </div>
     <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-4">
       <div className="space-y-3">
-        <div className="relative h-[min(39vh,440px)] lg:h-[430px]">
+        <div className="relative h-[min(42vh,460px)] lg:h-[460px]">
           <Stage hero={hero} outfit={preview?{look:preview.id}:outfit}/>
-          <span className="absolute top-2 left-2 bg-black/40 rounded-lg px-2 py-1 text-xs font-bold">Lv.{level} {heroes[hero].name}</span>
-          <button aria-label="放大試穿" className="absolute right-2 top-2 rounded-xl p-2 bg-black/30" onClick={()=>expand(true)}><Expand size={18}/></button>
-          {preview&&!worn&&<span className="absolute bottom-2 right-2 rounded-lg text-sm bg-teal-200 text-teal-950 px-3 py-1 font-bold">試穿中</span>}
+          <span className="absolute top-3 left-3 z-10 bg-slate-950/65 backdrop-blur-md border border-white/15 rounded-full px-3 py-1.5 text-xs font-bold text-amber-100">Lv.{level} {heroes[hero].name}</span>
+          <button type="button" aria-label="放大試穿" className="absolute right-3 top-3 z-10 rounded-full p-2 bg-slate-950/60 backdrop-blur-md border border-white/15 hover:bg-white/20 cursor-pointer" onClick={()=>expand(true)}><Expand size={18}/></button>
+          {preview&&!worn&&<span className="absolute bottom-3 right-3 z-10 rounded-full text-xs bg-teal-300 text-teal-950 px-3 py-1 font-black shadow">試穿中</span>}
         </div>
         {large&&<dialog aria-label="試穿大圖" ref={el=>{if(el&&!el.open)el.showModal()}} onCancel={()=>expand(false)}
-          className="m-auto w-[96vw] h-[94dvh] max-w-none max-h-none rounded-3xl bg-indigo-950 text-white backdrop:bg-black/85">
+          className="m-auto w-[96vw] h-[94dvh] max-w-none max-h-none p-0 rounded-3xl bg-indigo-950 text-white backdrop:bg-black/85 overflow-hidden">
           <Stage hero={hero} outfit={preview?{look:preview.id}:outfit}/>
-          <button className="absolute top-4 right-4 p-3 bg-black/50 rounded-full" aria-label="關閉試穿大圖" onClick={()=>expand(false)}><X/></button>
+          <button type="button" className="absolute top-3 right-3 z-20 p-2.5 bg-slate-950/70 backdrop-blur-md border border-white/20 hover:bg-white/20 rounded-full cursor-pointer" aria-label="關閉試穿大圖" onClick={()=>expand(false)}><X/></button>
         </dialog>}
         <Picker hero={hero} onPick={id=>{if(hero!==id){notify('');fail(!selectHero(id))}}}/>
       </div>
       <div className="bg-[#fff9ee] text-slate-900 rounded-2xl p-3 sm:p-5 space-y-4">
         <div className="flex items-center gap-2 flex-wrap">
-          {[false,true].map(own=><button key={String(own)} aria-pressed={closet===own} onClick={()=>{reset();filterOwned(own)}} className={'font-black py-2 border-b-2 '+(closet===own?'border-indigo-700 text-indigo-800':'border-transparent text-slate-500')}>{own?'我的衣櫃':'裝備商店'}</button>)}
+          {[false,true].map(own=><button key={String(own)} aria-pressed={closet===own} onClick={()=>{reset();filterOwned(own)}} className={'font-black py-2 border-b-2 cursor-pointer '+(closet===own?'border-indigo-700 text-indigo-800':'border-transparent text-slate-500')}>{own?'我的衣櫃':'裝備商店'}</button>)}
           <b className="ml-auto text-amber-800">★ {stars}</b>
         </div>
         <p className="text-sm font-bold text-slate-700">一套收藏，四種職業造型</p>
         <div className="grid grid-cols-3 gap-2">
           {options.map(i=><button type="button" key={i.id} aria-pressed={preview?.id===i.id}
-            className={'rounded-xl p-1 border-2 text-xs sm:text-sm font-bold bg-white '+(preview?.id===i.id?'border-indigo-600 ring-2 ring-indigo-200':'border-amber-100')}
+            className={'rounded-xl p-1.5 border-2 text-xs sm:text-sm font-bold bg-white cursor-pointer transition-all '+(preview?.id===i.id?'border-indigo-600 ring-2 ring-indigo-200':'border-amber-100 hover:border-indigo-300')}
             onClick={()=>{reset();tryOn(i)}}>
-            <div className="aspect-square mb-2 rounded-lg bg-gradient-to-b from-indigo-900 to-slate-600"><HeroArt hero={hero} outfit={{look:i.id}}/></div>
+            <div className="aspect-square mb-2 p-1 rounded-lg bg-[radial-gradient(ellipse_at_50%_42%,rgba(99,102,241,0.45),#0f172a_85%)] shadow-inner"><HeroArt hero={hero} outfit={{look:i.id}}/></div>
             {i.name}
             <p className="text-[11px] sm:text-xs text-slate-500 mt-1">Lv.{i.level}</p>
             <p className={'rounded-md my-1 py-1 '+(owns(state,i)?'bg-teal-100 text-teal-900':'bg-amber-100 text-amber-900')}>{getOutfit(state,hero).look===i.id?'穿戴中':owns(state,i)?(i.cost?'已擁有':'免費'):'★ '+i.cost}</p>

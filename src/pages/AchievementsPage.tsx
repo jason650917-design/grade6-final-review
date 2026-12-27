@@ -34,7 +34,7 @@ export const AchievementsPage: React.FC<{onShop:()=>void;onView:()=>void}> = ({o
       </div>
 
       <section className="flex gap-3 items-center flex-wrap p-4 text-white rounded-3xl bg-gradient-to-r from-indigo-950 to-indigo-700">
-        <div className="w-24 h-28"><HeroArt hero={activeHero(state)} outfit={getOutfit(state,activeHero(state))}/></div>
+        <div className="w-24 h-28 rounded-xl bg-gradient-to-b from-indigo-950/85 to-slate-900/95 border border-white/15 p-1 shrink-0"><HeroArt hero={activeHero(state)} outfit={getOutfit(state,activeHero(state))}/></div>
         <div className="grow"><h3 className="font-black text-amber-200 text-xl">星光裝備店</h3>
           <p className="text-sm mt-1">{heroes[activeHero(state)].name} · 已收藏 {items.filter(i=>owns(state,i)).length} / {items.length} 套</p>
         </div>
