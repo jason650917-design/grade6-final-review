@@ -27,8 +27,8 @@ function Stage({hero,outfit}:{hero:Hero;outfit:Outfit}) {
       {Array.from({length:48},(_,i)=><circle key={i} cx={(i*137)%400} cy={(i*i*47)%389} r={i%4===0?1.7:.8} fill="white" opacity={.25+i%5*.14}/>)}
       <path d="M0 285L54 330 98 300 158 359 250 330 320 278 355 308 400 263V420H0Z" fill="#0b1235" opacity=".5"/>
     </svg>
-    <div className="relative w-full h-full p-2"><ProtectedTeam><Team key={[take,hero,outfit.look,team?.mount,team?.spirit,team?.pet].join('/')} hero={hero} outfit={outfit} party={team}/></ProtectedTeam></div>
-    {(team?.mount!=null||team?.spirit!=null)&&<button onClick={()=>replay(n=>n+1)} className="absolute left-2 top-2 bg-black/50 rounded-full text-xs px-3 py-2 motion-reduce:hidden">↻ 重播動畫</button>}
+    <div className="relative w-full h-full p-2"><ProtectedTeam key={[take,hero,outfit.look,team?.mount,team?.spirit,team?.pet].join('/')}><Team hero={hero} outfit={outfit} party={team}/></ProtectedTeam></div>
+    {(state.guardians||team?.mount!=null||team?.spirit!=null)&&<button onClick={()=>replay(n=>n+1)} className="absolute left-2 top-2 bg-black/50 rounded-full text-xs px-3 py-2 motion-reduce:hidden">↻ 重播動畫</button>}
   </div>;
 }
 
