@@ -11,16 +11,26 @@
   .suit-dialog>div>div:last-child{overflow:auto}
 }
 @media(prefers-reduced-motion:no-preference){
-  .spirit-charge{filter:brightness(1.34) saturate(1.25) drop-shadow(0 0 19px currentColor);animation:spirit-charge 5.4s both}
+  .spirit-charge{filter:brightness(1.28) saturate(1.2);animation:spirit-charge 5.4s both}
   .spirit-glow{animation:core-bloom 3.72s ease-in-out both}
   .spirit-glint{animation:spirit-glint 3.9s both}
-  .spirit-trace{stroke-dasharray:1;animation:spirit-track 3.72s both;filter:drop-shadow(0 0 8px currentColor)}
+  .spirit-trace{stroke-dasharray:1;animation:spirit-track 3.72s both}
   .spirit-wave{animation:wave-front 1.92s ease-out both}
-  .spirit-spark{animation:spark-rise 2.38s both}
-  @keyframes spirit-charge{0%,100%{opacity:0}24%,71%{opacity:.65}50%{opacity:.2}}
-  @keyframes core-bloom{0%,100%{opacity:0;transform:scale(.3)}21%,68%{opacity:.9;transform:scale(1.16)}45%{opacity:.66;transform:scale(.88)}}
-  @keyframes spirit-glint{0%,23%,50%,100%{opacity:0;transform:scaleX(.1)}13%,66%{opacity:.91;transform:scaleX(1)}}
-  @keyframes spirit-track{0%{stroke-dashoffset:1;opacity:0}27%,65%{stroke-dashoffset:0;opacity:.88}100%{stroke-dashoffset:-1;opacity:0}}
-  @keyframes wave-front{0%{opacity:0;transform:scale(.07)}18%{opacity:.82}100%{opacity:0;transform:scale(1.18) rotate(36deg)}}
-  @keyframes spark-rise{0%{transform:translateY(60px);opacity:0}30%{opacity:.96}100%{opacity:0;transform:translate(48px,-376px) rotate(16deg)}}
+  .spirit-aura-pulse{animation:aura-breathe 3.8s ease-in-out infinite}
+  .spirit-ribbon-back{stroke-dasharray:42 58;opacity:.68;animation:ribbon-flow 4.4s linear infinite}
+  .spirit-ribbon{stroke-dasharray:44 56;opacity:.92;animation:ribbon-flow 4.4s linear infinite}
+  .spirit-ribbon-core{stroke-dasharray:26 74;opacity:.96;animation:ribbon-flow 4.4s linear infinite}
+  @keyframes spirit-charge{0%,100%{opacity:0}24%,71%{opacity:.55}50%{opacity:.18}}
+  @keyframes core-bloom{0%,100%{opacity:0;transform:scale(.3)}21%,68%{opacity:.88;transform:scale(1.16)}45%{opacity:.62;transform:scale(.88)}}
+  @keyframes spirit-glint{0%,23%,50%,100%{opacity:0;transform:scaleX(.1)}13%,66%{opacity:.9;transform:scaleX(1)}}
+  @keyframes spirit-track{0%{stroke-dashoffset:1;opacity:0}27%,65%{stroke-dashoffset:0;opacity:.85}100%{stroke-dashoffset:-1;opacity:0}}
+  @keyframes wave-front{0%{opacity:0;transform:scale(.07)}18%{opacity:.78}100%{opacity:0;transform:scale(1.16) rotate(36deg)}}
+  @keyframes aura-breathe{0%,100%{opacity:.22}50%{opacity:.46}}
+  @keyframes ribbon-flow{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+}
+@media(prefers-reduced-motion:reduce){
+  .spirit-aura-pulse{opacity:.28}
+  .spirit-ribbon-back{stroke-dasharray:42 58;opacity:.5}
+  .spirit-ribbon{stroke-dasharray:44 56;opacity:.75}
+  .spirit-ribbon-core{stroke-dasharray:26 74;opacity:.85}
 }
