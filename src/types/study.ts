@@ -161,6 +161,8 @@ export interface StudyState {
   prizeList?: import('../utils/family').Prize[];
   familyCoupons?: import('../utils/family').Coupon[];
   missions?: import('../utils/missions').DayProgress;
+  party?: import("../utils/party").Party;
+  medals?: Partial<Record<import("../utils/missions").TaskId,boolean>>;
   bonusHistory?: import('../utils/missions').Bonus[];
   rewardedLevel?: number;
   masteryBonuses?: string[];

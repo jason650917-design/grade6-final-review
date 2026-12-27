@@ -1,3 +1,4 @@
+import {available,type Slot} from "../utils/party";
 import {answerMission,mockMission,payLevels} from '../utils/missions';
 import { familyUpdate, type FamilyAction } from '../utils/family';
 import { changeGear, type GearId, type Hero, heroIds } from '../utils/gear';
@@ -224,6 +225,7 @@ interface StudyContextValue {
   activeProfileId: string;
   profiles: StudentProfileMeta[];
   manageFamily: (action:FamilyAction)=>boolean;
+  follow: (slot:Slot,index?:number)=>boolean;
   selectHero: (hero:Hero)=>boolean;
   equip: (id:GearId,action:'buy'|'wear'|'remove')=>boolean;
   spin: (source?:SpinSource) => Draw | undefined;
@@ -1111,6 +1113,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     profiles: STUDENT_PROFILES,
     switchProfile,
     manageFamily: action => saveShop(familyUpdate(state,action,Date.now())),
+    follow: (slot,index) => (index===undefined || available(state,slot,index)) && saveShop({...state,party:{...state.party,[slot]:index}}),
     selectHero: hero => heroIds.includes(hero) && saveShop({...state,hero}),
     equip: (id,action) => saveShop(changeGear(state,id,action,Date.now())),
     spin: source => {

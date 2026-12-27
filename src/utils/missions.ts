@@ -26,7 +26,9 @@ export function tasks(s:StudyState,p=progress(s)){
   ] as const;
 }
 function award(s:StudyState,b:Bonus):StudyState{
-  return {...s,stars:s.stars+b.stars,bonusHistory:[b,...(s.bonusHistory??[])].slice(0,100)};
+  const medals={...s.medals};
+  for(const entry of [b,...(s.bonusHistory??[])])if(entry.kind!=="level")medals[entry.kind]=true;
+  return {...s,medals,stars:s.stars+b.stars,bonusHistory:[b,...(s.bonusHistory??[])].slice(0,100)};
 }
 function settle(s:StudyState,p:DayProgress){
   let next=s;

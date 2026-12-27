@@ -1,3 +1,4 @@
+import {Team,Companions} from "../components/Party";
 import { useState } from 'react';
 import { ArrowLeft, ChevronLeft, ChevronRight, Expand, X, ShoppingBag, Sparkles } from 'lucide-react';
 import { HeroArt } from '../components/HeroArt';
@@ -11,6 +12,7 @@ const gold = 'inline-flex gap-2 items-center justify-center rounded-xl bg-gradie
 const ghost = 'inline-flex gap-2 items-center justify-center rounded-xl border border-white/25 bg-white/10 px-3 py-2 text-sm font-bold hover:bg-white/20';
 
 function Stage({hero,outfit}:{hero:Hero;outfit:Outfit}) {
+  const {state}=useStudy();
   const series=collection(outfit.look??'');
   const h=series ? {color:series.color,sky:{forest:'#246059',dawn:'#8f4541',glacier:'#3068a2'}[series.id]} : heroes[hero];
   return <div className="relative h-full w-full overflow-hidden rounded-2xl" style={{background:'radial-gradient(ellipse at 50% 65%, '+h.sky+' 0%, #232858 54%, #0d1232 90%)'}}>
@@ -22,7 +24,7 @@ function Stage({hero,outfit}:{hero:Hero;outfit:Outfit}) {
       {Array.from({length:48},(_,i)=><circle key={i} cx={(i*137)%400} cy={(i*i*47)%389} r={i%4===0?1.7:.8} fill="white" opacity={.25+i%5*.14}/>)}
       <path d="M0 285L54 330 98 300 158 359 250 330 320 278 355 308 400 263V420H0Z" fill="#0b1235" opacity=".5"/>
     </svg>
-    <div className="relative w-full h-full p-2"><HeroArt hero={hero} outfit={outfit}/></div>
+    <div className="relative w-full h-full p-2"><Team hero={hero} outfit={outfit} party={state.party}/></div>
   </div>;
 }
 
@@ -54,7 +56,7 @@ export function Gallery({onShop}:{onShop:()=>void}) {
       <div className="relative h-[min(53vh,500px)] lg:h-auto lg:min-h-[500px]">
         <Stage hero={hero} outfit={outfit}/>
         <button aria-label="放大欣賞" className="absolute right-2 top-2 rounded-xl p-2 bg-black/30" onClick={()=>expand(true)}><Expand/></button>
-        {[-1,1].map(n=><button key={n} className={'absolute top-1/2 p-1 bg-black/30 rounded-full '+(n<0?'left-1':'right-1')} aria-label={n<0?'上一位':'下一位'} onClick={()=>move(n)}>{n<0?<ChevronLeft/>:<ChevronRight/>}</button>)}
+        {[-1,1].map(n=><button key={n} className={'absolute bottom-1 p-1 bg-black/30 rounded-full '+(n<0?'left-1':'right-1')} aria-label={n<0?'上一位':'下一位'} onClick={()=>move(n)}>{n<0?<ChevronLeft/>:<ChevronRight/>}</button>)}
       </div>
       <div className="space-y-4 self-center">
         <Picker hero={hero} onPick={pick}/>
@@ -74,6 +76,7 @@ export function Gallery({onShop}:{onShop:()=>void}) {
         {error && <SaveWarning/>}
       </div>
     </div>
+    <Companions/>
     {large && <dialog aria-label="角色大圖" ref={el=>{if(el&&!el.open)el.showModal()}} onCancel={()=>expand(false)}
       className="m-auto w-[96vw] h-[94dvh] max-w-none max-h-none rounded-3xl bg-indigo-950 text-white backdrop:bg-black/85">
       <Stage hero={hero} outfit={outfit}/>

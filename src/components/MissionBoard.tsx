@@ -1,3 +1,4 @@
+import {badges,earned as hasMedal,keys,names} from "../utils/party";
 import { useEffect, useState } from 'react';
 import { CheckCircle2, Trophy } from 'lucide-react';
 import { useStudy } from '../context/StudyContext';
@@ -34,6 +35,7 @@ export function MissionBoard({start}:{start?:(mode:'practice'|'mock'|'mistake')=
             {done&&<b className="text-emerald-800 inline-flex gap-1"><CheckCircle2 size={14}/>已入帳</b>}
           </div>
           <b className="text-sm grow">{t.title}</b>
+          <span className="text-xs text-indigo-800">{hasMedal(state,t.id)?"已獲得":"首次完成可得"}「{badges[t.id]}」徽章 · {names.spirit[keys.indexOf(t.id)]}精靈</span>
           <div className="h-2 bg-white rounded-full overflow-hidden">
             <div style={{width:Math.min(100,100*t.value/t.target)+'%'}} className={'h-full '+(done?'bg-emerald-500':'bg-indigo-500')}/>
           </div>
