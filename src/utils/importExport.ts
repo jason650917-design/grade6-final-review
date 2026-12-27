@@ -394,14 +394,29 @@ export function parseFullBackupJson(jsonText: string): { state: StudyState | nul
   }
 }
 
+export function buildProfileBackup(
+  id: string,
+  state: StudyState,
+): { filename: string; text: string } {
+  return {
+    filename: `${id}-${Date.now()}.json`,
+    text: JSON.stringify({ ...state, teacherPinHash: undefined, sourceProfile: id }),
+  };
+}
+
 export function downloadTextFile(filename: string, content: string, mimeType: string): void {
   const blob = new Blob([content], { type: mimeType });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
   link.download = filename;
+  link.rel = 'noopener';
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
-  URL.revokeObjectURL(url);
+  if (typeof window !== 'undefined' && typeof window.setTimeout === 'function') {
+    window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  } else {
+    URL.revokeObjectURL(url);
+  }
 }

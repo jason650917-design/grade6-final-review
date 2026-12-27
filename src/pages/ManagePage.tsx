@@ -170,6 +170,7 @@ export const ManagePage: React.FC = () => {
   const [previewErrors, setPreviewErrors] = useState<CsvParseError[]>([]);
   const [hasValidated, setHasValidated] = useState(false);
   const [backupError, setBackupError] = useState('');
+  const [pastedBackup, setPastedBackup] = useState('');
 
   const hiddenSet = useMemo(
     () => new Set(mergedClassContent.hiddenBuiltinQuestionIds),
@@ -584,23 +585,27 @@ export const ManagePage: React.FC = () => {
     e.target.value = '';
   };
 
+  const applyBackupText = (content: string) => {
+    setBackupError('');
+    const { state: parsed, error } = parseFullBackupJson(content.trim());
+    if (!parsed) {
+      setBackupError(error ?? '還原失敗');
+      return;
+    }
+    if(cloud && (parsed.studentName!==state.studentName || (parsed.totalAnswered===0 && state.totalAnswered>0))){setBackupError("孩子不符或備份是空白，已停止還原。");return}
+    const summary=(s:typeof state)=>s.studentName+' · '+s.totalAnswered+' 題 · '+s.xp+' XP';
+    if(!window.confirm('還原將覆蓋目前紀錄，無法合併。\\n目前　'+summary(state)+'\\n備份　'+summary(parsed)+'\\n確定要覆蓋嗎？'))return;
+    restoreFullBackup(parsed);
+    setPastedBackup('');
+    pushInfoToast('備份還原成功', '已恢復所有學習紀錄與自訂題庫。');
+  };
+
   const handleBackupFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    setBackupError('');
     const reader = new FileReader();
     reader.onload = () => {
-      const content = String(reader.result ?? '');
-      const { state: parsed, error } = parseFullBackupJson(content);
-      if (!parsed) {
-        setBackupError(error ?? '還原失敗');
-        return;
-      }
-      if(cloud && (parsed.studentName!==state.studentName || (parsed.totalAnswered===0 && state.totalAnswered>0))){setBackupError("孩子不符或備份是空白，已停止還原。");return}
-      const summary=(s:typeof state)=>s.studentName+' · '+s.totalAnswered+' 題 · '+s.xp+' XP';
-      if(!window.confirm('還原將覆蓋目前紀錄，無法合併。\\n目前　'+summary(state)+'\\n備份　'+summary(parsed)+'\\n確定要覆蓋嗎？'))return;
-      restoreFullBackup(parsed);
-      pushInfoToast('備份還原成功', '已恢復所有學習紀錄與自訂題庫。');
+      applyBackupText(String(reader.result ?? ''));
     };
     reader.readAsText(file, 'UTF-8');
     e.target.value = '';
@@ -1548,6 +1553,24 @@ export const ManagePage: React.FC = () => {
                 </label>
               </div>
               {backupError && <p className="text-xs font-bold text-rose-600">{backupError}</p>}
+              <details className="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2">
+                <summary className="cursor-pointer text-xs font-bold text-slate-700">或貼上備份文字還原</summary>
+                <textarea
+                  rows={4}
+                  value={pastedBackup}
+                  onChange={(e) => setPastedBackup(e.target.value)}
+                  placeholder="請貼上從「複製備份文字」取得的完整內容..."
+                  className="mt-2 w-full rounded-lg border border-slate-300 bg-white p-2 text-xs font-mono text-slate-900"
+                />
+                <button
+                  type="button"
+                  disabled={!pastedBackup.trim()}
+                  onClick={() => applyBackupText(pastedBackup)}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-white text-xs font-bold cursor-pointer"
+                >
+                  從文字還原
+                </button>
+              </details>
             </div>
 
             <div className="bg-white rounded-3xl border border-rose-200 p-6 space-y-4 shadow-xs">

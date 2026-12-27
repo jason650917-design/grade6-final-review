@@ -1,13 +1,16 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
+  buildProfileBackup,
+  downloadTextFile,
   exportQuestionsToCsv,
   exportQuestionsToJson,
   generateSampleCsv,
   parseCsvRows,
+  parseFullBackupJson,
   parseQuestionsFromCsv,
   parseQuestionsFromJson,
 } from './importExport';
-import { Question } from '../types/study';
+import { Question, StudyState } from '../types/study';
 
 describe('importExport', () => {
   it('round-trips CSV with UTF-8 BOM, commas, and quotes', () => {
@@ -89,5 +92,72 @@ describe('importExport', () => {
     const jsonRes = parseQuestionsFromJson(json);
     expect(jsonRes.errors).toHaveLength(0);
     expect(jsonRes.valid).toHaveLength(3);
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  it('builds profile backup with sourceProfile and removes teacherPinHash', () => {
+    const sampleState = {
+      version: 1,
+      studentName: '安筑',
+      examDate: '2027-01-14',
+      dailyGoalQuestions: 15,
+      xp: 320,
+      stars: 24,
+      dailyStreak: 3,
+      lastStudyDate: '2026-12-27',
+      todayDate: '2026-12-27',
+      todayAnswered: 5,
+      totalAnswered: 18,
+      totalCorrect: 15,
+      bestCombo: 6,
+      unlockedBadges: [],
+      teacherPinHash: 'secret-hash',
+      customPublisherOverrides: {},
+      customUnits: [],
+      customQuestions: [],
+      hiddenBuiltinQuestionIds: [],
+      customFlashcards: [],
+      deletedRemoteQuestionIds: [],
+      deletedRemoteFlashcardIds: [],
+      deletedRemoteUnitIds: [],
+      mistakes: {},
+      questionStats: {},
+      perfectPaperIds: [],
+      masteredQuestionIds: [],
+      masteredFlashcardIds: [],
+      quizHistory: [],
+    } as StudyState;
+
+    const { filename, text } = buildProfileBackup('anzhu', sampleState);
+    expect(filename).toMatch(/^anzhu-\d+\.json$/);
+
+    const parsedRaw = JSON.parse(text) as Record<string, unknown>;
+    expect(parsedRaw.sourceProfile).toBe('anzhu');
+    expect('teacherPinHash' in parsedRaw).toBe(false);
+
+    const restored = parseFullBackupJson(text);
+    expect(restored.error).toBeUndefined();
+    expect(restored.state?.studentName).toBe('安筑');
+    expect(restored.state?.xp).toBe(320);
+    expect(restored.state?.totalAnswered).toBe(18);
+  });
+
+  it('delays URL.revokeObjectURL during downloadTextFile for iPad Safari compatibility', () => {
+    vi.useFakeTimers();
+    const createObjectURL = vi.fn(() => 'blob:mock-url');
+    const revokeObjectURL = vi.fn();
+    Object.defineProperty(URL, 'createObjectURL', { value: createObjectURL, configurable: true, writable: true });
+    Object.defineProperty(URL, 'revokeObjectURL', { value: revokeObjectURL, configurable: true, writable: true });
+
+    downloadTextFile('anzhu.json', '{"ok":true}', 'application/json;charset=utf-8');
+    expect(createObjectURL).toHaveBeenCalledTimes(1);
+    expect(revokeObjectURL).not.toHaveBeenCalled();
+
+    vi.advanceTimersByTime(60_000);
+    expect(revokeObjectURL).toHaveBeenCalledWith('blob:mock-url');
   });
 });
