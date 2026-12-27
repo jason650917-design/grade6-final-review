@@ -26,21 +26,12 @@ function Stage({hero,outfit}:{hero:Hero;outfit:Outfit}) {
   </div>;
 }
 
-const headViews: Record<Hero, string> = {
-  warrior: '288 18 148 148',
-  ninja: '878 24 150 150',
-  wizard: '244 646 150 150',
-  rogue: '878 652 150 150',
-};
-
 function Picker({hero,onPick}:{hero:Hero;onPick:(id:Hero)=>void}) {
   return <div className="grid grid-cols-4 gap-2">
-    {heroIds.map(id=><button type="button" key={id} aria-pressed={id===hero} onClick={()=>onPick(id)}
+    {heroIds.map((id,i)=><button type="button" key={id} aria-pressed={id===hero} onClick={()=>onPick(id)}
       className={'flex flex-col items-center gap-1 rounded-xl border-2 p-1.5 font-bold text-xs sm:text-sm cursor-pointer transition-all '+(id===hero?'border-amber-300 bg-indigo-900/90 text-amber-200 shadow-md shadow-amber-400/20':'border-white/10 bg-white/5 hover:bg-white/15 hover:border-white/25')}>
       <span className="block w-12 h-12 sm:w-14 sm:h-14 rounded-lg bg-gradient-to-b from-indigo-950/90 to-slate-900/90 border border-white/10 overflow-hidden">
-        <svg viewBox={headViews[id]} className="block w-full h-full" aria-hidden="true">
-          <image href="./adventurers.png?v=3d4" width="1254" height="1254"/>
-        </svg>
+        <img src={'./art-v5/head-'+i+'.png'} alt="" aria-hidden="true" draggable={false} className="block w-full h-full object-cover select-none"/>
       </span>
       {heroes[id].name}
     </button>)}

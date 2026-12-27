@@ -11,6 +11,7 @@ export function frameFor(hero:Hero,outfit:Outfit) {
 export function HeroArt({hero,outfit}:{hero:Hero;outfit:Outfit}) {
   const uid=useId().replace(/[^a-zA-Z0-9]/g,'');
   const shadow=uid+'ground';
+  const i=heroIds.indexOf(hero);
   const f=frameFor(hero,outfit);
   const height=954;
   const width=f.width*height/f.height;
@@ -27,10 +28,8 @@ export function HeroArt({hero,outfit}:{hero:Hero;outfit:Outfit}) {
     </defs>
     <ellipse cx="500" cy="968" rx="345" ry="50" fill={'url(#'+shadow+')'}/>
     <g className="hero-idle">
-      <svg x={sx} y={sy} width={width} height={height}
-        viewBox={[f.x,f.y,f.width,f.height].join(' ')} overflow="hidden">
-        <image href={'./'+f.file+'.png?v=3d4'} width={f.w} height={f.h}/>
-      </svg>
+      <image x={sx} y={sy} width={width} height={height}
+        href={'./art-v5/hero-'+f.file+'-'+i+'.png'} preserveAspectRatio="xMidYMid meet"/>
     </g>
   </svg>;
 }

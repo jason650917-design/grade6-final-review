@@ -1,16 +1,15 @@
 import {useId,useState} from 'react';
 import {getLevelInfo} from '../utils/gamification';
 import {useStudy} from '../context/StudyContext';
-import {available,journey,requirement,names,frame,type Party,type Slot} from '../utils/party';
+import {available,journey,requirement,names,type Party,type Slot} from '../utils/party';
 
 import {HeroArt} from './HeroArt';
 import {heroIds,heroes,type Hero,type Outfit} from '../utils/gear';
 
-function Sprite({slot,index,x=0,y=0,size='100%'}:{slot:Slot;index:number;x?:number;y?:number;size?:number|string}){
-  const f=frame(slot,index);
-  return <svg className="block" x={x} y={y} width={size} height={size} viewBox={f.box} overflow="hidden" role="img" aria-label={names[slot][index]}>
-    <image href={'./'+slot+'.png?v=3d4'} width={f.w} height={f.h}/>
-  </svg>;
+const artUrl=(slot:Slot,index:number)=>'./art-v5/'+slot+'-'+index+'.png';
+
+function Sprite({slot,index,x=0,y=0,size=100}:{slot:Slot;index:number;x?:number;y?:number;size?:number}){
+  return <image x={x} y={y} width={size} height={size} href={artUrl(slot,index)} preserveAspectRatio="xMidYMid meet" role="img" aria-label={names[slot][index]}/>;
 }
 
 // Saddle anchors visually calibrated across all 8 colossal mythic mounts (444-unit cell space).
@@ -62,10 +61,8 @@ export function Team({hero,outfit,party={}}:{hero:Hero;outfit:Outfit;party?:Part
       <g className="arrival">
         <Sprite slot="mount" index={mount} size={444}/>
         <ellipse cx={sx} cy={sy+10} rx="44" ry="13" fill="#150818" opacity=".32"/>
-        <svg x={sx-hx*scale/627} y={sy-hy*scale/627} width={scale} height={scale}
-          viewBox={[(index%2)*627,index<2?0:627,627,627].join(' ')} overflow="hidden">
-          <image href={'./ride-'+look+'.png?v=3d4'} width="1254" height="1254"/>
-        </svg>
+        <image x={sx-hx*scale/627} y={sy-hy*scale/627} width={scale} height={scale}
+          href={'./art-v5/ride-'+look+'-'+index+'.png'} preserveAspectRatio="xMidYMid meet"/>
       </g>
     </g>:<svg x="78" y="24" width="504" height="532"><HeroArt hero={hero} outfit={outfit}/></svg>}
     {pet!=null&&<g>
@@ -110,7 +107,7 @@ export function Companions(){
         onClick={()=>{tab(k);pick(safeIndex(k,j.team[k])??0);fail(false)}}>{labels[k]} {names[k].filter((_,i)=>available(state,k,i)).length}/{names[k].length}</button>)}</div>
     <div className="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] gap-4 items-center">
       <div className="text-center rounded-2xl py-4 px-3 border border-amber-200/20 bg-[radial-gradient(ellipse_at_50%_40%,rgba(99,102,241,0.38),rgba(15,23,42,0.95)_75%)] shadow-inner space-y-2">
-        <div className="w-40 sm:w-44 max-w-full aspect-square mx-auto"><Sprite slot={slot} index={shownIdx}/></div>
+        <div className="w-40 sm:w-44 max-w-full aspect-square mx-auto"><img src={artUrl(slot,shownIdx)} alt={names[slot][shownIdx]} draggable={false} className="block w-full h-full object-contain select-none"/></div>
         <b className="block text-amber-200 text-lg">{names[slot][shownIdx]}</b>
         {!owned&&!first&&<div className="text-sm px-2">
           <p>夥伴 Lv.{goal.level} {lv.level>=goal.level?'✓':''}</p>
@@ -124,7 +121,7 @@ export function Companions(){
         const ok=available(state,slot,i);
         return <button key={name} aria-pressed={i===shownIdx} onClick={()=>{pick(i);fail(false)}}
           className={'w-full min-w-0 text-xs p-1.5 rounded-xl border-2 cursor-pointer transition-all '+(i===shownIdx?'bg-indigo-800/90 border-amber-300 shadow-md shadow-amber-400/20':'border-white/5 bg-white/5 hover:bg-white/15 hover:border-white/20')}>
-          <div className="w-full aspect-square p-0.5"><Sprite slot={slot} index={i}/></div>
+          <div className="w-full aspect-square p-0.5"><img src={artUrl(slot,i)} alt={name} loading="lazy" decoding="async" draggable={false} className="block w-full h-full object-contain select-none"/></div>
           <b className="block mt-0.5 truncate">{name}</b>
           <span className={'block mt-0.5 whitespace-nowrap '+(ok?'text-amber-200':'text-indigo-200')}>
           {safeIndex(slot,j.team[slot])===i?'同行中':ok?'已領取':first?'可首選':requirement(j,slot,i).ready?'可領取':'Lv.'+requirement(j,slot,i).level}</span>
