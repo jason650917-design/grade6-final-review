@@ -24,3 +24,41 @@ it('uses the actual store, preserves notes, and isolates the next profile',()=>{
   fireEvent.click(screen.getAllByText('安筑')[0]);
   expect(screen.queryByText(/可用 ★ 22/)).toBeNull();
 });
+
+it('shows the release notes and keeps just one guardian in the gallery after switching',()=>{
+  vi.stubGlobal('fetch',vi.fn(()=>new Promise(()=>{})));
+  vi.stubGlobal('scrollTo',vi.fn());
+  const key=STORAGE_KEY+'_anbo';
+  localStorage.setItem(key,JSON.stringify({...createInitialState(),stars:300,
+    guardians:{owned:{0:1,1:2},trial:{},hidden:{},passes:0,streak:0}}));
+  render(<App/>);
+  fireEvent.click(screen.getByText('網站更新紀錄'));
+  expect(screen.getByText(/每次只有一隻站在角色正後方/)).toBeTruthy();
+  fireEvent.click(screen.getByText('角色展示廳'));
+  const active=()=>document.querySelectorAll('svg[aria-label] > image[href^="./assets/"]');
+  expect(active()).toHaveLength(5); // four gallery cards and exactly one in the scene
+  fireEvent.click(screen.getByText('切換守護神'));
+  expect(active()).toHaveLength(5);
+  expect(screen.getByText('鹿角金獅 正在守護你')).toBeTruthy();
+  expect(JSON.parse(localStorage.getItem(key)!).guardians.owned).toEqual({0:1,1:2});
+  fireEvent.click(screen.getByText('守護中 · 休息'));
+  expect(active()).toHaveLength(4);
+});
+
+it('offers the first guardian free in the gallery, then switches to 300-star redemptions',()=>{
+  vi.stubGlobal('fetch',vi.fn(()=>new Promise(()=>{})));
+  vi.stubGlobal('confirm',()=>true);
+  vi.stubGlobal('scrollTo',vi.fn());
+  const key=STORAGE_KEY+'_anbo';
+  localStorage.setItem(key,JSON.stringify({...createInitialState(),stars:300,
+    guardians:{owned:{},trial:{},hidden:{},passes:1,streak:0}}));
+  render(<App/>);
+  fireEvent.click(screen.getByText('角色展示廳'));
+  expect(screen.getAllByText('免費選這隻')).toHaveLength(4);
+  fireEvent.click(screen.getAllByText('免費選這隻')[1]);
+  expect(screen.queryByText('免費選這隻')).toBeNull();
+  expect(screen.getAllByText('★ 300 兌換')).toHaveLength(3);
+  fireEvent.click(screen.getAllByText('★ 300 兌換')[0]);
+  expect(JSON.parse(localStorage.getItem(key)!).guardians.costs).toEqual({0:300,1:0});
+  expect(screen.getByText('鹿角金獅 正在守護你')).toBeTruthy();
+});

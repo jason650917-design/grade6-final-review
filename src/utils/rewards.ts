@@ -23,8 +23,15 @@ export interface Redemption {
   status: 'pending'|'used'|'cancelled';
 }
 export const STAR_SPIN_COST = 9;
+export const GUARDIAN_COST = 300;
+export function guardianPaid(s:StudyState,id:number){
+  const g=s.guardians;
+  if(!g?.owned[id as keyof typeof g.owned])return 0;
+  // Original purchases stored timestamps, without an amount.
+  return g.costs?.[id as keyof typeof g.owned]??100;
+}
 export const balance = (s:StudyState) => s.stars
-  - Object.values(s.guardians?.owned??{}).filter(Boolean).length*100
+  - Object.keys(s.guardians?.owned??{}).reduce((sum,id)=>sum+guardianPaid(s,Number(id)),0)
   - (s.gearLog ?? []).reduce((sum,p)=>sum+p.cost,0)
   - (s.draws ?? []).reduce((sum,d)=>sum+(d.starCost ?? 0),0)
   - (s.redemptions ?? []).reduce((sum,r)=>sum+(r.status==='cancelled'?0:r.cost),0);

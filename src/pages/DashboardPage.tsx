@@ -1,3 +1,4 @@
+import {SiteHistory} from '../components/SiteHistory';
 import {LocalTransfer} from "../components/Cloud";
 import {cloud} from "../utils/cloud";
 import { MissionBoard } from '../components/MissionBoard';
@@ -288,6 +289,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         )}
       </section>
 
+      <SiteHistory/>
       <MissionBoard start={mode=>mode==='mistake'?onOpenMistakes():onStartQuiz({mode,subjectId:'all',autoStart:true,mission:true})}/>
       {/* 24-Paper Full Practice Highlight Card */}
       <section className="bg-white rounded-3xl border-2 border-blue-200 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">

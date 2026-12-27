@@ -4,7 +4,7 @@ import {balance} from './rewards';
 import {changeGuard,extraSpins,guards,grade,visibleGuards} from './guardians';
 import {newDraw} from './wheel';
 import type {StudyState,QuizAttempt} from '../types/study';
-const start={...createInitialState(),stars:200};
+const start={...createInitialState(),stars:600};
 const perfect={score:100,totalQuestions:100,correctCount:100,gradedCount:100,gradedCorrect:100} as QuizAttempt;
 function submit(s:StudyState,a=perfect):StudyState{return {...s,guardians:grade(s,a)}}
 const win=(s:StudyState)=>submit(submit(submit(s)));
@@ -14,51 +14,69 @@ it('requires three consecutive genuine perfect scores; partial sessions do not q
  s=submit(s,{...perfect,gradedCount:0});expect(guards(s).passes).toBe(0);
  s=submit(s,{...perfect,correctCount:99,gradedCorrect:99});expect(guards(s).streak).toBe(0);
  expect(changeGuard(s,0,'buy',100)).toBe(s);
- const low=win({...s,stars:99});expect(changeGuard(low,0,'buy',100)).toBe(low);
+ const low=win(changeGuard({...s,stars:299},1,'claim',10));expect(changeGuard(low,0,'buy',100)).toBe(low);
 });
 it('expires trials after 300 seconds across reloads without granting spins',()=>{
  const s=JSON.parse(JSON.stringify(changeGuard(changeGuard(start,0,'trial',10),1,'trial',500)));
- expect(visibleGuards(guards(s),300009)).toEqual([0,1]);
+ expect(visibleGuards(guards(s),300009)).toEqual([1]);
  expect(visibleGuards(guards(s),300010)).toEqual([1]);
  expect(visibleGuards(guards(s),300500)).toEqual([]);
  expect(changeGuard(s,0,'trial',400000)).toBe(s);
  expect(newDraw(s,'guardian')).toBeUndefined();
 });
-it('consumes one pass and 100 stars per guardian, both coexist, extra spins are finite',()=>{
- const a=changeGuard(win(start),0,'buy',1);
- expect(balance(a)).toBe(100);
- expect(changeGuard(a,1,'buy',2)).toBe(a);
- let b=changeGuard(win(a),1,'buy',3);
- expect(changeGuard(b,0,'buy',4)).toBe(b);
- expect(visibleGuards(guards(b),5)).toEqual([0,1]);expect(balance(b)).toBe(0);
- expect(extraSpins(b)).toBe(2);
- for(let n=0;n<2;n++)b={...b,draws:[...(b.draws??[]),newDraw(b,'guardian')!]};
- expect(newDraw(b,'guardian')).toBeUndefined();
- expect(extraSpins(changeGuard(changeGuard(b,0,'toggle',6),0,'toggle',7))).toBe(0);
+it('allows exactly one free choice at zero XP and stars without earning a spin',()=>{
+ const empty={...start,stars:0};
+ const claimed=changeGuard(empty,0,'claim',10);
+ expect(balance(claimed)).toBe(0);
+ expect(visibleGuards(guards(claimed),11)).toEqual([0]);
+ expect(extraSpins(claimed)).toBe(0);
+ expect(changeGuard(claimed,1,'claim',11)).toBe(claimed);
+ expect(changeGuard(claimed,0,'claim',12)).toBe(claimed);
+ expect(changeGuard(win(start),0,'buy',1).guardians?.owned).toEqual({});
 });
-it('preserves legacy trial, purchase, history and balance across a reload',()=>{
- const s=changeGuard(changeGuard(win(start),0,'buy',123),1,'trial',511);
- const legacy=JSON.parse(JSON.stringify(s));
- delete legacy.guardians.formation;
- expect(visibleGuards(guards(legacy),512)).toEqual([0,1]);
- expect(guards(legacy).owned).toEqual({0:123});
- expect(guards(legacy).trial).toEqual({1:300511});
- expect(extraSpins(legacy)).toBe(1);
- expect(balance(legacy)).toBe(100);
- expect(changeGuard(legacy,0,'buy',700)).toBe(legacy);
+it('charges 300 and one qualification per paid choice, grants a finite bonus',()=>{
+ const a=changeGuard(win(start),0,'claim',1);
+ expect(guards(a).passes).toBe(1);
+ const b=changeGuard(a,1,'buy',2);
+ expect(balance(b)).toBe(300);
+ expect(guards(b).passes).toBe(0);
+ expect(changeGuard(b,2,'buy',3)).toBe(b);
+ expect(visibleGuards(guards(b),5)).toEqual([1]);
+ expect(extraSpins(b)).toBe(1);
+ const used={...b,draws:[newDraw(b,'guardian')!]};
+ expect(newDraw(used,'guardian')).toBeUndefined();
+ expect(extraSpins(changeGuard(changeGuard(used,0,'toggle',6),1,'toggle',7))).toBe(0);
 });
-it('shows only the latest two, restores the previous formation after a trial and keeps all purchases',()=>{
- let s:StudyState={...start,stars:400};
- for(const i of [0,1,2] as const)s=changeGuard(win(s),i,'buy',101+i);
- expect(visibleGuards(guards(s),120)).toEqual([1,2]);
- s=changeGuard(s,0,'toggle',121);
- expect(visibleGuards(guards(s),121)).toEqual([0,2]);
- s=changeGuard(s,3,'trial',122);
- expect(visibleGuards(guards(s),123)).toEqual([0,3]);
- expect(visibleGuards(guards(s),300122)).toEqual([0,2]);
- expect(extraSpins(s)).toBe(3);
- s=changeGuard(win(s),3,'buy',300203);
- expect(balance(s)).toBe(0);
- expect(extraSpins(s)).toBe(4);
- expect(visibleGuards(guards(s),300300)).toEqual([0,3]);
+it('preserves two historic 100-star purchases and grants the new free choice',()=>{
+ const legacy={...start,guardians:{streak:0,passes:1,owned:{0:123,1:234},trial:{2:300511},hidden:{}}};
+ expect(balance(legacy)).toBe(400);
+ expect(extraSpins(legacy)).toBe(2);
+ const claimed=changeGuard(legacy,2,'claim',512);
+ expect(guards(claimed).trial).toEqual({2:300511});
+ expect(extraSpins(claimed)).toBe(2);
+ expect(balance(claimed)).toBe(400);
+ const paid=changeGuard(claimed,3,'buy',513);
+ expect(balance(paid)).toBe(100);
+ expect(extraSpins(paid)).toBe(3);
+ expect(visibleGuards(guards(paid),514)).toEqual([3]);
+});
+it('restores the previous guardian after a trial',()=>{
+ const s=changeGuard(start,2,'claim',101);
+ const t=changeGuard(s,0,'trial',122);
+ expect(visibleGuards(guards(t),123)).toEqual([0]);
+ expect(visibleGuards(guards(t),300122)).toEqual([2]);
+ expect(extraSpins(t)).toBe(0);
+});
+it('switches freely between all four and persists one selection or rest after reload',()=>{
+ let s:StudyState=changeGuard({...start,stars:900},1,'claim',99);
+ for(const i of [0,2,3] as const)s=changeGuard(win(s),i,'buy',101+i);
+ for(const id of [1,0,3,2] as const){
+  s=JSON.parse(JSON.stringify(changeGuard(s,id,'toggle',220)));
+  expect(visibleGuards(guards(s),221)).toEqual([id]);
+  expect(extraSpins(s)).toBe(3);
+  expect(balance(s)).toBe(0);
+ }
+ s=changeGuard(s,2,'toggle',222);
+ expect(visibleGuards(guards(s),223)).toEqual([]);
+ expect(visibleGuards(guards(changeGuard(s,0,'toggle',224)),225)).toEqual([0]);
 });

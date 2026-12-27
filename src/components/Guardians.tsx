@@ -1,8 +1,8 @@
 import {GuardianArt,models,traits,bays} from './GuardianArt';
 import {useId,useEffect,useState,type ReactNode} from 'react';
 import {useStudy} from '../context/StudyContext';
-import {balance} from '../utils/rewards';
-import {ids,guards,guardians,visibleGuards,type Guardian,type GuardAction} from '../utils/guardians';
+import {balance,GUARDIAN_COST} from '../utils/rewards';
+import {freeChoice,ids,guards,guardians,visibleGuards,type Guardian,type GuardAction} from '../utils/guardians';
 
 function useGuardTime(){
   const {state}=useStudy(), g=guards(state);
@@ -21,8 +21,8 @@ function useGuardTime(){
 export function ProtectedTeam({children}:{children:ReactNode}){
   const {state}=useStudy(),now=useGuardTime();
   const key='platform'+useId().replace(/\W/g,'');
-  const g=guards(state),active=visibleGuards(g,now),dual=active.length===2;
-  if(!active.length)return <>{children}</>;
+  const [id]=visibleGuards(guards(state),now);
+  if(id==null)return <>{children}</>;
   return <svg width="100%" height="100%" viewBox="0 0 720 714">
     <defs>
       <radialGradient id={key}><stop stopColor="#5471b3"/><stop offset=".65" stopColor="#24334d"/><stop offset="1" stopColor="#060b21" stopOpacity="0"/></radialGradient>
@@ -30,13 +30,9 @@ export function ProtectedTeam({children}:{children:ReactNode}){
     </defs>
     <ellipse cx="360" cy="575" rx="384" ry="130" fill={'url(#'+key+')'}/>
     {[332,319,265].map((r,n)=><ellipse key={r} cx="360" cy="566" rx={r} ry={r*.305} fill="none" stroke="#ffe6b1" opacity=".48" strokeWidth={n===1?4:1.5} strokeDasharray={n===1?'2 10':undefined}/>)}
-    {active.map((i,n)=>{
-      const size=dual?461:546;
-      const x=360-size/2+(dual?(n?139:-139):[0,0,-10,-18][i]);
-      return <svg key={i+'-'+active.join('')} x={x} y={dual?48:0} width={size} height={size*1.192} overflow="visible">
-        <GuardianArt id={i} play team/>
-      </svg>;
-    })}
+    <svg key={id} x={[87,87,77,69][id]} y="0" width="546" height="651" overflow="visible">
+      <GuardianArt id={id} play team/>
+    </svg>
     <ellipse cx="360" cy="485" rx="221" ry="208" fill={'url(#'+key+'light)'}/>
     <svg x="139" y="280" width="442" height="407" style={{filter:'drop-shadow(0 5px 7px #050925)'}}>
       {children}
@@ -70,10 +66,13 @@ function Showcase({id,close}:{id:Guardian;close:()=>void}){
 }
 export function Guardians(){
   const {state,guard}=useStudy(),g=guards(state),now=useGuardTime();
+  const free=freeChoice(g);
+  const [current]=visibleGuards(g,now);
   const [inspect,open]=useState<Guardian>();
   const [error,fail]=useState(false);
   function act(i:Guardian,action:GuardAction){
-    if(action==='buy'&&!confirm('使用 100 顆星與一張滿分資格，兌換'+guardians[i]+'及一次加抽？'))return;
+    if(action==='claim'&&!confirm('免費選擇「'+guardians[i]+'」？每個帳號限領一次，確認後無法重選。'))return;
+    if(action==='buy'&&!confirm('使用 '+GUARDIAN_COST+' 顆星與一張滿分資格，兌換'+guardians[i]+'及一次加抽？'))return;
     if(action==='trial'&&!confirm('每尊只能試用一次，現在開始計時 5 分鐘？'))return;
     if(!guard(i,action))return fail(true);
     fail(false);
@@ -83,11 +82,12 @@ export function Guardians(){
   return <section className="p-4 rounded-2xl bg-gradient-to-br from-[#302949] to-[#091327] border border-amber-200/30 space-y-3">
     <h3 className="text-xl font-black text-amber-200">守護神殿</h3>
     {inspect!=null&&<Showcase id={inspect} close={()=>open(undefined)}/>}
-    <p className="text-sm">連續 3 次完整測驗都得 100 分，可獲得一張資格。每尊需一張資格和 100 顆星，兌換後到轉盤免費加抽一次。最近召喚的兩尊一起出場，休息時由上一尊遞補。</p>
+    <p className="text-sm">每個帳號可免費自選一隻。其餘每隻需 {GUARDIAN_COST} 顆星和一張滿分資格，兌換後可加抽一次。連續 3 次完整測驗都得 100 分即可獲得一張資格。可收藏四隻，每次只有一隻站在角色身後。切換免費，試用時間會繼續計算。</p>
     <p className="text-xs text-indigo-200">純自評與提前只結算部分題目的測驗不計。點圖可免費看動畫。每尊可試用同行 5 分鐘一次，離開頁面仍會計時。</p>
     <p className="text-amber-100 font-bold">連續滿分 {g.streak} / 3　資格 {g.passes} 張　★ {balance(state)}</p>
+    <p className="text-sm text-cyan-100" aria-live="polite">{current!=null?guardians[current]+' 正在守護你':free?'請先選一隻守護神，免星星、免資格。':'守護神休息中'}</p>
     <div className="grid grid-cols-2 gap-3">{ids.map(i=>{
-      const shown=visibleGuards(g,now).includes(i);
+      const shown=current===i;
       const seconds=Math.max(0,Math.ceil(((g.trial[i]??0)-now)/1000));
       return <div key={i} className="rounded-xl overflow-hidden bg-white/5 text-center pb-3">
         <button className={'block w-full pb-3 '+bays[i]} onClick={()=>open(i)} aria-label={'查看'+guardians[i]+'啟動動畫'}>
@@ -98,11 +98,12 @@ export function Guardians(){
         </button>
         <div className="h-3"/>
         <div className="flex gap-2 justify-center flex-wrap">{g.owned[i]?
-          <button className={button} onClick={()=>act(i,'toggle')}>{!shown?'召喚守護神':'守護中 · 休息'}</button>:<>
+          <button className={button} onClick={()=>act(i,'toggle')}>{shown?'守護中 · 休息':current!=null?'切換守護神':'召喚守護神'}</button>:<>
           {seconds>0&&<button className={button} onClick={()=>act(i,'toggle')}>{shown?'休息':'召喚守護神'}</button>}
           <button className="rounded-lg px-2 text-sm py-2 border border-white/30" disabled={!!g.trial[i]} onClick={()=>act(i,'trial')}>
             {seconds?'試用 '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0'):g.trial[i]?'已試用':'試用 5 分鐘'}</button>
-          <button className={button} disabled={!g.passes||balance(state)<100} onClick={()=>act(i,'buy')}>★ 100 兌換</button></>}</div>
+          {free?<button className={button} onClick={()=>act(i,'claim')}>免費選這隻</button>:
+          <button className={button} disabled={!g.passes||balance(state)<GUARDIAN_COST} onClick={()=>act(i,'buy')}>★ {GUARDIAN_COST} 兌換</button>}</>}</div>
       </div>
     })}</div>
     {error&&<p role="alert">未能儲存，請重新確認星星與兌換資格。</p>}
