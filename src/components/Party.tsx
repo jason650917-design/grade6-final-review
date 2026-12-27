@@ -3,6 +3,7 @@ import {getLevelInfo} from '../utils/gamification';
 import {useStudy} from '../context/StudyContext';
 import {available,journey,requirement,names,frame,type Party,type Slot} from '../utils/party';
 
+import {companionLayout,heroX,partyWidth} from '../utils/partyLayout';
 import {HeroArt} from './HeroArt';
 import {heroes,type Hero,type Outfit} from '../utils/gear';
 
@@ -21,16 +22,18 @@ export function Team({hero,outfit,party={}}:{hero:Hero;outfit:Outfit;party?:Part
   const pet=safeIndex('pet',party.pet);
   const spirit=safeIndex('spirit',party.spirit);
   const group=companion!=null||pet!=null;
-  // A shared baseline with room for the widest wings and weapons.
-  const size=group?(outfit.look&&outfit.look!=='base'?386:432):504;
-  const orbit=(back:boolean)=>spirit!=null&&<g transform="translate(400 240)" aria-hidden={back}>
+  const layout=companion!=null?companionLayout(hero,outfit,companion):undefined;
+  const cx=layout?heroX:400;
+  const base=layout?552:512;
+  const size=layout?.size??(group?(outfit.look&&outfit.look!=='base'?386:432):504);
+  const orbit=(back:boolean)=>spirit!=null&&<g transform={'translate('+cx+' '+(base-272)+')'} aria-hidden={back}>
     <g className={'orbit '+(back?'far':'near')}>
       <circle r="62" fill={'url(#'+glowId+')'}/>
       <Sprite slot="spirit" index={spirit} x={-62} y={-62} size={124}/>
     </g>
   </g>;
   const members=[heroes[hero].name,companion!=null&&names.mount[companion],pet!=null&&names.pet[pet],spirit!=null&&names.spirit[spirit]].filter(Boolean);
-  return <svg viewBox={group?'0 0 800 548':'90 0 620 548'} width="100%" height="100%" aria-label={members.join('、')+(members.length>1?'同行':'')}>
+  return <svg viewBox={layout?'0 0 '+partyWidth+' 580':group?'0 0 800 548':'90 0 620 548'} width="100%" height="100%" aria-label={members.join('、')+(members.length>1?'同行':'')}>
     <defs>
       <radialGradient id={glowId}>
         <stop stopColor="#fff7d6" stopOpacity=".46"/>
@@ -39,14 +42,14 @@ export function Team({hero,outfit,party={}}:{hero:Hero;outfit:Outfit;party?:Part
       </radialGradient>
     </defs>
     {orbit(true)}
-    {companion!=null&&<g className="companion-arrival">
-      <ellipse cx="114" cy="486" rx="98" ry="15" fill="#04071d" opacity=".54"/>
-      <Sprite slot="mount" index={companion} x={2} y={282} size={224}/>
+    {layout&&companion!=null&&<g className="companion-arrival">
+      <ellipse cx={layout.shadow} cy="532" rx={layout.radius} ry="20" fill="#04071d" opacity=".54"/>
+      <Sprite slot="mount" index={companion} x={layout.x} y={layout.y} size={layout.side}/>
     </g>}
-    <svg x={400-size/2} y={512-size*.94} width={size} height={size}>
+    <svg x={cx-size/2} y={base-size*.94} width={size} height={size}>
       <HeroArt hero={hero} outfit={outfit}/>
     </svg>
-    {pet!=null&&<g>
+    {pet!=null&&<g transform={layout?'translate(214 40)':undefined}>
       <ellipse cx="681" cy="513" rx="69" ry="10" fill="#04071d" opacity=".56"/>
       <g className="pet-bob"><Sprite slot="pet" index={pet} x={597} y={356} size={168}/></g>
     </g>}

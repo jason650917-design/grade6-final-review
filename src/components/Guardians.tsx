@@ -1,3 +1,4 @@
+import {hasCompanion,heroX,partyWidth} from '../utils/partyLayout';
 import {GuardianArt,models,traits,bays} from './GuardianArt';
 import {useId,useEffect,useState,type ReactNode} from 'react';
 import {useStudy} from '../context/StudyContext';
@@ -23,6 +24,8 @@ export function ProtectedTeam({children}:{children:ReactNode}){
   const key='platform'+useId().replace(/\W/g,'');
   const [id]=visibleGuards(guards(state),now);
   if(id==null)return <>{children}</>;
+  const pair=hasCompanion(state.journey?.team?.mount);
+  const offset=pair?740*(heroX/partyWidth-.5):0;
   return <svg width="100%" height="100%" viewBox="0 0 760 760">
     <defs>
       <radialGradient id={key}><stop stopColor="#435c9c" stopOpacity=".42"/><stop offset=".65" stopColor="#1e2948" stopOpacity=".24"/><stop offset="1" stopColor="#060b21" stopOpacity="0"/></radialGradient>
@@ -30,11 +33,11 @@ export function ProtectedTeam({children}:{children:ReactNode}){
     </defs>
     <ellipse cx="380" cy="642" rx="345" ry="96" fill={'url(#'+key+')'}/>
     {[318,302,250].map((r,n)=><ellipse key={r} cx="380" cy="642" rx={r} ry={r*.25} fill="none" stroke="#fde6b1" opacity=".34" strokeWidth={n===1?3.2:1.4} strokeDasharray={n===1?'2 10':undefined}/>)}
-    <svg key={id} x={[115,115,108,102,92,136][id]} y="-12" width="530" height="632" overflow="visible">
+    <svg key={id} x={[115,115,108,102,92,136][id]+offset} y="-12" width="530" height="632" overflow="visible">
       <GuardianArt id={id} paint={guards(state).paint?.[id]} play team/>
     </svg>
-    <ellipse cx="380" cy="672" rx="230" ry="44" fill={'url(#'+key+'hero)'}/>
-    <svg x="10" y="254" width="740" height="498">
+    <ellipse cx={380+offset} cy="672" rx="230" ry="44" fill={'url(#'+key+'hero)'}/>
+    <svg x="10" y={pair?270:254} width="740" height="498">
       {children}
     </svg>
   </svg>;
