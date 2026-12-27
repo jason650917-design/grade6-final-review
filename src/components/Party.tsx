@@ -9,20 +9,21 @@ import {heroIds,heroes,type Hero,type Outfit} from '../utils/gear';
 function Sprite({slot,index,x=0,y=0,size='100%'}:{slot:Slot;index:number;x?:number;y?:number;size?:number|string}){
   const f=frame(slot,index);
   return <svg className="block" x={x} y={y} width={size} height={size} viewBox={f.box} overflow="hidden" role="img" aria-label={names[slot][index]}>
-    <image href={'./'+slot+'.png?v=3d3'} width={f.w} height={f.h}/>
+    <image href={'./'+slot+'.png?v=3d4'} width={f.w} height={f.h}/>
   </svg>;
 }
 
-// Saddle anchors measured in each 444-unit mount cell (5 colossal mythic mounts).
+// Saddle anchors visually calibrated across all 8 colossal mythic mounts (444-unit cell space).
 const saddles=[
-  [202,185,225],[212,152,210],[214,178,220],[192,146,208],[216,198,220]
+  [185,205,195],[190,176,190],[185,212,195],[174,169,190],
+  [185,218,190],[176,196,190],[185,212,195],[185,216,195]
 ];
-const lifts=[404,398,402,396,406];
+const lifts=[404,398,402,396,406,402,404,404];
 const seats={
-  adventurers:[[312,340],[322,325],[312,355],[332,345]],
-  forest:[[312,330],[325,325],[318,350],[325,335]],
-  dawn:[[325,340],[318,325],[315,350],[325,335]],
-  glacier:[[315,345],[322,330],[318,350],[325,340]]
+  adventurers:[[322,338],[335,325],[322,340],[342,332]],
+  forest:[[340,322],[338,320],[330,340],[335,332]],
+  dawn:[[315,345],[320,320],[318,340],[325,335]],
+  glacier:[[315,338],[320,325],[320,340],[328,335]]
 };
 
 const safeIndex=(slot:Slot,i?:number)=>i!=null&&i>=0&&i<names[slot].length?i:undefined;
@@ -63,7 +64,7 @@ export function Team({hero,outfit,party={}}:{hero:Hero;outfit:Outfit;party?:Part
         <ellipse cx={sx} cy={sy+10} rx="44" ry="13" fill="#150818" opacity=".32"/>
         <svg x={sx-hx*scale/627} y={sy-hy*scale/627} width={scale} height={scale}
           viewBox={[(index%2)*627,index<2?0:627,627,627].join(' ')} overflow="hidden">
-          <image href={'./ride-'+look+'.png?v=3d3'} width="1254" height="1254"/>
+          <image href={'./ride-'+look+'.png?v=3d4'} width="1254" height="1254"/>
         </svg>
       </g>
     </g>:<svg x="78" y="24" width="504" height="532"><HeroArt hero={hero} outfit={outfit}/></svg>}
@@ -75,7 +76,7 @@ export function Team({hero,outfit,party={}}:{hero:Hero;outfit:Outfit;party?:Part
   </svg>;
 }
 
-const labels={spirit:'精靈',mount:'坐騎',pet:'神話寵物'};
+const labels={spirit:'精靈',mount:'坐騎',pet:'生肖寵物'};
 const allSlots=['spirit','mount','pet'] as Slot[];
 export function Companions(){
   const {state,follow}=useStudy();
@@ -94,7 +95,7 @@ export function Companions(){
     if(first&&!window.confirm('確定選「'+names[slot][shownIdx]+'」當第一隻夥伴？三類共一次，選定後不能重選。'))return;
     fail(!follow(slot,active?undefined:shownIdx));
   }
-  const gridCols=slot==='pet'?'grid-cols-3':slot==='mount'?'grid-cols-3 sm:grid-cols-5':'grid-cols-4';
+  const gridCols='grid-cols-4';
   return <div className="rounded-2xl border border-white/10 bg-white/5 p-3 sm:p-5 space-y-4">
     <h3 className="text-xl font-bold text-amber-200">星界夥伴</h3>
     <p className="text-sm text-indigo-100">{first?'從 '+total+' 隻中免費任選一隻，三類合計一次。':'已收集 '+ownedTotal+' / '+total+' 隻，每類可帶一隻。'} 其他夥伴須同時達到夥伴等級與指定任務，才能免費領取。</p>

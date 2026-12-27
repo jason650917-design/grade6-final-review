@@ -4,8 +4,8 @@ import {getLevelInfo} from './gamification';
 
 export const names={
   spirit:['蝶翼','星光','天使','惡魔'],
-  mount:['白銀戰馬','玄甲巨龜','夜影豹','銀背猩猩','翡翠巨龍'],
-  pet:['雪絨羊','青玉龍','靈翠蛇']
+  mount:['白銀戰馬','玄甲巨龜','夜影豹','銀背猩猩','翡翠巨龍','太古龍龜','混沌饕餮','赤霄窮奇'],
+  pet:['寶石鼠','翡翠牛','琥珀虎','花月兔','青玉龍','靈翠蛇','流星馬','雪絨羊','金鈴猴','朝陽雞','暖陽犬','桃花豬']
 };
 export type Slot=keyof typeof names;
 export type Party=Partial<Record<Slot,number>>;
@@ -70,8 +70,9 @@ export function frame(k:Slot,i:number){
     return {w:1254,h:1254,box:[x,y,627,627].join(' ')};
   }
   if(k==='mount'){
-    const x=(i%3)*600,y=Math.floor(i/3)*600;
-    return {w:1800,h:1200,box:[x,y,600,600].join(' ')};
+    const x=(i%4)*600,y=Math.floor(i/4)*600;
+    return {w:2400,h:1200,box:[x,y,600,600].join(' ')};
   }
-  return {w:1500,h:500,box:[i*500,0,500,500].join(' ')};
+  const x=(i%4)*500,y=Math.floor(i/4)*500;
+  return {w:2000,h:1500,box:[x,y,500,500].join(' ')};
 }
