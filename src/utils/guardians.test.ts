@@ -36,20 +36,19 @@ it('consumes one pass and 100 stars per guardian, both coexist, extra spins are 
  expect(newDraw(b,'guardian')).toBeUndefined();
  expect(extraSpins(changeGuard(changeGuard(b,0,'toggle',6),0,'toggle',7))).toBe(0);
 });
-it('persists separate paint colors without mutating legacy trials, currency or spins',()=>{
- const s=changeGuard(win(start),0,'buy',123);
- const next=JSON.parse(JSON.stringify(changeGuard(changeGuard(s,0,4,510),1,1,511)));
- expect(guards(next).paint).toEqual({0:4,1:1});
- expect(guards(s).paint).toBeUndefined();
- expect(guards(next).owned).toEqual({0:123});
- expect(guards(next).trial).toEqual({});
- expect(extraSpins(next)).toBe(1);
- expect(balance(next)).toBe(100);
- expect(changeGuard(next,0,6,513)).toBe(next);
- expect(changeGuard(next,2,1,513)).toBe(next);
+it('preserves legacy trial, purchase, history and balance across a reload',()=>{
+ const s=changeGuard(changeGuard(win(start),0,'buy',123),1,'trial',511);
+ const legacy=JSON.parse(JSON.stringify(s));
+ delete legacy.guardians.formation;
+ expect(visibleGuards(guards(legacy),512)).toEqual([0,1]);
+ expect(guards(legacy).owned).toEqual({0:123});
+ expect(guards(legacy).trial).toEqual({1:300511});
+ expect(extraSpins(legacy)).toBe(1);
+ expect(balance(legacy)).toBe(100);
+ expect(changeGuard(legacy,0,'buy',700)).toBe(legacy);
 });
 it('shows only the latest two, restores the previous formation after a trial and keeps all purchases',()=>{
- let s:StudyState={...start,stars:800};
+ let s:StudyState={...start,stars:400};
  for(const i of [0,1,2] as const)s=changeGuard(win(s),i,'buy',101+i);
  expect(visibleGuards(guards(s),120)).toEqual([1,2]);
  s=changeGuard(s,0,'toggle',121);
@@ -58,8 +57,8 @@ it('shows only the latest two, restores the previous formation after a trial and
  expect(visibleGuards(guards(s),123)).toEqual([0,3]);
  expect(visibleGuards(guards(s),300122)).toEqual([0,2]);
  expect(extraSpins(s)).toBe(3);
- for(const i of [3,4,5,6,7] as const)s=changeGuard(win(s),i,'buy',300200+i);
+ s=changeGuard(win(s),3,'buy',300203);
  expect(balance(s)).toBe(0);
- expect(extraSpins(s)).toBe(8);
- expect(visibleGuards(guards(s),300300)).toEqual([6,7]);
+ expect(extraSpins(s)).toBe(4);
+ expect(visibleGuards(guards(s),300300)).toEqual([0,3]);
 });
