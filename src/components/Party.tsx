@@ -9,7 +9,7 @@ import {heroIds,heroes,type Hero,type Outfit} from '../utils/gear';
 function Sprite({slot,index,x=0,y=0,size='100%'}:{slot:Slot;index:number;x?:number;y?:number;size?:number|string}){
   const f=frame(slot,index);
   return <svg className="block" x={x} y={y} width={size} height={size} viewBox={f.box} overflow="hidden" role="img" aria-label={names[slot][index]}>
-    <image href={'./'+slot+'.png'} width={f.w} height={f.h}/>
+    <image href={'./'+slot+'.png?v=3d3'} width={f.w} height={f.h}/>
   </svg>;
 }
 
@@ -63,7 +63,7 @@ export function Team({hero,outfit,party={}}:{hero:Hero;outfit:Outfit;party?:Part
         <ellipse cx={sx} cy={sy+10} rx="44" ry="13" fill="#150818" opacity=".32"/>
         <svg x={sx-hx*scale/627} y={sy-hy*scale/627} width={scale} height={scale}
           viewBox={[(index%2)*627,index<2?0:627,627,627].join(' ')} overflow="hidden">
-          <image href={'./ride-'+look+'.png'} width="1254" height="1254"/>
+          <image href={'./ride-'+look+'.png?v=3d3'} width="1254" height="1254"/>
         </svg>
       </g>
     </g>:<svg x="78" y="24" width="504" height="532"><HeroArt hero={hero} outfit={outfit}/></svg>}
@@ -105,7 +105,7 @@ export function Companions(){
     </div>
     <p className="text-xs text-indigo-100">四個職業共用，點圖可查看條件。</p>
     <div className="flex gap-2">{allSlots.map(k=>
-      <button key={k} aria-pressed={slot===k} className={'flex-1 rounded-xl py-2 text-sm font-bold cursor-pointer transition-colors '+(slot===k?'bg-amber-200 text-slate-900':'bg-white/10 hover:bg-white/15')}
+      <button key={k} aria-pressed={slot===k} className={'flex-1 rounded-xl py-2 text-sm font-bold cursor-pointer '+(slot===k?'bg-amber-200 text-slate-900':'bg-white/10 hover:bg-white/15')}
         onClick={()=>{tab(k);pick(safeIndex(k,j.team[k])??0);fail(false)}}>{labels[k]} {names[k].filter((_,i)=>available(state,k,i)).length}/{names[k].length}</button>)}</div>
     <div className="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] gap-4 items-center">
       <div className="text-center rounded-2xl py-4 px-3 border border-amber-200/20 bg-[radial-gradient(ellipse_at_50%_40%,rgba(99,102,241,0.38),rgba(15,23,42,0.95)_75%)] shadow-inner space-y-2">

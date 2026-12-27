@@ -29,7 +29,7 @@ export function HeroArt({hero,outfit}:{hero:Hero;outfit:Outfit}) {
     <g className="hero-idle">
       <svg x={sx} y={sy} width={width} height={height}
         viewBox={[f.x,f.y,f.width,f.height].join(' ')} overflow="hidden">
-        <image href={'./'+f.file+'.png'} width={f.w} height={f.h}/>
+        <image href={'./'+f.file+'.png?v=3d3'} width={f.w} height={f.h}/>
       </svg>
     </g>
   </svg>;
