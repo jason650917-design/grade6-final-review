@@ -35,7 +35,7 @@ it('shows the release notes and keeps just one guardian in the gallery after swi
   fireEvent.click(screen.getByText('網站更新紀錄'));
   expect(screen.getByText(/每次只有一隻站在角色正後方/)).toBeTruthy();
   fireEvent.click(screen.getByText('角色展示廳'));
-  const active=()=>document.querySelectorAll('svg[aria-label] > image[href^="./assets/"]');
+  const active=()=>document.querySelectorAll('svg[aria-label] > image[href^="./assets/"][href*=".webp"]');
   expect(active()).toHaveLength(7); // six gallery cards and exactly one in the scene
   fireEvent.click(screen.getByText('切換守護神'));
   expect(active()).toHaveLength(7);

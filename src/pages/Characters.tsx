@@ -32,7 +32,7 @@ function Picker({hero,onPick}:{hero:Hero;onPick:(id:Hero)=>void}) {
       className={'flex flex-col items-center gap-1 rounded-xl border-2 p-1.5 font-bold text-xs sm:text-sm cursor-pointer transition-all '+(id===hero?'border-amber-300 bg-indigo-900/90 text-amber-200 shadow-md shadow-amber-400/20':'border-white/10 bg-white/5 hover:bg-white/15 hover:border-white/25')}>
       <span className="block w-12 h-12 sm:w-14 sm:h-14 rounded-lg bg-gradient-to-b from-indigo-950/90 to-slate-900/90 border border-white/10 overflow-hidden">
         <svg viewBox={(heroIds.indexOf(id)*384)+' 0 384 384'} className="block w-full h-full" aria-hidden="true">
-          <image href="./adventurers.png?v=team1227" width="1536" height="1024"/>
+          <image href="./assets/party-adventurers.png" width="1536" height="1024"/>
         </svg>
       </span>
       {heroes[id].name}

@@ -9,7 +9,7 @@ import {heroes,type Hero,type Outfit} from '../utils/gear';
 function Sprite({slot,index,x=0,y=0,size='100%'}:{slot:Slot;index:number;x?:number;y?:number;size?:number|string}){
   const f=frame(slot,index);
   return <svg className="block" x={x} y={y} width={size} height={size} viewBox={f.box} overflow="hidden" role="img" aria-label={names[slot][index]}>
-    <image href={'./'+slot+'.png?v=team1227'} width={f.w} height={f.h}/>
+    <image href={'./assets/party-'+slot+'.png'} width={f.w} height={f.h}/>
   </svg>;
 }
 

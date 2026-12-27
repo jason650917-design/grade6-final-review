@@ -28,7 +28,7 @@ export function HeroArt({hero,outfit}:{hero:Hero;outfit:Outfit}) {
     <ellipse cx="500" cy="966" rx="397" ry="55" fill={'url(#'+shadow+')'}/>
     <svg x={(1000-width)/2} y={f.file==='adventurers'?76:26} width={width} height="950"
       viewBox={[f.x,f.y,f.width,f.height].join(' ')} overflow="hidden">
-      <image href={'./'+f.file+'.png?v=team1227'} width={f.w} height={f.h}/>
+      <image href={'./assets/party-'+f.file+'.png'} width={f.w} height={f.h}/>
     </svg>
   </svg>;
 }

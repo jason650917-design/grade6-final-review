@@ -69,7 +69,8 @@ export function frame(k:Slot,i:number){
   const cols=k==='spirit'?2:4;
   const [w,h]=k==='mount'?[1774,887]:k==='pet'?[1448,1086]:[1254,1254];
   const dx=w/cols,row=Math.floor(n/cols);
-  const y=(r:number)=>k==='pet'&&r===1?360:Math.round(r*dx);
+  // Leave space above the dragon horns in row two.
+  const y=(r:number)=>k==='pet'&&r===1?353:Math.round(r*dx);
   const x=Math.round(n%cols*dx);
   return {w,h,box:[x,y(row),Math.round((n%cols+1)*dx)-x,y(row+1)-y(row)].join(' ')};
 }
