@@ -91,6 +91,9 @@ export interface QuestionAttemptStat {
 }
 
 export interface QuizAttempt {
+  credits?:string[];
+  questionIds?:string[];
+  correctIds?:string[];
   planId?:string;
   id: string;
   mode: 'practice' | 'mock' | 'mistake';
@@ -180,6 +183,7 @@ export interface StudyState {
   medals?: Partial<Record<import("../utils/missions").TaskId,boolean>>;
   bonusHistory?: import('../utils/missions').Bonus[];
   rewardedLevel?: number;
+  rewardAudit?:import("../utils/reconcile").Audit;
   masteryBonuses?: string[];
   starGifts?: import('../utils/family').Gift[];
   draws?: import('../utils/wheel').Draw[];

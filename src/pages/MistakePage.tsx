@@ -49,14 +49,15 @@ export const MistakePage: React.FC<MistakePageProps> = ({ onStartMistakeDrill })
       );
   }, [state.mistakes, questionMap]);
 
-  const activeCount = enrichedMistakes.filter((m) => !m.record.mastered).length;
+  const available=useMemo(()=>new Set(activeQuestions.map(q=>q.id)),[activeQuestions]);
+  const activeCount = enrichedMistakes.filter(m=>!m.record.mastered && available.has(m.question.id)).length;
   const masteredCount = enrichedMistakes.filter((m) => m.record.mastered).length;
 
   const filteredMistakes = useMemo(() => {
     return enrichedMistakes
       .filter(({ record, question }) => {
         if (subjectFilter !== 'all' && question.subjectId !== subjectFilter) return false;
-        if (statusFilter === 'active' && record.mastered) return false;
+        if (statusFilter === 'active' && (record.mastered || !available.has(question.id))) return false;
         if (statusFilter === 'mastered' && !record.mastered) return false;
         return true;
       })
@@ -66,9 +67,9 @@ export const MistakePage: React.FC<MistakePageProps> = ({ onStartMistakeDrill })
         }
         return b.record.lastWrongAt - a.record.lastWrongAt;
       });
-  }, [enrichedMistakes, subjectFilter, statusFilter, sortBy]);
+  }, [enrichedMistakes, subjectFilter, statusFilter, sortBy,available]);
 
-  const available=new Set(activeQuestions.map(q=>q.id));
+
   const activeIdsInFilter = filteredMistakes
     .filter((m) => !m.record.mastered&&available.has(m.question.id))
     .map((m) => m.question.id);
@@ -104,18 +105,18 @@ export const MistakePage: React.FC<MistakePageProps> = ({ onStartMistakeDrill })
       {/* KPI Strip */}
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
         <div className="bg-white rounded-2xl border border-[#E7E2D8] p-4">
-          <p className="text-xs font-bold text-slate-500">待克服錯題</p>
+          <p className="text-xs font-bold text-slate-500">待訂正錯題</p>
           <p className="text-2xl font-black font-mono-num text-rose-600 mt-1">{activeCount} 題</p>
         </div>
         <div className="bg-white rounded-2xl border border-[#E7E2D8] p-4">
-          <p className="text-xs font-bold text-slate-500">已標記學會</p>
+          <p className="text-xs font-bold text-slate-500">已訂正</p>
           <p className="text-2xl font-black font-mono-num text-emerald-600 mt-1">{masteredCount} 題</p>
         </div>
         <div className="col-span-2 sm:col-span-1 bg-white rounded-2xl border border-[#E7E2D8] p-4">
           <p className="text-xs font-bold text-slate-500">特訓獎勵</p>
           <p className="text-sm font-bold text-slate-800 mt-1.5 flex items-center gap-1">
             <Sparkles className="w-4 h-4 text-amber-500" />
-            每題首次學會 +10 XP
+            首次訂正答對另加 10 XP
           </p>
         </div>
       </div>
@@ -155,8 +156,8 @@ export const MistakePage: React.FC<MistakePageProps> = ({ onStartMistakeDrill })
           <div className="inline-flex p-1 rounded-xl bg-[#FAF8F4] border border-[#E7E2D8] text-xs font-bold">
             {(
               [
-                { id: 'active', label: '待克服' },
-                { id: 'mastered', label: '已學會' },
+                { id: 'active', label: '待訂正' },
+                { id: 'mastered', label: '已訂正' },
                 { id: 'all', label: '全部' },
               ] as const
             ).map((tab) => (
@@ -189,7 +190,7 @@ export const MistakePage: React.FC<MistakePageProps> = ({ onStartMistakeDrill })
         <div className="bg-white rounded-3xl border border-[#E7E2D8] p-12 text-center space-y-2">
           <CheckCircle2 className="w-12 h-12 text-emerald-500 mx-auto" />
           <h3 className="font-extrabold text-slate-900 text-lg">
-            {statusFilter === 'active' ? '目前篩選條件下沒有待克服的錯題！' : '還沒有符合條件的紀錄'}
+            {statusFilter === 'active' ? '目前篩選條件下沒有待訂正的錯題！' : '還沒有符合條件的紀錄'}
           </h3>
           <p className="text-sm text-slate-500">
             去做幾題測驗挑戰自己，答錯的題目會自動出現在這裡幫助你複習。
@@ -235,7 +236,7 @@ export const MistakePage: React.FC<MistakePageProps> = ({ onStartMistakeDrill })
                       className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-colors bg-slate-100 hover:bg-slate-200 text-slate-700"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
-                      放回待克服
+                      放回待訂正
                     </button>
                   ) : (
                     <button
@@ -250,7 +251,7 @@ export const MistakePage: React.FC<MistakePageProps> = ({ onStartMistakeDrill })
                       className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-colors bg-rose-600 hover:bg-rose-700 text-white"
                     >
                       <Play className="w-3.5 h-3.5 fill-current" />
-                      重測這題（答對才消錯）
+                      重測這題（答對即移出）
                     </button>
                   )}
                 </div>
@@ -313,7 +314,7 @@ export const MistakePage: React.FC<MistakePageProps> = ({ onStartMistakeDrill })
                       {record.lastUserAnswer === SELF_FAIL_TOKEN
                         ? '手寫自評：待加強'
                         : record.lastUserAnswer === SELF_PASS_TOKEN
-                          ? '手寫自評：已學會'
+                          ? '手寫自評：已訂正'
                           : question.type === 'multi' && record.lastUserAnswer
                             ? parseMultiSelection(record.lastUserAnswer).join('、')
                             : record.lastUserAnswer || '（未作答）'}

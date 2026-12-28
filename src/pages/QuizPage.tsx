@@ -28,10 +28,11 @@ import {
   QuizLaunchConfig,
   SubjectId,
 } from '../types/study';
+import {newRewards} from '../utils/reconcile';
 import {
   SELF_FAIL_TOKEN,
   SELF_PASS_TOKEN,
-  calculateQuizRewards,
+
   checkAnswer,
   encodeMultiSelection,
   parseMultiSelection,
@@ -122,6 +123,8 @@ export const QuizPage: React.FC<QuizPageProps> = ({
   const submitted = useRef(false);
   const planRef=useRef<string|undefined>(undefined);
   const omitted=useRef(false);
+  const previousCorrect=useRef(new Set<string>());
+  const startXp=useRef(0);
   const startStars = useRef(0);
   const fillInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -218,6 +221,8 @@ export const QuizPage: React.FC<QuizPageProps> = ({
     submitted.current=false;
     planRef.current=launchConfig?.planId;
     omitted.current=false;
+    previousCorrect.current=new Set(Object.keys(state.questionStats).filter(id=>state.questionStats[id].correctCount>0));
+    startXp.current=state.xp;
     startStars.current=state.stars;
     setSessionTitle(title);
     setSessionPaperId(paperId);
@@ -310,12 +315,13 @@ export const QuizPage: React.FC<QuizPageProps> = ({
     const isPerfectSinglePass =
       !omitted.current && wrongCount === 0 && targetQuestions.length === sessionQuestions.length;
 
-    const rewards = calculateQuizRewards({
-      mode,
-      totalQuestions: targetQuestions.length,
-      correctCount,
-      maxCombo: bestSessionCombo,
-    });
+    const credits=new Set<string>();
+    const correctIds=targetQuestions.filter(q=>checkAnswer(q,answers[q.id]??'')).map(q=>q.id);
+    const rewards=newRewards(mode,targetQuestions.map(q=>{
+      if(q.type==='selfcheck'||!correctIds.includes(q.id)||previousCorrect.current.has(q.id)||credits.has(q.id))return false;
+      credits.add(q.id);
+      return true;
+    }));
 
     const graded = new Map(targetQuestions.filter(q=>q.type!=='selfcheck').map(q=>[q.id,checkAnswer(q,answers[q.id]??'')]));
     const attempt: QuizAttempt = {
@@ -329,7 +335,8 @@ export const QuizPage: React.FC<QuizPageProps> = ({
       unitIds: Array.from(new Set(targetQuestions.map((q) => q.unitId))),
       totalQuestions: targetQuestions.length,
       correctCount,
-      score: rewards.score,
+      score: Math.round(100*correctCount/targetQuestions.length),
+      credits:[...credits],correctIds,questionIds:targetQuestions.map(q=>q.id),
       durationSeconds: elapsedSeconds,
       earnedXp: rewards.earnedXp,
       earnedStars: rewards.earnedStars,
@@ -803,6 +810,7 @@ export const QuizPage: React.FC<QuizPageProps> = ({
             </div>
           </div>
 
+          <p className="mt-3 text-sm">首次答對計獎 {lastResult.credits?.length??0} 題。重練與自評保留成績，不重複計獎。{state.xp-startXp.current>lastResult.earnedXp && '含首次訂正共 +'+(state.xp-startXp.current)+' XP'}</p>
           {state.stars-startStars.current>lastResult.earnedStars &&
             <p className="mt-3 font-bold text-emerald-800">任務與升級另得 ★ {state.stars-startStars.current-lastResult.earnedStars}，本次共獲得 ★ {state.stars-startStars.current}</p>}
           {/* Per-unit breakdown */}
@@ -1569,7 +1577,7 @@ export const QuizPage: React.FC<QuizPageProps> = ({
                   <span className="text-emerald-800">答對了！表現很棒！</span>
                   {mode === 'mistake' && (
                     <span className="ml-auto text-xs bg-emerald-600 text-white px-2.5 py-0.5 rounded-full">
-                      {state.mistakes[currentQuestion.id]?.mastered?'已完成複習':'複習進度 '+(state.mistakes[currentQuestion.id]?.reviewStep??0)+' / 4'}
+                      {state.mistakes[currentQuestion.id]?.mastered?'已訂正 · 間隔複習另計':'複習進度 '+(state.mistakes[currentQuestion.id]?.reviewStep??0)+' / 4'}
                     </span>
                   )}
                 </>

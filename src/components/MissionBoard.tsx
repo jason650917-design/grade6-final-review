@@ -46,7 +46,7 @@ export function MissionBoard({start}:{start?:(mode:'practice'|'mock'|'mistake')=
         </div>;
       })}
     </div>
-    <p className="text-xs leading-relaxed text-slate-600">每日每項限領一次，自動入帳。每項任務同題只算一次，略過空白作答與自評題。模考至少 10 道自動判分題，以這些題目的正確率計分，空白算錯。個人題數目標每 5 題加 1 星，不滿 5 題進位，最多 6 星。</p>
+    <p className="text-xs leading-relaxed text-slate-600">每日每項限領一次，自動入帳。同題重練不再計獎，首次答對或首次訂正才計入答對任務，略過空白作答與自評題。模考至少 10 道自動判分題，以這些題目的正確率計分，空白算錯。個人題數目標每 5 題加 1 星，不滿 5 題進位，最多 6 星。</p>
     <div className="flex flex-wrap gap-1 justify-between p-3 rounded-xl text-sm bg-indigo-950 text-white">
       <b>再得 {lv.nextLevelXp-lv.currentXp} XP 升到 Lv.{lv.level+1}</b>
       <b className="text-amber-200">★ +{levelStars(lv.level+1)}　另送 1 次抽獎</b>

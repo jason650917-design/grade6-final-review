@@ -86,7 +86,7 @@ it('uses Taiwan calendar dates and advances only once per due date',()=>{
    const midnight=(dayOf(start)+day)*86400000-28800000;
    expect(review(m,midnight-1).reviewStep).toBe(i);
    m=review(m,midnight);
-   expect(m.mastered).toBe(day===14);
+   expect(m.mastered).toBe(true);
    expect(review(m,midnight+1000).reviewStep).toBe(i+1);
  }
 });
@@ -133,4 +133,30 @@ it('resolves reports with a shared key while preserving the second profile',asyn
  act(()=>ctx.switchProfile('anzhu'));
  expect(ctx.activeQuestions.find(a=>a.id===q.id)?.answer).toBe(answer);
  expect(localStorage.getItem(STORAGE_KEY+'_anzhu')).toBe(second);
+});
+
+it('clears the pending count immediately, preserves spaced reviews and blocks repeat payouts after reload',()=>{
+ vi.stubGlobal('fetch',vi.fn(()=>new Promise(()=>{})));vi.stubGlobal('scrollTo',vi.fn());
+ const q=bank.find(q=>q.type==='fill')!;
+ let ctx!:ReturnType<typeof useStudy>;
+ const config={subjectId:'all' as const,mode:'mistake' as const,customQuestionIds:[q.id],preserveOrder:true};
+ function Start(){
+   ctx=useStudy();
+   return <QuizPage launchConfig={config} onClearLaunchConfig={()=>{}} onBackDashboard={()=>{}}/>;
+ }
+ function run(answer:string,remaining:number){
+   const v=render(<StudyProvider><Start/></StudyProvider>);
+   fireEvent.change(screen.getByPlaceholderText('輸入答案...'),{target:{value:answer}});
+   fireEvent.click(screen.getByText('送出對答案'));
+   expect(ctx.activeMistakeCount).toBe(remaining);
+   fireEvent.click(screen.getByText('查看測驗結果'));
+   v.unmount();
+ }
+ run('wrong-xyz',1);run(q.answer,0);
+ expect(ctx.state.xp).toBe(25);
+ expect(ctx.state.stars).toBe(3);
+ expect(ctx.state.mistakes[q.id].reviewStep).toBe(0);
+ run(q.answer,0);run('wrong-xyz',1);run(q.answer,0);
+ expect(ctx.state.quizHistory[0]).toMatchObject({score:100,earnedXp:0,earnedStars:0});
+ expect(ctx.state.xp).toBe(25);expect(ctx.state.stars).toBe(3);
 });

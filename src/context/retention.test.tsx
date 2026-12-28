@@ -91,13 +91,13 @@ it('settles individual missions, level bonuses and normal quiz earnings across r
     ctx.toggleFlashcardMastered('fc');
     ctx.toggleFlashcardMastered('fc');
   });
-  expect(ctx.state.xp).toBe(145);
-  expect(ctx.state.stars).toBe(25);
+  expect(ctx.state.xp).toBe(195);
+  expect(ctx.state.stars).toBe(26);
   const attempt={id:'mock-123',mode:'mock' as const,subjectId:'all' as const,unitIds:[],totalQuestions:10,
     correctCount:9,gradedCount:10,gradedCorrect:9,score:90,durationSeconds:60,earnedXp:100,earnedStars:3,maxCombo:3,completedAt:Date.now(),unitBreakdown:{}};
   act(()=>{ctx.completeQuizSession(attempt);ctx.completeQuizSession(attempt)});
   expect(ctx.state.stars).toBe(33);
-  expect(ctx.state.xp).toBe(245);
+  expect(ctx.state.xp).toBe(295);
   expect(ctx.state.quizHistory).toHaveLength(1);
   v.unmount();openSite();
   expect(ctx.state.stars).toBe(33);

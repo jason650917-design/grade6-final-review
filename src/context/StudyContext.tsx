@@ -3,6 +3,7 @@ import {useRules} from '../utils/rules';
 import {review,pending} from '../utils/learning';
 import {cloud,profile,saveCloud,switchCloud} from "../utils/cloud";
 import {gain,select,type Slot} from "../utils/party";
+import {reconcile} from '../utils/reconcile';
 import {answerMission,mockMission,payLevels} from '../utils/missions';
 import { familyUpdate, type FamilyAction } from '../utils/family';
 import { changeGear, type GearId, type Hero, heroIds } from '../utils/gear';
@@ -331,7 +332,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (previous) {
         const saved = JSON.parse(previous);
         if (!saved || typeof saved !== 'object' || Array.isArray(saved)) throw new Error('Invalid profile');
-        if (['starGifts','familyCoupons','prizeList','journey','guardians','positions','fixes','plan','reports'].some(k=>
+        if (['rewardAudit','starGifts','familyCoupons','prizeList','journey','guardians','positions','fixes','plan','reports'].some(k=>
           JSON.stringify(saved[k])!==JSON.stringify(loadedSnapshot.current[k as keyof StudyState]))) {
           throw new Error('Profile rewards changed in another tab');
         }
@@ -346,6 +347,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           throw new Error('Prize history changed in another tab');
         }
       }
+      if(previous!==lastSavedRaw.current)throw Error('Another tab saved newer progress');
       const serialized = JSON.stringify(state);
       window.localStorage.setItem(key, serialized);
       saveCloud(activeProfileId,state);
@@ -356,6 +358,12 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setSaveError(true);
     }
   }, [state, activeProfileId]);
+
+  useEffect(()=>{
+    if(state.rewardAudit)return;
+    if(!state.quizHistory.some(a=>!a.credits)&&!Object.values(state.mistakes).some(m=>m.correctStreak>0&&!m.mastered))return;
+    setState(reconcile);
+  },[activeProfileId,state.rewardAudit,state.quizHistory]);
 
   const dismissToast = useCallback((id: string) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
@@ -502,10 +510,15 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         masteredQuestionIds: nextMasteredQuestions,
       };
       if(selfCheck || !userAnswer.trim()) return updated;
+      const old=prev.questionStats?.[questionId];
+      if(old?.correctCount||(!isCorrect&&old?.attempts))return updated;
       const repair=!!existingMistake && !existingMistake.mastered && (existingMistake.correctStreak??0)===0;
-      return answerMission(updated,questionId,isCorrect,repair,today);
+      const mission=answerMission(updated,questionId,isCorrect,repair,today);
+      const key='q:'+questionId;
+      if(!isCorrect||!repair||prev.masteryBonuses?.includes(key))return mission;
+      return applyBadgeAndLevelCheck(prev.xp,{...mission,xp:prev.xp+10,masteryBonuses:[...(prev.masteryBonuses??[]),key]});
     });
-  }, []);
+  }, [applyBadgeAndLevelCheck]);
 
   const completeQuizSession = useCallback(
     (attempt: QuizAttempt) => {
@@ -534,7 +547,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           perfectPaperIds: nextPerfectPapers,
           quizHistory: [attempt, ...prev.quizHistory].slice(0, 60),
         };
-        const settled=attempt.mode==='mock'?mockMission(nextState,attempt.gradedCount??0,attempt.gradedCorrect??0,today):nextState;
+        const settled=attempt.mode==='mock'&&!attempt.partial&&(!attempt.credits||attempt.credits.length===attempt.gradedCorrect)?mockMission(nextState,attempt.gradedCount??0,attempt.gradedCorrect??0,today):nextState;
         return applyBadgeAndLevelCheck(prev.xp, settled, attempt);
       });
     },
@@ -965,8 +978,8 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const effectiveTeacherPinHash = state.teacherPinHash ?? remoteContent?.teacherPinHash;
 
   const activeMistakeCount = useMemo(
-    () => Object.values(state.mistakes).filter((m) => !m.mastered).length,
-    [state.mistakes],
+    () => activeQuestions.filter(q=>state.mistakes[q.id]&&!state.mistakes[q.id].mastered).length,
+    [state.mistakes,activeQuestions],
   );
 
   const subjectStats = useMemo<SubjectStat[]>(() => {
@@ -1024,7 +1037,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (m.mastered) return;
       const q = questionMap.get(m.questionId);
       if (q) {
-        unitMistakes.set(q.unitId, (unitMistakes.get(q.unitId) ?? 0) + m.wrongCount);
+        unitMistakes.set(q.unitId, (unitMistakes.get(q.unitId) ?? 0) + 1);
       }
     });
 

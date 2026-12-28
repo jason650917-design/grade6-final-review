@@ -108,6 +108,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
   return (
     <div className="space-y-6">
+      {state.rewardAudit&&<AuditCard a={state.rewardAudit}/>}
       {/* Hero Banner */}
       <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white p-6 sm:p-8 shadow-lg">
         <div className="absolute -top-16 -right-16 w-64 h-64 rounded-full bg-blue-500/15 blur-2xl pointer-events-none" />
@@ -340,8 +341,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             </div>
             <h3 className="font-bold text-slate-900 text-base">
               {activeMistakeCount > 0
-                ? `目前有 ${activeMistakeCount} 題待克服錯題`
-                : '太棒了！目前沒有待克服的錯題'}
+                ? `目前有 ${activeMistakeCount} 題待訂正錯題`
+                : '太棒了！目前沒有待訂正的錯題'}
             </h3>
             <p className="text-xs text-slate-500">
               {activeMistakeCount > 0
@@ -372,7 +373,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 <p className="text-xs text-slate-500">
                   {weakestUnit.subject.name}（{weakestUnit.subject.publisher}）
                   {weakestUnit.activeMistakes > 0
-                    ? `・累積 ${weakestUnit.activeMistakes} 次錯題`
+                    ? `・累積 ${weakestUnit.activeMistakes} 題待訂正`
                     : ''}
                   {weakestUnit.accuracyPct !== null
                     ? `・正確率 ${weakestUnit.accuracyPct}%`
@@ -641,3 +642,16 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
     </div>
   );
 };
+
+function AuditCard({a}:{a:import('../utils/reconcile').Audit}){
+ const signed=(n:number)=>n>0?'+'+n:String(n);
+ return <details className="rounded-2xl border border-indigo-200 bg-white p-4 text-sm text-slate-700">
+  <summary className="font-bold cursor-pointer text-indigo-900">獎勵回溯明細 · {signed(a.afterStars-a.beforeStars)} 星 · {signed(a.afterXP-a.beforeXP)} XP · 移出 {a.repaired} 題已訂正</summary>
+  <div className="space-y-2 pt-3">
+   <p>核對 {a.checked} 場。累計星星 {a.beforeStars} → {a.afterStars}，XP {a.beforeXP} → {a.afterXP}。首次訂正補發 {a.bonus} XP，任務扣回 {a.missionDebit} 星，重算升級扣回 {a.levelDebit} 星。</p>
+   <p>逐題統計共 {a.totalRepeat} 次重複答對。跨場可確認的重複基礎獎勵另扣 {a.extraXP} XP。未能對應獎勵的重複答對 {a.unassigned} 次，未扣款。缺少場次明細的作答 {a.missing} 次。</p>
+   <p>保留原始成績與兌換紀錄。每題僅首次答對計獎，訂正與間隔複習分開計算。歷史場次顯示當時發放金額。</p>
+   <div className="max-h-48 overflow-auto">{a.rows.map(r=><p key={r.id}>{new Date(Number(r.id.replace('quiz-',''))).toLocaleString('zh-TW')} · 重複 {r.repeat} 題 · 扣回 {r.stars} 星、{r.xp} XP</p>)}</div>
+  </div>
+ </details>;
+}

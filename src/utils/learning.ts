@@ -4,12 +4,12 @@ export const days=[1,3,7,14];
 export const dayOf=(at:number)=>Math.floor((at+28800000)/86400000);
 export function dueDay(m:MistakeRecord){return Math.max(dayOf(m.lastWrongAt)+(days[m.reviewStep??0]??Infinity),(m.reviewedDay??-1)+1)}
 export function review(m:MistakeRecord,now:number){
-  if(m.mastered)return {...m,correctStreak:m.correctStreak+1};
+
   const reviewStep=(m.reviewStep??0)+(dayOf(now)>=dueDay(m)?1:0);
-  return {...m,correctStreak:m.correctStreak+1,reviewedDay:dayOf(now),reviewStep,mastered:reviewStep>=4};
+  return {...m,correctStreak:m.correctStreak+1,reviewedDay:dayOf(now),reviewStep,mastered:true};
 }
 export function dueIds(state:StudyState,pool:Question[],now:number){
-  return pool.map(q=>q.id).filter(id=>{const m=state.mistakes[id];return m&&!m.mastered&&dueDay(m)<=dayOf(now)})
+  return pool.map(q=>q.id).filter(id=>{const m=state.mistakes[id];return m&&(!m.mastered||m.reviewStep!=null)&&dueDay(m)<=dayOf(now)})
   .sort((a,b)=>dueDay(state.mistakes[a])-dueDay(state.mistakes[b]));
 }
 export function pending(s:StudyState,id:string,rules:Record<string,Ruling>){
