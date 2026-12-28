@@ -360,7 +360,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, [state, activeProfileId]);
 
   useEffect(()=>{
-    if(state.rewardAudit?.cutoff===cutoff)return;
+    if(state.rewardAudit?.cutoff===cutoff&&state.rewardAudit.matched)return;
     if(!state.rewardAudit&&!state.quizHistory.some(a=>!a.credits)&&!Object.values(state.mistakes).some(m=>m.correctStreak>0&&!m.mastered))return;
     setState(reconcile);
   },[activeProfileId,state.rewardAudit,state.quizHistory]);

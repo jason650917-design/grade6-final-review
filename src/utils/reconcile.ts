@@ -1,10 +1,11 @@
 import type {StudyState,QuizAttempt} from '../types/study';
+import {BUILTIN_QUESTIONS} from '../data';
 import {calculateQuizRewards} from './quizEngine';
 import {getLevelInfo} from './gamification';
 import {levelStars} from './missions';
 
 export type Adjustment={id:string;repeat:number;xp:number;stars:number};
-export type Audit={beforeXP:number;beforeStars:number;afterXP:number;afterStars:number;checked:number;missing:number;repaired:number;cutoff:number;restoreXP:number;restoreStars:number;valid:boolean;firstAt?:number;lastAt?:number;levelDebit:number;extraStars:number;rows:Adjustment[];extraXP:number;totalRepeat:number};
+export type Audit={matched?:boolean;singles?:number;singleRepeats?:number;beforeXP:number;beforeStars:number;afterXP:number;afterStars:number;checked:number;missing:number;repaired:number;cutoff:number;restoreXP:number;restoreStars:number;valid:boolean;firstAt?:number;lastAt?:number;levelDebit:number;extraStars:number;rows:Adjustment[];extraXP:number;totalRepeat:number};
 
 // Preserve the original score. An already rewarded answer breaks a paid combo.
 export function rewardFor(mode:QuizAttempt['mode'],total:number,correct:number,combo:number){
@@ -41,7 +42,7 @@ function bestPayable(list:{q:QuizAttempt;cap:number}[],n:number){
 
 export function reconcile(input:StudyState):StudyState{
   const prior=input.rewardAudit;
-  if(prior?.cutoff===cutoff)return input;
+  if(prior?.matched&&prior.cutoff===cutoff)return input;
   // Reverse the net effect of the superseded audit, not the account itself.
   const restoreXP=prior?prior.beforeXP-prior.afterXP:0;
   const restoreStars=prior?prior.beforeStars-prior.afterStars:0;
@@ -60,7 +61,9 @@ export function reconcile(input:StudyState):StudyState{
   const valid=stats.length>0&&stats.every(v=>v.firstAttemptAt>0&&v.lastAttemptAt>=v.firstAttemptAt&&v.correctCount+v.wrongCount===v.attempts)
     &&stats.reduce((n,v)=>n+v.correctCount,0)===s.totalCorrect&&stats.reduce((n,v)=>n+v.attempts,0)===s.totalAnswered
     &&history.reduce((n,q)=>n+q.correctCount,0)<=s.totalCorrect;
-  const candidates=stats.filter(v=>v.correctCount>0);
+  const units=new Map(BUILTIN_QUESTIONS.map(q=>[q.id,q.unitId]));
+  const candidates=Object.entries(s.questionStats??{}).filter(([,v])=>v.correctCount>0).map(([id,v])=>({...v,id,unit:units.get(id)}));
+  const choices=new Map<string,string[]>();
   const rows:Adjustment[]=[],list:{q:QuizAttempt;cap:number}[]=[];
   let prev=Math.max(0,...s.quizHistory.filter(q=>q.completedAt<=cutoff).map(q=>q.completedAt));
   // With a truncated history never assume that a session began at 18:00.
@@ -75,7 +78,9 @@ export function reconcile(input:StudyState):StudyState{
     if(q.earnedXp!==original.earnedXp||q.earnedStars!==original.earnedStars)continue;
     let cap=q.correctCount;
     if(valid){
-      const pool=possible(prev,q.completedAt);
+      const pool=possible(prev,q.completedAt).filter(v=>!v.unit||!q.unitIds?.length||q.unitIds.includes(v.unit));
+      choices.set(q.id,pool.filter(v=>q.firstTryCorrectCount==null||
+        (v.firstTryCorrect?q.firstTryCorrectCount>0:q.firstTryCorrectCount<q.correctCount)).map(v=>v.id));
       const first=pool.filter(v=>v.firstTryCorrect).length;
       const f=q.firstTryCorrectCount;
       cap=f!=null&&f>=0&&f<=q.correctCount?Math.min(f,first)+Math.min(q.correctCount-f,pool.length-first):Math.min(pool.length,q.correctCount);
@@ -95,8 +100,34 @@ export function reconcile(input:StudyState):StudyState{
     retryCap+=Math.min(cap,f==null?cap:q.correctCount-f);
   }
   const sum=list.reduce((n,r)=>n+r.cap,0);
-  const unique=valid?Math.min(sum,Math.min(first,firstCap)+Math.min(pool.length-first,retryCap)):sum;
-  const {extraXP,extraStars}=bestPayable(list,unique);
+  // Match each potentially payable answer to a different question. If IDs
+  // were not recorded, allow every plausible candidate, never assume the
+  // specific identity of a repeated question from a score alone.
+  function maxUnique(group:typeof list){
+    const slots:string[][]=[];
+    for(const {q,cap} of group){
+      if(slots.length+cap>1500)return group.reduce((n,item)=>n+item.cap,0);
+      for(let i=0;i<cap;i++)slots.push(choices.get(q.id)??[]);
+    }
+    const owner=new Map<string,number>();
+    function assign(i:number,seen:Set<string>):boolean{
+      for(const id of slots[i]){
+        if(seen.has(id))continue;
+        seen.add(id);
+        const j=owner.get(id);
+        if(j==null||assign(j,seen)){owner.set(id,i);return true}
+      }
+      return false;
+    }
+    slots.forEach((_,i)=>assign(i,new Set()));
+    return owner.size;
+  }
+  const unique=valid?Math.min(sum,maxUnique(list),Math.min(first,firstCap)+Math.min(pool.length-first,retryCap)):sum;
+  const singles=list.filter(r=>r.q.totalQuestions===1);
+  const singlesMax=valid?maxUnique(singles):singles.reduce((n,r)=>n+r.cap,0);
+  const singleRepeats=singles.reduce((n,r)=>n+r.q.correctCount,0)-singlesMax;
+  const solo=bestPayable(singles,singlesMax),all=bestPayable(list,unique);
+  const extraXP=Math.max(solo.extraXP,all.extraXP),extraStars=Math.max(solo.extraStars,all.extraStars);
   const debit=rows.reduce((n,r)=>n+r.xp,extraXP);
   const xp=Math.max(0,s.xp-debit);
   const level=getLevelInfo(xp).level;
@@ -116,6 +147,7 @@ export function reconcile(input:StudyState):StudyState{
   if(s.journey)next.journey={...s.journey,xp:Math.max(0,s.journey.xp+xp-input.xp)};
   while(next.rewardedLevel&&revoked.has(next.rewardedLevel))next.rewardedLevel--;
   const totalRepeat=list.reduce((n,r)=>n+r.q.correctCount,0)-unique;
-  return {...next,rewardAudit:{cutoff,restoreXP,restoreStars,beforeXP:s.xp,beforeStars:s.stars,afterXP:xp,afterStars:stars,checked:list.length,
+  return {...next,rewardAudit:{cutoff,matched:true,singles:singles.length,singleRepeats,
+    restoreXP:prior?.cutoff===cutoff?prior.restoreXP:restoreXP,restoreStars:prior?.cutoff===cutoff?prior.restoreStars:restoreStars,beforeXP:s.xp,beforeStars:s.stars,afterXP:xp,afterStars:stars,checked:list.length,
     missing:history.length-list.length,repaired,levelDebit,rows,extraXP,extraStars,totalRepeat,valid,firstAt:history[0]?.completedAt,lastAt:history[history.length-1]?.completedAt}};
 }

@@ -649,7 +649,7 @@ function AuditCard({a}:{a:import('../utils/reconcile').Audit}){
   <summary className="font-bold cursor-pointer text-indigo-900">獎勵回溯明細 · {signed(a.afterStars-a.beforeStars)} 星 · {signed(a.afterXP-a.beforeXP)} XP · 移出 {a.repaired} 題已訂正</summary>
   <div className="space-y-2 pt-3">
    <p>台灣時間 12/28 18:00 後 · 核對 {a.checked} 場。累計星星 {a.beforeStars} → {a.afterStars}，XP {a.beforeXP} → {a.afterXP}。重算升級扣回 {a.levelDebit} 星。</p>
-   <p>確認至少 {a.totalRepeat} 次重複答對，跨場另扣 {a.extraXP} XP、{a.extraStars} 星。{a.valid?'逐題累計吻合。':'逐題累計不足，未推算重複題。'}未套用現行公式的舊場次 {a.missing} 場。</p>
+   <p>確認至少 {a.totalRepeat} 次重複答對，單題測驗 {a.singles} 場，至少重複 {a.singleRepeats} 次。跨場另扣 {a.extraXP} XP、{a.extraStars} 星。{a.valid?'逐題累計吻合。':'逐題累計不足，未推算重複題。'}未套用現行公式的舊場次 {a.missing} 場。</p>
    {!!(a.restoreXP||a.restoreStars)&&<p>已先沖回前版調整 {signed(a.restoreStars)} 星、{signed(a.restoreXP)} XP。</p>}
    <p>舊版只保留最近 60 場，無法確定的獎勵保留。原始成績、兌換與贈星不變。歷史場次顯示原發放金額。</p>
    <div className="max-h-48 overflow-auto">{a.rows.map(r=><p key={r.id}>{new Date(Number(r.id.replace('quiz-',''))).toLocaleString('zh-TW')} · 重複 {r.repeat} 題 · 扣回 {r.stars} 星、{r.xp} XP</p>)}</div>

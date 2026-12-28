@@ -44,3 +44,12 @@ it('retains one legitimate correction across multiple identical sessions',()=>{
  questionStats:{q:stat},quizHistory:[4,2].map(at=>({...quiz(at),mode:'mistake' as const,firstTryCorrectCount:0,earnedXp:15}))});
  expect(n).toMatchObject({xp:15,stars:3,rewardAudit:{totalRepeat:1,extraStars:3}});
 });
+it('matches individual time windows even when unrelated earlier questions exist',()=>{
+ const t=cutoff;
+ const stat=answer(answer(answer(answer(undefined,false,t-30),true,t+1),true,t+3),true,t+5);
+ const other=answer(answer(undefined,false,t-30),true,t-10);
+ const n=reconcile({...createInitialState(),totalAnswered:8,totalCorrect:5,stars:9,xp:45,
+ questionStats:{q:stat,r:other,z:other},quizHistory:[6,4,2].map(at=>({...quiz(at),mode:'mistake' as const,firstTryCorrectCount:0,earnedXp:15}))});
+ expect(n.rewardAudit?.singleRepeats).toBeGreaterThanOrEqual(1);
+ expect(n.stars).toBeLessThanOrEqual(6);
+});
