@@ -6,12 +6,15 @@ export const guardians=['鹿角金獅','月華九尾','黑甲牛角獅','碧霄�
 export type Guardian=0|1|2|3|4|5|6|7;
 export const starter=(id:Guardian)=>id<6;
 export const price=(id:Guardian)=>starter(id)?GUARDIAN_COST:500;
+export const GOLD_PAINT=6;
+export const GOLD_PRICE=100;
 export const palettes=[
-  [['赤紅','#c62336'],['蒼藍','#3878fa'],['紫晶','#aa53ef'],['翡翠','#19c999'],['琥珀','#ffa21b'],['黑鋼','#454961']],
+  [['赤紅','#c62336'],['蒼藍','#3878fa'],['紫晶','#aa53ef'],['翡翠','#19c999'],['琥珀','#ffa21b'],['黑鋼','#454961'],['白金戰甲','#ffce66']],
   [['珍珠白','#fff'],['冰藍','#95d8ff'],['櫻粉','#ffb7d4'],['薰衣草','#cfafff'],['薄荷','#99ffcf'],['香檳金','#ffe1a9']]
 ] as const;
-export type GuardAction='claim'|'trial'|'buy'|'toggle'|number;
+export type GuardAction='buyGold'|'claim'|'trial'|'buy'|'toggle'|number;
 export type GuardData={
+  whiteGold?:{cost:number;date:number};
   paint?:Partial<Record<Guardian,number>>;
   costs?:Partial<Record<Guardian,number>>;
   formation?:Guardian[];
@@ -36,7 +39,12 @@ export const freeChoice=(g:GuardData)=>!ids.some(id=>g.owned[id]&&g.costs?.[id]=
 export function changeGuard(s:StudyState,id:Guardian,action:GuardAction,now:number){
   const g=guards(s);
   if(!ids.includes(id))return s;
+  if(action==='buyGold'){
+    if(id!==4||!g.owned[4]||g.whiteGold||balance(s)<GOLD_PRICE)return s;
+    return {...s,guardians:{...g,whiteGold:{cost:GOLD_PRICE,date:now},paint:{...g.paint,4:GOLD_PAINT}}};
+  }
   if(typeof action==='number'){
+    if(action===GOLD_PAINT&&!g.whiteGold)return s;
     if(!Number.isInteger(action)||!palettes[id-4]?.[action])return s;
     return {...s,guardians:{...g,paint:{...g.paint,[id]:action}}};
   }

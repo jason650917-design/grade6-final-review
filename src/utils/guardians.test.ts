@@ -117,3 +117,24 @@ for(const id of [6,7] as const)it('prices premium guardian '+id+' at 500 indepen
  expect(extraSpins(second)).toBe(2);
  expect(visibleGuards(guards(second),300106)).toEqual([id===6?7:6]);
 });
+it('charges a separate 100 stars only once for owned Sazabi and preserves tickets, bonus and other colors',()=>{
+ const s=win({...start,stars:100});
+ expect(changeGuard(s,4,'buyGold',1)).toBe(s);
+ const owned=changeGuard(s,4,'claim',2);
+ const poor={...owned,stars:99};
+ expect(changeGuard(poor,4,'buyGold',3)).toBe(poor);
+ expect(changeGuard(owned,4,6,3)).toBe(owned);
+ expect(changeGuard(owned,5,'buyGold',3)).toBe(owned);
+ const gold=changeGuard(owned,4,'buyGold',4);
+ expect(guards(gold).paint?.[4]).toBe(6);
+ expect(balance(gold)).toBe(0);
+ expect(extraSpins(gold)).toBe(extraSpins(owned));
+ expect(guards(gold).passes).toBe(guards(owned).passes);
+ expect(guards(gold).costs).toEqual({4:0});
+ const switched=changeGuard(JSON.parse(JSON.stringify(gold)),4,0,5);
+ expect(guards(switched).paint?.[4]).toBe(0);
+ const again=changeGuard(switched,4,6,6);
+ expect(again).toEqual(gold);
+ const funded={...again,stars:500};
+ expect(changeGuard(funded,4,'buyGold',7)).toBe(funded);
+});

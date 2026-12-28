@@ -89,3 +89,22 @@ it('offers two separate 500 star choices and keeps the six starter choices',()=>
  expect(screen.getByText('紅異端 正在守護你')).toBeTruthy();
  expect(screen.getAllByText('免費選這隻')).toHaveLength(6);
 });
+it('previews white gold for free and confirms once before wearing it, without autoplaying the red film',()=>{
+ open();
+ const initial=saved();
+ click('白金戰甲 · 100 星');
+ expect(screen.getByLabelText('沙薩比白金戰甲').querySelector('image')?.getAttribute('href')).toContain('sazabi-gold.webp');
+ expect((screen.getByText('★ 100 永久解鎖') as HTMLButtonElement).disabled).toBe(true);
+ click('關閉');
+ expect(saved()).toEqual(initial);
+ click('免費選這隻',4);click('跳過');
+ click('白金戰甲 · 100 星');
+ vi.stubGlobal('confirm',vi.fn(()=>true).mockReturnValueOnce(false));
+ click('★ 100 永久解鎖');expect(saved().whiteGold).toBeUndefined();
+ click('★ 100 永久解鎖');expect(saved().whiteGold.cost).toBe(100);
+ click('赤紅');expect(saved().paint[4]).toBe(0);
+ click('白金戰甲');expect(saved().paint[4]).toBe(6);
+ click('關閉');click('守護中 · 休息');click('召喚守護神');
+ expect(video()).toBeNull();
+ expect(screen.getByText('重播沙薩比原色出場動畫')).toBeTruthy();
+});

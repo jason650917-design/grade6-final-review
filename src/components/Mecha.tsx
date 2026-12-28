@@ -1,5 +1,5 @@
 import {useEffect,useId,useState,type CSSProperties} from 'react';
-import {guardians,palettes} from '../utils/guardians';
+import {guardians,palettes,GOLD_PAINT} from '../utils/guardians';
 import './mecha.css';
 
 type Guardian=0|1;
@@ -8,7 +8,7 @@ const files=['sazabi','unicorn'];
 // red-minus-green component. Pearl paints tint the light ceramic plates.
 export function enamel(id:Guardian,paint:number){
   const hex=palettes[id as 0|1]?.[paint]?.[1];
-  if(!paint||!hex)return;
+  if(!paint||!hex||paint===GOLD_PAINT)return;
   const [r,g,b]=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
   return (id?[r,0,0,0,0, 0,g,0,0,0, 0,0,b,0,0]:
     [r,1-r,0,0,0, g,1-g,0,0,0, b,-b,1,0,0]).join(' ')+' 0 0 0 1 0';
@@ -82,12 +82,13 @@ function Aura({color,back=false}:{color:string;back?:boolean}){
   </g>
 }
 export function Mecha({id,play=false,detail=false,paint=0,team=false}:{id:Guardian;play?:boolean;detail?:boolean;paint?:number;team?:boolean}){
+  const gold=id===0&&paint===GOLD_PAINT;
   const matrix=enamel(id,paint);
   const tint=id===0?(paint?palettes[0][paint]?.[1]:'#ff7348'):'#ff5162';
   const k='unit'+useId().replace(/[^a-zA-Z0-9]/g,'');
   const [ready,setReady]=useState(false);
   const on=play&&ready;
-  const url='./assets/'+files[id]+'.webp';
+  const url='./assets/'+(gold?'sazabi-gold':files[id])+'.webp';
   // Cached SVG images don't consistently emit a second load event in WebKit.
   useEffect(()=>{
     if(!play||ready)return;
@@ -97,7 +98,7 @@ export function Mecha({id,play=false,detail=false,paint=0,team=false}:{id:Guardi
     if(img.complete&&img.naturalWidth)setReady(true);
     return ()=>{img.onload=null};
   },[play,ready,url]);
-  return <svg className="mobile-suit" viewBox={detail?(id?'218 -5 645 690':'272 -12 730 750'):'-90 -80 1302 1552'} width="100%" height="100%" role="img" aria-label={guardians[id+4]}>
+  return <svg className="mobile-suit" viewBox={detail?(id?'218 -5 645 690':'272 -12 730 750'):'-90 -80 1302 1552'} width="100%" height="100%" role="img" aria-label={gold?'沙薩比白金戰甲':guardians[id+4]}>
     <defs>
       {matrix&&<filter id={k+'paint'} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values={matrix}/></filter>}
       <radialGradient id={k+'tint'}><stop stopColor="white"/><stop offset=".22" stopColor={tint}/><stop offset="1" stopColor={tint} stopOpacity="0"/></radialGradient>
@@ -113,7 +114,7 @@ export function Mecha({id,play=false,detail=false,paint=0,team=false}:{id:Guardi
     </defs>
     {!detail&&<ellipse cx="561" cy="1359" rx="535" ry="85" style={{fill:'#020617',opacity:team?.37:.56,filter:'blur(20px)'}}/>}
     {on&&id===0&&<Aura color={tint} back/>}
-    <image id={k+'body'} href={url} onLoad={()=>setReady(true)} width="1122" height="1402" filter={matrix?glow(k+'paint'):undefined}/>
+    <image id={k+'body'} href={url} onLoad={()=>setReady(true)} x={gold&&team?43:gold?-9:0} y={gold?9:0} width={gold?1140:1122} height={gold?1380:1402} filter={matrix?glow(k+'paint'):undefined}/>
     {on&&<g className="mecha-on">
       <use className="full-charge" href={'#'+k+'body'} opacity="0" style={{color:tint}}/>
       {id===0?<Aura color={tint}/>:<><Armor id={id} k={k}/><Reactor k={k}/><Optic id={id} k={k}/></>}

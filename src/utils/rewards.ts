@@ -31,6 +31,7 @@ export function guardianPaid(s:StudyState,id:number){
   return g.costs?.[id as keyof typeof g.owned]??100;
 }
 export const balance = (s:StudyState) => s.stars
+  - (s.guardians?.whiteGold?.cost??0)
   - Object.keys(s.guardians?.owned??{}).reduce((sum,id)=>sum+guardianPaid(s,Number(id)),0)
   - (s.gearLog ?? []).reduce((sum,p)=>sum+p.cost,0)
   - (s.draws ?? []).reduce((sum,d)=>sum+(d.starCost ?? 0),0)
