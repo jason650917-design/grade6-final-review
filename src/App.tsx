@@ -1,6 +1,7 @@
 import { Gallery, OutfitShop } from './pages/Characters';
 import React, { useEffect, useState } from 'react';
 import { Download, Sparkles, X } from 'lucide-react';
+import {StudyDesk} from './components/StudyTools';
 import { StudyProvider, useStudy } from './context/StudyContext';
 import { Layout, NavTab } from './components/Layout';
 import { BadgeToastContainer } from './components/BadgeToast';
@@ -94,7 +95,7 @@ const Session: React.FC = () => {
     useState<FlashcardLaunchConfig | null>(null);
 
   useEffect(()=>{
-    if (['gallery','gear','achievements'].includes(activeTab)) window.scrollTo(0,0);
+    if (['gallery','gear','achievements','plan'].includes(activeTab)) window.scrollTo(0,0);
   },[activeTab]);
 
   const handleStartQuiz = (config: QuizLaunchConfig) => {
@@ -120,6 +121,7 @@ const Session: React.FC = () => {
             onOpenPapers={() => setActiveTab('papers')}
           />
         )}
+        {activeTab === 'plan' && <StudyDesk standalone launch={handleStartQuiz}/>}
         {activeTab === 'papers' && <PapersPage onStartQuiz={handleStartQuiz} />}
         {activeTab === 'quiz' && (
           <QuizPage

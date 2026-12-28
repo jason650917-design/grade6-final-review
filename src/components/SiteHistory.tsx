@@ -2,6 +2,7 @@ import {ChevronDown, History} from 'lucide-react';
 
 // Static release notes are shared by both builds. Do not store individual progress here.
 const updates = [
+  ['學習計畫', '主選單的「學習計畫」可直接查看原讀書計畫和本站練習清單。手機請點底部「計畫」。'],
   ['家庭共用答案', '判分前回報可跳過疑題。家長在錯題本核對後，兩個帳號共用更正。公開版限同一瀏覽器，私人版依家庭同步。'],
   ['複習與家長儀表板', '答錯後第 1、3、7、14 天複習。從本站清單答完並交卷可自動完成計畫。家長可比較正確率、弱科和計畫完成率。'],
   ['兌換與站位', '獎品先申請，家長輸入密碼才核銷。展示廳可直接拖曳隊員，再按儲存站位。'],

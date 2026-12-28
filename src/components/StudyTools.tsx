@@ -54,7 +54,7 @@ function bookCount(id:string,today:string){
     return data.mistakes?.filter((m:{studentId:string;masteryLevel:number;nextReviewDate:string})=>m.studentId==='stu_'+id&&m.masteryLevel<4&&m.nextReviewDate<=today).length??0;
   }catch{return 0}
 }
-export function StudyDesk({launch}:{launch:(q:QuizLaunchConfig)=>void}){
+export function StudyDesk({launch,standalone=false}:{standalone?:boolean;launch:(q:QuizLaunchConfig)=>void}){
   const {state,activeQuestions,activeProfileId,subjectsWithOverrides,saveStudyTools}=useStudy();
   const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'});
   const [day,date]=useState(today),[title,name]=useState(''),[count,num]=useState(10);
@@ -74,14 +74,18 @@ export function StudyDesk({launch}:{launch:(q:QuizLaunchConfig)=>void}){
   const due=plan.filter(t=>!t.done&&t.day<=today).length;
   return <section className="rounded-3xl bg-indigo-950 text-white p-5 space-y-4">
     <div className="flex flex-wrap items-center gap-3 justify-between">
-      <h2 className="text-xl font-bold">拾錯本與讀書計畫</h2>
+      <h2 className="text-xl font-bold">{standalone?'學習計畫':'拾錯本與讀書計畫'}</h2>
       <a className="bg-amber-200 text-indigo-950 rounded-xl px-4 py-2 font-bold" href={(cloud?'':privateUrl)+'/notebook?student='+activeProfileId}>{cloud?'拍照拾錯 · 到期 '+bookCount(activeProfileId,today)+' 題':'開啟私人拾錯本 ↗'}</a>
     </div>
     <p className="text-sm text-indigo-100">今日及逾期待完成 {due} 項。練習先排未精熟錯題，再補未練過的題目。拍照題在私人拾錯本複習。</p>
-    <FollowUp launch={launch}/>
-    <PlannerPanel/>
+    {standalone?<div className="flex flex-wrap gap-2">
+      <button className="rounded-xl bg-white text-indigo-950 px-4 py-2 font-bold" onClick={()=>document.getElementById('daily-tasks')?.scrollIntoView({block:'start'})}>我的練習清單 · 待完成 {due} 項 ↓</button>
+      {plan.filter(t=>!t.done&&t.day<=today).sort((a,b)=>a.day.localeCompare(b.day)).slice(0,1).map(t=>
+        <button className={action+' break-words max-w-full'} key={t.id} onClick={()=>start(t)}>開始練習 · {t.title}（{t.count} 題）</button>)}
+    </div>:<FollowUp launch={launch}/>}
+    <PlannerPanel expanded={standalone}/>
     <p className="text-sm text-indigo-100">從清單開始練習，答完指定題數並交卷即自動完成。手動勾選仍可使用。</p>
-    <h3 className="font-bold">我的練習清單</h3>
+    <h3 id="daily-tasks" className="scroll-mt-28 font-bold">我的練習清單</h3>
     <form className="flex flex-wrap gap-2 text-sm" onSubmit={e=>{e.preventDefault();if(save([...plan,{id:crypto.randomUUID(),title:title.trim()||'每日複習',day,subject,count,done:false}]))name('')}}>
       <input aria-label="讀書日期" className={field} type="date" required value={day} onChange={e=>date(e.target.value)}/>
       <select className={field} aria-label="計畫科目" value={subject} onChange={e=>pick(e.target.value as PlanItem['subject'])}><option value="all">全科</option>{subjectsWithOverrides.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select>
@@ -109,8 +113,8 @@ export function readTasks(raw:string):PlanItem[]{
       title:[t.start&&t.start+'–'+t.end,t.subject,t.title,t.progress].filter(Boolean).join(' · ').slice(0,250)};
   });
 }
-function PlannerPanel(){
-  const [show,toggle]=useState(false);
+function PlannerPanel({expanded}:{expanded:boolean}){
+  const [show,toggle]=useState(expanded);
   const [msg,say]=useState('');
   const {state,saveStudyTools}=useStudy();
   async function load(file:File){

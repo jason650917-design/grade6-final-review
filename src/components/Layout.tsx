@@ -5,7 +5,7 @@ import {
   AlertCircle,
   Award,
   Shield,
-  ClipboardList,
+  ClipboardList, CalendarDays,
   FileText,
   Flame,
   GraduationCap,
@@ -20,6 +20,7 @@ import { getLevelInfo } from '../utils/gamification';
 
 export type NavTab =
   | 'dashboard'
+  | 'plan'
   | 'papers'
   | 'quiz'
   | 'mistakes'
@@ -59,6 +60,12 @@ export const Layout: React.FC<LayoutProps> = ({ activeTab, onSelectTab, children
       label: '學習總覽',
       shortLabel: '總覽',
       icon: <LayoutDashboard className="w-5 h-5" />,
+    },
+    {
+      id: 'plan',
+      label: '學習計畫',
+      shortLabel: '計畫',
+      icon: <CalendarDays className="w-5 h-5" />,
     },
     {
       id: 'papers',
@@ -178,7 +185,7 @@ export const Layout: React.FC<LayoutProps> = ({ activeTab, onSelectTab, children
               <button
                 key={item.id}
                 type="button"
-                onClick={() => onSelectTab(item.id)}
+                aria-current={isActive?'page':undefined} onClick={() => onSelectTab(item.id)}
                 className={`w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
                   isActive
                     ? 'bg-slate-900 text-white shadow-sm'
@@ -271,7 +278,7 @@ export const Layout: React.FC<LayoutProps> = ({ activeTab, onSelectTab, children
             <button
               key={item.id}
               type="button"
-              onClick={() => onSelectTab(item.id)}
+              aria-current={isActive?'page':undefined} onClick={() => onSelectTab(item.id)}
               className={`relative flex-1 min-w-0 flex flex-col items-center justify-center px-1 py-1 rounded-xl transition-colors ${
                 isActive ? 'text-blue-600 font-bold' : 'text-slate-500'
               }`}

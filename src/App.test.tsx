@@ -62,3 +62,20 @@ it('offers the first guardian free in the gallery, then switches to 300-star red
   expect(JSON.parse(localStorage.getItem(key)!).guardians.costs).toEqual({0:300,1:0});
   expect(screen.getByText('鹿角金獅 正在守護你')).toBeTruthy();
 });
+it('opens the planner from either menu and preserves the shared practice list',()=>{
+ vi.stubGlobal('fetch',vi.fn(()=>new Promise(()=>{})));
+ vi.stubGlobal('scrollTo',vi.fn());
+ const key=STORAGE_KEY+'_anbo';
+ const raw=JSON.stringify({...createInitialState(),plan:[{id:'a',day:'2020-01-02',subject:'all',title:'今日複習',count:5,done:false}]});
+ localStorage.setItem(key,raw);
+ render(<App/>);
+ for(const name of ['學習計畫','計畫']){
+   fireEvent.click(screen.getByRole('button',{name}));
+   expect(screen.getByTitle('學習計劃個人版').getAttribute('src')).toBe('https://xuexi-rihe-study-planner.jason650917.chatgpt.site/personal');
+   expect(screen.getByText(/開始練習 · 今日複習/)).toBeTruthy();
+   fireEvent.click(screen.getByText('錯題本特訓'));
+   expect(screen.queryByTitle('學習計劃個人版')).toBeNull();
+   expect(screen.getByText('今日複習')).toBeTruthy();
+ }
+ expect(localStorage.getItem(key)).toBe(raw);
+});
