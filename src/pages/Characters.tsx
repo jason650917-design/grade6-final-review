@@ -1,7 +1,9 @@
-import type {Formation} from '../types/study';
-import {Guardians,ProtectedTeam} from '../components/Guardians';
+import {geometry,defaultPose,labels,layerOrder,limit,updateMember} from '../utils/formation';
+import {guards,visibleGuards} from '../utils/guardians';
+import type {Formation,Member} from '../types/study';
+import {Guardians,ProtectedTeam,useGuardTime} from '../components/Guardians';
 import {Companions} from "../components/Party";
-import { useRef,useState } from 'react';
+import { useRef,useState,useLayoutEffect } from 'react';
 import { ArrowLeft, ChevronLeft, ChevronRight, Expand, X, ShoppingBag, Sparkles } from 'lucide-react';
 import { HeroArt } from '../components/HeroArt';
 import { useStudy } from '../context/StudyContext';
@@ -13,9 +15,24 @@ import { balance } from '../utils/rewards';
 const gold = 'inline-flex gap-2 items-center justify-center rounded-xl bg-gradient-to-b from-amber-200 to-amber-400 text-amber-950 font-black py-3 px-4 shadow hover:brightness-105 disabled:opacity-60 disabled:cursor-not-allowed';
 const ghost = 'inline-flex gap-2 items-center justify-center rounded-xl border border-white/25 bg-white/10 px-3 py-2 text-sm font-bold hover:bg-white/20';
 
-const bounds={person:[-16,8],guardian:[-12,32],friend:[-64,20],pet:[-170,0]};
-function Stage({hero,outfit,positions,onMove}:{hero:Hero;outfit:Outfit;positions?:Formation;onMove?:(p:Formation)=>void}) {
-  const drag=useRef<{id:number;key:keyof typeof bounds;y:number;x:number;dx:number;scale:number;base:number}|null>(null);
+function Stage({hero,outfit,positions,onMove,select,measure}:{hero:Hero;outfit:Outfit;positions?:Formation;onMove?:(p:Formation)=>void;select?:(m:Member)=>void;measure?:(ratio:number)=>void}) {
+  const drag=useRef<{id:number;key:Member;y:number;x:number;dx:number;dy:number;w:number;h:number}|null>(null);
+  const pane=useRef<HTMLDivElement>(null);
+  const [aspect,resize]=useState(0);
+  useLayoutEffect(()=>{
+    const el=pane.current!;
+    function update(){
+      if(el.clientHeight&&el.clientWidth){
+        const ratio=el.clientWidth/el.clientHeight;
+        resize(ratio);measure?.(ratio);
+      }
+    }
+    update();
+    if(typeof ResizeObserver==='undefined')return;
+    const observer=new ResizeObserver(update);
+    observer.observe(el);
+    return ()=>observer.disconnect();
+  },[measure]);
   const {state}=useStudy();
   const [take,replay]=useState(0);
   const team=state.journey?.team;
@@ -24,24 +41,24 @@ function Stage({hero,outfit,positions,onMove}:{hero:Hero;outfit:Outfit;positions
   return <div className="relative h-full w-full overflow-hidden rounded-2xl border border-white/15 bg-[#090e26] shadow-2xl">
     <img src="./stage-sanctum.jpg" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover object-center opacity-85 pointer-events-none select-none"/>
     <div className="absolute inset-0 pointer-events-none" style={{background:'radial-gradient(ellipse at 50% 56%, '+h.sky+'66 0%, rgba(13,18,50,0.45) 56%, rgba(6,9,26,0.88) 95%), linear-gradient(to top, rgba(6,9,26,0.82) 0%, transparent 28%)'}}/>
-    <div className="relative w-full h-full p-2 select-none [&_[data-member]]:cursor-grab"
-      style={{touchAction:onMove?'none':'auto'}}
+    <div ref={pane} className={'relative w-full h-full select-none '+(onMove?'[&_[data-member]]:cursor-grab touch-none':'')}
+      onDragStart={e=>e.preventDefault()}
       onPointerDown={e=>{
-        const key=(e.target as Element).closest('[data-member]')?.getAttribute('data-member') as keyof typeof bounds;
-        if(!onMove||!positions||!key||!e.isPrimary)return;
-        const scale=e.currentTarget.querySelector('svg')?.getScreenCTM()?.a||1;
+        const node=(e.target as Element).closest('[data-member]');
+        const key=node?.getAttribute('data-member') as Member;
+        if(!onMove||!node||!key||!e.isPrimary||e.button!==0)return;
+        const rect=e.currentTarget.getBoundingClientRect();
+        if(!rect.width||!rect.height)return;
         e.currentTarget.setPointerCapture(e.pointerId);
-        drag.current={id:e.pointerId,key,y:e.clientY,x:e.clientX,dx:positions.offsets?.[key]??0,base:positions[key],scale};
+        select?.(key);
+        drag.current={id:e.pointerId,key,y:e.clientY,x:e.clientX,dx:Number(node.getAttribute('data-x')),dy:Number(node.getAttribute('data-y')),w:rect.width,h:rect.height};
       }}
       onPointerMove={e=>{
         const d=drag.current;
-        if(!d||d.id!==e.pointerId||!onMove||!positions)return;
-        const [min,max]=bounds[d.key];
-        const [lo,hi]={guardian:[-22,22],person:[-12,12],pet:[0,16],friend:[-18,16]}[d.key];
-        const dx=Math.max(lo,Math.min(hi,Math.round(d.dx+(e.clientX-d.x)/d.scale)));
-        onMove({...positions,offsets:{...positions.offsets,[d.key]:dx},[d.key]:Math.max(min,Math.min(max,Math.round(d.base+(e.clientY-d.y)/d.scale)))});
+        if(!positions||!onMove||!d||d.id!==e.pointerId)return;
+        onMove(updateMember(positions,d.key,{x:limit(d.dx+100*(e.clientX-d.x)/d.w),y:limit(d.dy+100*(e.clientY-d.y)/d.h)}));
       }} onLostPointerCapture={()=>{drag.current=null}} onPointerUp={()=>{drag.current=null}} onPointerCancel={()=>{drag.current=null}}>
-      <ProtectedTeam key={[take,hero,outfit.look,team?.mount,team?.spirit,team?.pet].join('/')} hero={hero} outfit={outfit} party={team} positions={positions??state.positions?.[hero]}/></div>
+      <ProtectedTeam aspect={aspect} key={[take,hero,outfit.look,team?.mount,team?.spirit,team?.pet].join('/')} hero={hero} outfit={outfit} party={team} positions={positions}/></div>
     {(state.guardians||team?.mount!=null||team?.spirit!=null||team?.pet!=null)&&<button type="button" onClick={()=>replay(n=>n+1)} className="absolute top-3 right-14 z-10 bg-slate-950/65 backdrop-blur-md border border-white/15 hover:bg-slate-900/80 rounded-full text-xs font-bold px-3 py-2 text-amber-100 cursor-pointer motion-reduce:hidden">↻ 重播動畫</button>}
   </div>;
 }
@@ -69,8 +86,43 @@ export function Gallery({onShop}:{onShop:()=>void}) {
   const [error,fail]=useState(false);
   const h=heroes[hero], outfit=getOutfit(state,hero);
   const series=collection(outfit.look??'');
-  const defaults={person:0,guardian:0,friend:0,pet:0};
-  const pos=draft[hero]??defaults;
+  const pos=draft[hero]??defaultPose;
+  const [selected,select]=useState<Member>('person');
+  const [normal,measure]=useState(0),[full,measureFull]=useState(0);
+  const team=state.journey?.team??{};
+  const guarded=visibleGuards(guards(state),useGuardTime()).length>0;
+  const available={person:true,spirit:team.spirit!=null,guardian:guarded,friend:team.mount!=null,pet:team.pet!=null};
+  const key=available[selected]?selected:'person';
+  const order=layerOrder(pos).filter(id=>available[id]);
+  const idx=order.indexOf(key);
+  const placed=geometry(hero,outfit,team,guarded,large?full:normal,pos).place(key);
+  function edit(next:Formation){change(prev=>({...prev,[hero]:next}));notify('尚未儲存')}
+  function shift(step:number){
+    const next=order.slice();
+    next.splice(idx,1);next.splice(idx+step,0,key);
+    let n=0;
+    edit({...pos,order:layerOrder(pos).map(id=>available[id]?next[n++]:id)});
+  }
+  const controls=<div className="space-y-3 text-sm">
+    <div className="flex flex-wrap gap-1.5">{order.slice().reverse().map(id=><button key={id} type="button" aria-pressed={key===id}
+      className={'rounded-lg px-3 py-2 font-bold '+(key===id?'bg-amber-200 text-slate-950':'bg-white/10')} onClick={()=>select(id)}>{labels[id]}</button>)}</div>
+    {([['zoom','大小',50,200],['x','左右',0,100],['y','上下',0,100]] as const).map(([axis,title,min,max])=>
+      <label key={axis} className="flex items-center gap-3">{title}
+        <input type="range" aria-label={labels[key]+title} className="min-w-0 flex-1 accent-amber-300 h-6" min={min} max={max} value={Math.round(placed[axis])}
+          onChange={e=>edit(updateMember(pos,key,{[axis]:Number(e.target.value)}))}/>
+        <span className="w-12 text-right tabular-nums">{Math.round(placed[axis])}%</span>
+      </label>)}
+    <div className="flex gap-2 items-center flex-wrap">
+      <button disabled={idx===order.length-1} className={ghost+' disabled:opacity-40'} onClick={()=>shift(1)}>往前一層</button>
+      <button disabled={idx===0} className={ghost+' disabled:opacity-40'} onClick={()=>shift(-1)}>往後一層</button>
+      <span className="text-indigo-200">第 {idx+1} / {order.length} 層</span>
+    </div>
+    <div className="flex items-center flex-wrap gap-2">
+      <button className={gold} onClick={()=>notify(saveStudyTools({positions:{...state.positions,[hero]:pos}})?'已儲存'+h.name+'站位':'未能儲存，請重新整理')}>儲存站位</button>
+      <button className={ghost} onClick={()=>edit(defaultPose)}>重設</button>
+      <span role="status" className="text-amber-100">{message}</span>
+    </div>
+  </div>;
   const move=(step:number)=>pick(heroIds[(heroIds.indexOf(hero)+step+heroIds.length)%heroIds.length]);
   return <section className="bg-[#111736] text-white p-3 sm:p-6 rounded-3xl space-y-4">
     <div className="flex justify-between gap-2 items-center flex-wrap">
@@ -79,7 +131,7 @@ export function Gallery({onShop}:{onShop:()=>void}) {
     </div>
     <div className="grid lg:grid-cols-2 gap-5">
       <div className="relative h-[min(56vh,540px)] lg:h-[540px]">
-        <Stage hero={hero} outfit={outfit} positions={pos} onMove={next=>{change({...draft,[hero]:next});notify('尚未儲存')}}/>
+        <Stage hero={hero} outfit={outfit} positions={pos} onMove={edit} select={select} measure={measure}/>
         <button type="button" aria-label="放大欣賞" className="absolute right-3 top-3 z-10 rounded-full p-2 bg-slate-950/60 backdrop-blur-md border border-white/15 hover:bg-white/20 cursor-pointer" onClick={()=>expand(true)}><Expand size={18}/></button>
         {[-1,1].map(n=><button type="button" key={n} className={'absolute bottom-3 z-10 p-2 bg-slate-950/60 backdrop-blur-md border border-white/15 hover:bg-white/20 rounded-full cursor-pointer '+(n<0?'left-3':'right-3')} aria-label={n<0?'上一位':'下一位'} onClick={()=>move(n)}>{n<0?<ChevronLeft size={18}/>:<ChevronRight size={18}/>}</button>)}
       </div>
@@ -87,12 +139,8 @@ export function Gallery({onShop}:{onShop:()=>void}) {
         <Picker hero={hero} onPick={id=>{pick(id);notify('')}}/>
         <details open className="rounded-2xl bg-white/10 px-4 py-3 text-sm">
           <summary className="cursor-pointer font-bold text-amber-100">調整站位 · {h.name}</summary>
-          <p className="mt-2 text-indigo-100">可直接拖曳畫面中的角色，或使用滑桿微調高度。移動範圍有限，避免互相遮擋。精靈固定在左上角。</p>
-          {([['person','人物',-16,8],['guardian','守護神',-12,32],['friend','同伴',-64,20],['pet','寵物',-170,0]] as const).map(([k,label,min,max])=>
-            <label key={k} className="flex items-center gap-4 my-3">{label}<input className="flex-1 min-w-0" type="range" min={min} max={max} value={pos[k]} onChange={e=>{change({...draft,[hero]:{...pos,[k]:+e.target.value}});notify('尚未儲存')}}/></label>)}
-          <button className={gold} onClick={()=>notify(saveStudyTools({positions:{...state.positions,[hero]:pos}})?'已儲存'+h.name+'站位':'未能儲存，請重新整理')}>儲存站位</button>
-          <button className={ghost} onClick={()=>{change({...draft,[hero]:defaults});notify('尚未儲存')}}>重設</button>
-          <p role="status">{message}</p>
+          <p className="my-3 text-indigo-100">拖曳成員或選取下方名字微調。精靈會繞著新位置飛行。靠近邊緣或放大時，部分圖像可能超出畫面。</p>
+          {controls}
         </details>
         <h3 className="text-xl font-bold" style={{color:h.color}}>{h.title} · {h.name}</h3>
         <div className="rounded-2xl bg-white/10 border border-white/10 p-4 space-y-2">
@@ -114,7 +162,10 @@ export function Gallery({onShop}:{onShop:()=>void}) {
     <Companions/>
     {large && <dialog aria-label="角色大圖" ref={el=>{if(el&&!el.open)el.showModal()}} onCancel={()=>expand(false)}
       className="m-auto w-[96vw] h-[94dvh] max-w-none max-h-none p-0 rounded-3xl bg-indigo-950 text-white backdrop:bg-black/85 overflow-hidden">
-      <Stage hero={hero} outfit={outfit} positions={pos} onMove={next=>{change({...draft,[hero]:next});notify('尚未儲存')}}/>
+      <div className="grid h-full min-h-0 grid-rows-[minmax(0,1fr)_auto] md:grid-cols-[minmax(0,1fr)_300px] md:grid-rows-1">
+        <div className="relative min-h-0"><Stage hero={hero} outfit={outfit} positions={pos} onMove={edit} select={select} measure={measureFull}/></div>
+        <div className="max-h-[42dvh] md:max-h-full overflow-auto p-4 md:pt-16">{controls}</div>
+      </div>
       <button type="button" className="absolute top-3 right-3 z-20 p-2.5 bg-slate-950/70 backdrop-blur-md border border-white/20 hover:bg-white/20 rounded-full cursor-pointer" aria-label="關閉大圖" onClick={()=>expand(false)}><X/></button>
     </dialog>}
   </section>;

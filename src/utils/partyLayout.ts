@@ -23,7 +23,7 @@ const guardians=[
 const guardianHeight=400;
 const heroHeight=guardianHeight*.9;
 const companionHeight=guardianHeight*1.1;
-const spiritHeight=guardianHeight*.5;
+const spiritHeight=guardianHeight*.25;
 
 // Visible bounds in each 627 px spirit cell (left, right, top, bottom).
 const spirits=[[71,586,33,585],[61,533,20,578],[34,597,5,577],[33,583,6,563]];

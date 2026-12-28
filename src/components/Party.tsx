@@ -1,10 +1,11 @@
-import type {Formation} from '../types/study';
+import {geometry,layerOrder,defaultPose} from '../utils/formation';
+import type {Formation,Member} from '../types/study';
 import {useId,useState} from 'react';
 import {getLevelInfo} from '../utils/gamification';
 import {useStudy} from '../context/StudyContext';
 import {available,journey,requirement,names,frame,type Party,type Slot} from '../utils/party';
 
-import {partyLayout,spiritLayout,frontHeight,frontY} from '../utils/partyLayout';
+import {spiritLayout} from '../utils/partyLayout';
 import {HeroArt} from './HeroArt';
 import {heroes,type Hero,type Outfit} from '../utils/gear';
 
@@ -17,28 +18,39 @@ function Sprite({slot,index,x=0,y=0,size='100%'}:{slot:Slot;index:number;x?:numb
 
 // Keep the original mount slot and indices so existing claims and teams work unchanged.
 const safeIndex=(slot:Slot,i?:number)=>i!=null&&Number.isInteger(i)&&i>=0&&i<names[slot].length?i:undefined;
-export type TeamProps={hero:Hero;outfit:Outfit;party?:Party;positions?:Formation};
-export function Team({hero,outfit,party={},positions,guarded=false}:TeamProps&{guarded?:boolean}){
+export type TeamProps={hero:Hero;outfit:Outfit;party?:Party;positions?:Formation;aspect?:number};
+export function Team({hero,outfit,party={},positions=defaultPose,aspect=0,guardian,platform}:TeamProps&{guardian?:React.ReactNode;platform?:React.ReactNode}){
   const glowId='spiritglow'+useId().replace(/\W/g,'');
   const companion=safeIndex('mount',party.mount);
   const pet=safeIndex('pet',party.pet);
   const spirit=safeIndex('spirit',party.spirit);
-  const group=companion!=null||pet!=null;
-  const pose=partyLayout(hero,outfit,companion);
-  const {companion:layout,cx}=pose;
-  const dx=positions?.offsets??{};
-  const scaled=guarded||!!layout||spirit!=null;
-  const base=(scaled?552:512)+(positions?.person??0);
-  const size=scaled?pose.size:(group?(outfit.look&&outfit.look!=='base'?386:432):504);
-  const orbit=spirit!=null&&<g transform={'translate('+(cx-289+(dx.person??0))+' 126)'}>
-    <g className="orbit near">
-      <circle r="114" fill={'url(#'+glowId+')'}/>
-      <Sprite slot="spirit" index={spirit} {...spiritLayout(spirit)}/>
-    </g>
-  </g>;
+  const {pose:{cx,companion:layout},size,foot,y0,origin,place,viewBox}=geometry(hero,outfit,{mount:companion,pet,spirit},!!guardian,aspect,positions);
+  const [px,py]=origin.pet;
+  const nodes:Record<Member,React.ReactNode>={
+    guardian,
+    friend:layout&&companion!=null&&<g transform={'translate(0 '+y0+')'}><g className="companion-arrival">
+      <ellipse cx={layout.shadow} cy="532" rx={layout.radius} ry="20" fill="#04071d" opacity=".54"/>
+      <Sprite slot="mount" index={companion} x={layout.x} y={layout.y} size={layout.side}/>
+    </g></g>,
+    spirit:spirit!=null&&<g transform={'translate('+(cx-289)+' '+(126+y0)+')'}>
+      <g className="orbit near">
+        <circle r="57" fill={'url(#'+glowId+')'}/>
+        <Sprite slot="spirit" index={spirit} {...spiritLayout(spirit)}/>
+      </g>
+    </g>,
+    person:<>
+      {guardian&&<ellipse cx={cx} cy={y0+526} rx="174" ry="34" fill="#03071d" opacity=".38"/>}
+      <svg x={cx-size/2} y={y0+foot-size*.94} width={size} height={size}>
+        <HeroArt hero={hero} outfit={outfit}/>
+      </svg>
+    </>,
+    pet:pet!=null&&<>
+      <ellipse cx={px} cy={py+109} rx="98" ry="15" fill="#04071d" opacity=".56"/>
+      <g className="pet-bob"><Sprite slot="pet" index={pet} x={px-126} y={py-126} size={252}/></g>
+    </>
+  };
   const members=[heroes[hero].name,companion!=null&&names.mount[companion],pet!=null&&names.pet[pet],spirit!=null&&names.spirit[spirit]].filter(Boolean);
-  return <svg viewBox={scaled?'0 0 '+pose.width+' '+frontHeight:group?'0 0 800 548':'90 0 620 548'}
-    y={guarded?frontY:0} width={guarded?pose.width:'100%'} height={guarded?frontHeight:'100%'} aria-label={members.join('、')+(members.length>1?'同行':'')}>
+  return <svg viewBox={viewBox} width="100%" height="100%" aria-label={members.join('、')+(members.length>1?'同行':'')}>
     <defs>
       <radialGradient id={glowId}>
         <stop stopColor="#fff7d6" stopOpacity=".46"/>
@@ -46,20 +58,13 @@ export function Team({hero,outfit,party={},positions,guarded=false}:TeamProps&{g
         <stop offset="1" stopColor="#a5f3fc" stopOpacity="0"/>
       </radialGradient>
     </defs>
-
-    {layout&&companion!=null&&<g data-member="friend" transform={`translate(${dx.friend??0} ${positions?.friend??0})`}><g className="companion-arrival">
-      <ellipse cx={layout.shadow} cy="532" rx={layout.radius} ry="20" fill="#04071d" opacity=".54"/>
-      <Sprite slot="mount" index={companion} x={layout.x} y={layout.y} size={layout.side}/>
-    </g></g>}
-    {orbit}
-    <svg data-member="person" x={cx-size/2+(dx.person??0)} y={base-size*.94} width={size} height={size}>
-      <HeroArt hero={hero} outfit={outfit}/>
-    </svg>
-    {pet!=null&&<g transform={scaled?'translate('+(cx-406)+' 40)':undefined}>
-      <ellipse cx="681" cy="513" rx="69" ry="10" fill="#04071d" opacity=".56"/>
-      <g data-member="pet" transform={positions?`translate(${dx.pet??0} ${positions.pet})`:undefined}><g className="pet-bob"><Sprite slot="pet" index={pet} x={597} y={356} size={168}/></g></g>
-    </g>}
-
+    {platform}
+    {layerOrder(positions).map(k=>{
+      const m=place(k);
+      return nodes[k]&&<g key={k} data-member={k} data-x={m.x} data-y={m.y} transform={m.transform}>
+        {nodes[k]}
+      </g>;
+    })}
   </svg>;
 }
 
@@ -91,7 +96,7 @@ export function Companions(){
       <div className="rounded-full h-2 bg-white/15 overflow-hidden"><div className="bg-amber-300 h-full" style={{width:lv.progressPct+'%'}}/></div>
       <p className="text-xs text-indigo-100">開始收集後，新獲得的學習 XP 會累積到夥伴等級。任務跨日累計，舊經驗和舊徽章不列入。</p>
     </div>
-    <p className="text-xs text-indigo-100">同伴在左側同行，神話寵物在右側陪伴，精靈固定在人物左上方繞小圈。四個職業共用收藏。</p>
+    <p className="text-xs text-indigo-100">同伴在左側同行，神話寵物在右側陪伴，精靈預設在人物左上方繞小圈，可拖曳調整。四個職業共用收藏。</p>
     <div className="flex gap-2">{allSlots.map(k=>
       <button key={k} aria-pressed={slot===k} className={'flex-1 rounded-xl py-2 text-sm flex flex-col items-center gap-0.5 sm:flex-row sm:justify-center sm:gap-2 font-bold cursor-pointer '+(slot===k?'bg-amber-200 text-slate-900':'bg-white/10 hover:bg-white/15')}
         onClick={()=>{tab(k);pick(safeIndex(k,j.team[k])??0);fail(false)}}>{labels[k]}<span className="tabular-nums opacity-80">{names[k].filter((_,i)=>available(state,k,i)).length}/{names[k].length}</span></button>)}</div>

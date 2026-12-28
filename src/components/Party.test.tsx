@@ -30,7 +30,7 @@ it('keeps standing art in front of the guardian, companion left and zodiac pet r
     expect(team.getAttribute('viewBox')).toBe('0 0 '+width+' 580');
     expect(w(friend)).toBeGreaterThan(w(box)*.95);
     expect(x(friend)+w(friend)/2).toBeLessThan(x(box));
-    expect(pet.closest('g[transform]')?.getAttribute('transform')).toBe('translate('+(cx-406)+' 40)');
+    expect(w(pet)).toBe(252);
     expect(team.querySelector('image[href*="ride-"]')).toBeNull();
     expect(box.querySelector('image')!.getAttribute('href')).toContain('party-'+(look==='base'?'adventurers':look)+'.png');
     expect(team.querySelector('.orbit.near')).toBeTruthy();
@@ -73,11 +73,11 @@ it('keeps the same hero height when a companion rests or leaves the stage',()=>{
   }
 });
 
-it('centres all four spirits and keeps their visible height at 50% with or without a companion',()=>{
+it('centres all four spirits and keeps their visible height at 25% with or without a companion',()=>{
   for(const [index,painted] of [552,558,572,557].entries()){
     const {size,x,y}=spiritLayout(index);
     const back=guardianLayout(0,400);
-    expect(size*painted/627).toBeCloseTo(back.height*1401/1552*.5,5);
+    expect(size*painted/627).toBeCloseTo(back.height*1401/1552*.25,5);
     const halfWidth=[515,472,563,550][index]*size/627/2;
     // At the outermost point, keep the painted wings inside the stage.
     expect(289+14+halfWidth).toBeLessThan(420);
@@ -97,4 +97,19 @@ it('centres all four spirits and keeps their visible height at 50% with or witho
       scene.unmount();
     }
   }
+});
+
+import {geometry,defaultPose,updateMember,layers} from '../utils/formation';
+it('retains edited centers on tablet and desktop stages without changing the previous pose',()=>{
+ const team={mount:7,spirit:1,pet:3};
+ const legacy={...defaultPose,person:-12,offsets:{person:8}};
+ for(const aspect of [450/540,1180/640,330/510]){
+   const scene=geometry('wizard',{},team,true,aspect,legacy);
+   expect(scene.width/scene.height).toBeCloseTo(aspect);
+   for(const k of layers){
+     const edited=updateMember(legacy,k,{x:76,y:19,zoom:130});
+     expect(geometry('wizard',{},team,true,aspect,edited).place(k)).toMatchObject({x:76,y:19,zoom:130});
+   }
+ }
+ expect(legacy.person).toBe(-12);
 });

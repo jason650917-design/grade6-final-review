@@ -1,13 +1,13 @@
 import {GuardianFilm,guardianFilms} from './GuardianFilm';
 import {Team,type TeamProps} from './Party';
-import {partyLayout,guardianLayout,guardianFloor,frontY,frontHeight} from '../utils/partyLayout';
+import {partyLayout,guardianLayout,guardianFloor,frontY} from '../utils/partyLayout';
 import {GuardianArt,models,traits,bays} from './GuardianArt';
 import {useId,useEffect,useState} from 'react';
 import {useStudy} from '../context/StudyContext';
 import {balance,GUARDIAN_COST} from '../utils/rewards';
 import {GOLD_PAINT,GOLD_PRICE,price,starter,palettes,freeChoice,ids,guards,guardians,visibleGuards,type Guardian,type GuardAction} from '../utils/guardians';
 
-function useGuardTime(){
+export function useGuardTime(){
   const {state}=useStudy(), g=guards(state);
   const [now,set]=useState(Date.now);
   const active=ids.some(i=>!g.owned[i]&&(g.trial[i]??0)>now);
@@ -28,25 +28,22 @@ export function ProtectedTeam(props:TeamProps){
   if(id==null)return <Team {...props}/>;
   const {cx,width}=partyLayout(props.hero,props.outfit,props.party?.mount);
   const unit=guardianLayout(id,cx);
-  return <svg width="100%" height="100%" viewBox={'0 0 '+width+' '+(frontY+frontHeight)}>
+  const platform=<>
     <defs>
       <radialGradient id={key}><stop stopColor="#435c9c" stopOpacity=".42"/><stop offset=".65" stopColor="#1e2948" stopOpacity=".24"/><stop offset="1" stopColor="#060b21" stopOpacity="0"/></radialGradient>
-      <radialGradient id={key+'hero'}><stop stopColor="#03071d" stopOpacity=".72"/><stop offset=".6" stopColor="#03071d" stopOpacity=".35"/><stop offset="1" stopColor="#03071d" stopOpacity="0"/></radialGradient>
     </defs>
     <ellipse cx={width/2} cy={frontY+474} rx={width*.49} ry="98" fill={'url(#'+key+')'}/>
     {[.47,.45,.39].map((r,n)=><ellipse key={r} cx={width/2} cy={frontY+474} rx={r*width} ry={r*190} fill="none" stroke="#fde6b1" opacity=".34" strokeWidth={n===1?3.2:1.4} strokeDasharray={n===1?'2 10':undefined}/>)}
-    <g data-member="guardian" transform={`translate(${props.positions?.offsets?.guardian??0} ${props.positions?.guardian??0})`}>
+  </>;
+  const guardian=<>
     <ellipse cx={cx} cy={guardianFloor-8} rx="192" ry="26" fill={'url(#'+key+')'}/>
     <ellipse cx={cx} cy={guardianFloor-8} rx="165" ry="19" fill="none" stroke="#c3dcff" opacity=".24"/>
     <svg key={id} {...unit} overflow="visible">
       <GuardianArt id={id} paint={guards(state).paint?.[id]} play team/>
     </svg>
-    </g>
-    <ellipse cx={cx} cy={frontY+526+(props.positions?.person??0)} rx="230" ry="44" fill={'url(#'+key+'hero)'}/>
-    <Team {...props} guarded/>
-  </svg>;
+  </>;
+  return <Team {...props} guardian={guardian} platform={platform}/>;
 }
-
 function Showcase({id,close,goldStart}:{id:Guardian;close:()=>void;goldStart:boolean}){
   const {state,guard}=useStudy();
   const g=guards(state),colors=palettes[id-4],paint=g.paint?.[id]??0;
