@@ -14,6 +14,7 @@ export const palettes=[
 ] as const;
 export type GuardAction='buyGold'|'claim'|'trial'|'buy'|'toggle'|number;
 export type GuardData={
+  starterClaimed?:boolean;
   whiteGold?:{cost:number;date:number};
   paint?:Partial<Record<Guardian,number>>;
   costs?:Partial<Record<Guardian,number>>;
@@ -35,7 +36,7 @@ export function grade(s:StudyState,a:QuizAttempt){
   const streak=perfect?g.streak+1:0;
   return {...g,streak:streak%3,passes:Math.min(ids.length,g.passes+Number(streak===3))};
 }
-export const freeChoice=(g:GuardData)=>!ids.some(id=>g.owned[id]&&g.costs?.[id]===0);
+export const freeChoice=(g:GuardData)=>!g.starterClaimed&&!ids.some(id=>g.owned[id]&&g.costs?.[id]===0);
 export function changeGuard(s:StudyState,id:Guardian,action:GuardAction,now:number){
   const g=guards(s);
   if(!ids.includes(id))return s;
@@ -59,7 +60,7 @@ export function changeGuard(s:StudyState,id:Guardian,action:GuardAction,now:numb
   const free=starter(id)&&freeChoice(g);
   const cost=price(id);
   if(free? action!=='claim' : action!=='buy'||g.passes<1||balance(s)<cost)return s;
-  return {...s,guardians:{...summon,passes:g.passes-(free?0:1),
+  return {...s,guardians:{...summon,starterClaimed:free||g.starterClaimed,passes:g.passes-(free?0:1),
     costs:{...g.costs,[id]:free?0:cost},owned:{...g.owned,[id]:now}}};
 }
 export function visibleGuards(g:GuardData,now:number){

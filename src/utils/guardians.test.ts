@@ -138,3 +138,10 @@ it('charges a separate 100 stars only once for owned Sazabi and preserves ticket
  const funded={...again,stars:500};
  expect(changeGuard(funded,4,'buyGold',7)).toBe(funded);
 });
+it('does not restore a starter claim when a guardian is returned',()=>{
+ const s=changeGuard(start,5,'claim',1);
+ const returned={...s,guardians:{...guards(s),owned:{},costs:{},passes:1}};
+ expect(changeGuard(returned,5,'claim',2)).toBe(returned);
+ expect(changeGuard(returned,1,'claim',2)).toBe(returned);
+ expect(balance(changeGuard(returned,5,'buy',3))).toBe(300);
+});
