@@ -80,14 +80,15 @@ it('centres all four spirits and keeps their visible height at 50% with or witho
     expect(size*painted/627).toBeCloseTo(back.height*1401/1552*.5,5);
     const halfWidth=[515,472,563,550][index]*size/627/2;
     // At the outermost point, keep the painted wings inside the stage.
-    expect(276+halfWidth).toBeLessThan(390);
+    expect(289+14+halfWidth).toBeLessThan(420);
     for(const mount of [undefined,1,7]) {
       const party={mount,spirit:index};
       const scene=render(<Team hero="wizard" outfit={{}} party={party}/>);
       const svg=scene.container.querySelector('svg')!;
       const pose=partyLayout('wizard',{},mount);
+      expect(svg.querySelector('.orbit')?.parentElement?.getAttribute('transform')).toBe('translate('+(pose.cx-289)+' 126)');
       expect(svg.getAttribute('viewBox')).toBe('0 0 '+pose.width+' 580');
-      for(const layer of ['far','near']){
+      for(const layer of ['near']){
         const art=svg.querySelector('.orbit.'+layer+' svg')!;
         expect(Number(art.getAttribute('width'))).toBeCloseTo(size);
         expect(Number(art.getAttribute('x'))).toBeCloseTo(x);

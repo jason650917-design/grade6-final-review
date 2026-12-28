@@ -1,3 +1,4 @@
+import {AnswerFix,StudyDesk} from '../components/StudyTools';
 import { ListeningAudio } from '../components/ListeningAudio';
 import React, { useMemo, useState } from 'react';
 import {
@@ -73,6 +74,7 @@ export const MistakePage: React.FC<MistakePageProps> = ({ onStartMistakeDrill })
 
   return (
     <div className="space-y-6">
+      <StudyDesk launch={onStartMistakeDrill}/>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-2xl font-extrabold text-slate-900">錯題本與弱點特訓</h2>
@@ -325,6 +327,7 @@ export const MistakePage: React.FC<MistakePageProps> = ({ onStartMistakeDrill })
                   <strong className="text-slate-900">解析：</strong>
                   {question.explanation}
                 </div>
+                <AnswerFix q={question}/>
 
                 <div className="space-y-1.5">
                   <label className="flex items-center gap-1.5 text-xs font-bold text-slate-600">

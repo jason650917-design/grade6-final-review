@@ -225,6 +225,7 @@ export interface WeakUnitSuggestion {
 }
 
 interface StudyContextValue {
+  saveStudyTools:(patch:Pick<StudyState,'fixes'|'plan'|'positions'>)=>boolean;
   state: StudyState;
   activeProfileId: string;
   profiles: StudentProfileMeta[];
@@ -327,7 +328,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (previous) {
         const saved = JSON.parse(previous);
         if (!saved || typeof saved !== 'object' || Array.isArray(saved)) throw new Error('Invalid profile');
-        if (['starGifts','familyCoupons','prizeList','journey','guardians'].some(k=>
+        if (['starGifts','familyCoupons','prizeList','journey','guardians','positions','fixes','plan'].some(k=>
           JSON.stringify(saved[k])!==JSON.stringify(loadedSnapshot.current[k as keyof StudyState]))) {
           throw new Error('Profile rewards changed in another tab');
         }
@@ -942,8 +943,11 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   );
 
   const allQuestions = useMemo(
-    () => [...merged.customQuestions, ...BUILTIN_QUESTIONS],
-    [merged.customQuestions],
+    () => [...merged.customQuestions, ...BUILTIN_QUESTIONS].map(q=>{
+      const fix=state.fixes?.[q.id];
+      return fix?{...q,answer:fix.answer,answers:fix.answers,acceptedAnswers:fix.acceptedAnswers,explanation:fix.explanation,hint:undefined}:q;
+    }),
+    [merged.customQuestions,state.fixes],
   );
 
   const activeQuestions = useMemo(() => {
@@ -1119,6 +1123,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const wheel=useSharedWheel();
   const value: StudyContextValue = {
+    saveStudyTools:patch=>saveShop({...state,...patch}),
     wheel,
     state,
     activeProfileId,

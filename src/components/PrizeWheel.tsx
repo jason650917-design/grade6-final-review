@@ -8,6 +8,17 @@ import { getLevelInfo } from '../utils/gamification';
 const findPrize=(d:Draw)=>d.result ?? prizes.find(p=>p.id===d.prize) ?? {label:'過往獎項',icon:'🎁'};
 const dateLabel = (time:number) => new Date(time).toLocaleString('zh-TW',{dateStyle:'short',timeStyle:'short'});
 
+export function groupDraws(records:Draw[]){
+  const groups=new Map<string,Draw[]>();
+  for (const d of records.slice().reverse()){
+    const status=d.prize==='next'?'miss':d.bonusStars?'bonus':d.usedAt?'used':'available';
+    const key=status+':'+findPrize(d).label.trim().replace(/\s+/g,'');
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key)!.push(d);
+  }
+  return Array.from(groups.values());
+}
+
 export function PrizeWheel() {
   const {state,spin,redeemPrize,wheel} = useStudy();
   const sectors=wheelFor(wheel.items??state.prizeList);
@@ -38,7 +49,7 @@ export function PrizeWheel() {
     setAngle(a=>Math.ceil(a/360)*360+5*360-angleFor(draw));
   }
   const shown = busy ? records.slice(0,-1) : records;
-  const pending = shown.filter(d=>d.prize!=='next' && !d.usedAt).length;
+  const pending = shown.filter(d=>d.prize!=='next' && !d.usedAt && !d.bonusStars).length;
   return <section className="rounded-3xl bg-indigo-950 text-white p-4 sm:p-6 space-y-5" aria-label="升級抽獎">
     <div className="flex items-center justify-between gap-2 flex-wrap">
       <h3 className="font-black text-xl">星星幸運轉盤</h3>
@@ -87,14 +98,14 @@ export function PrizeWheel() {
     <div className="bg-white rounded-2xl p-4 text-slate-900">
       <h4 className="font-black">我的抽獎紀錄 · {pending} 份待使用</h4>
       {!shown.length && <p className="text-sm text-slate-600 mt-2">抽獎結果會保存在這台裝置的目前帳號。</p>}
-      {shown.slice().reverse().map((d,i)=><div key={shown.length-i} className="flex items-center justify-between gap-2 flex-wrap border-t border-slate-200 pt-3 mt-3">
-        <div><strong>{findPrize(d).icon} {findPrize(d).label}</strong>
-          <p className="text-xs text-slate-500">{d.source==='guardian'?'守護神加抽':d.source==='stars' ? '使用 '+d.starCost+' 顆星' : d.source==='xp' ? d.milestone+' XP 獎勵' : '升級 Lv.'+d.level} · {dateLabel(d.date)}</p></div>
+      {groupDraws(shown).map(([d,...rest],i)=><div key={shown.length-i} className="flex items-center justify-between gap-2 flex-wrap border-t border-slate-200 pt-3 mt-3">
+        <div><strong>{findPrize(d).icon} {findPrize(d).label}</strong> <b className="text-indigo-700">× {rest.length+1}</b>
+          <p className="text-xs text-slate-500">{d.source==='guardian'?'守護神加抽':d.source==='stars' ? '使用 '+d.starCost+' 顆星' : d.source==='xp' ? d.milestone+' XP 獎勵' : '升級 Lv.'+d.level} · {dateLabel(d.date)}</p>{rest.length>0&&<details className="text-xs mt-1"><summary>其他 {rest.length} 筆紀錄</summary>{rest.map((a,n)=><p key={n}>{dateLabel(a.date)} · {a.source==='stars'?'星星':a.source==='xp'?'XP':a.source==='guardian'?'守護神':'升級'}{a.usedAt?' · 已使用 '+dateLabel(a.usedAt):''}</p>)}</details>}</div>
         {d.prize==='next'?<span className="text-sm">未中獎</span>:d.bonusStars?<span className="text-emerald-700 font-bold">已入帳 +{d.bonusStars} ★</span>:d.usedAt?
           <span className="text-sm text-slate-600">已使用 · {dateLabel(d.usedAt)}</span>:
           <button type="button" className="text-sm bg-indigo-100 text-indigo-900 rounded-xl p-2 font-bold" onClick={()=>{
             if(isRetry(d.result?.label))return setError(!redeemPrize(d));
-            if (window.confirm('請家長確認已使用「'+findPrize(d).label+'」。確認後會留下使用紀錄。')) setError(!redeemPrize(d));
+            if (window.confirm('請家長確認已使用「'+findPrize(d).label+'」1 份。確認後會留下使用紀錄。')) setError(!redeemPrize(d));
           }}>{isRetry(d.result?.label)?'領取 9 顆星':'家長確認已使用'}</button>}
       </div>)}
     </div>

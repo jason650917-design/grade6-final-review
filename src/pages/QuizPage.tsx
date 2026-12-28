@@ -1,3 +1,4 @@
+import {AnswerFix} from '../components/StudyTools';
 import { ListeningAudio } from '../components/ListeningAudio';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -972,6 +973,7 @@ export const QuizPage: React.FC<QuizPageProps> = ({
                       <strong className="text-slate-900">詳解：</strong>
                       {q.explanation}
                     </div>
+                    <AnswerFix q={q}/>
                   </div>
                 );
               })}
@@ -1578,6 +1580,7 @@ export const QuizPage: React.FC<QuizPageProps> = ({
           </div>
         )}
 
+        {isCurrentChecked && <AnswerFix key={currentQuestion.id} q={currentQuestion}/>}
         {/* Bottom Action Buttons */}
         <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
           <button

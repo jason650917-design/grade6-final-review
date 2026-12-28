@@ -148,7 +148,13 @@ export interface ClassContentPayload {
   customPublisherOverrides: Partial<Record<SubjectId, string>>;
 }
 
+export type Formation={person:number;guardian:number;friend:number;pet:number};
+export type KeyFix=Pick<Question,'answer'|'answers'|'acceptedAnswers'|'explanation'>;
+export type PlanItem={id:string;day:string;title:string;subject:SubjectId|'all';count:number;done:boolean};
 export interface StudyState {
+  positions?:Partial<Record<import("../utils/gear").Hero,Formation>>;
+  fixes?: Record<string,KeyFix>;
+  plan?: PlanItem[];
   version: number;
   studentName: string;
   examDate: string;

@@ -2774,11 +2774,6 @@
     "difficulty": "hard",
     "prompt": "句子重組（請寫出完整正確英文句子，注意大小寫與標點）：\nthe / her / She / time / . / in / Internet / surfs / free ＿＿＿＿＿＿＿＿＿＿＿＿＿ ＿＿＿＿＿＿＿＿＿＿＿＿＿",
     "answer": "She surfs the Internet in her free time.",
-    "acceptedAnswers": [
-      "She surfs the Internet in her free time.",
-      "She surfs the Internet in her free time",
-      "she surfs the internet in her free time."
-    ],
     "explanation": "正確英文句子：She surfs the Internet in her free time.。",
     "id": "en115-01b-062",
     "subjectId": "english",
@@ -2793,11 +2788,6 @@
     "difficulty": "hard",
     "prompt": "句子重組（請寫出完整正確英文句子，注意大小寫與標點）：\nhomework / What / her / she / do / time / ? / does ＿＿＿＿＿＿＿＿＿＿＿＿＿ ＿＿＿＿＿＿＿＿＿＿＿＿＿",
     "answer": "What time does she do her homework?",
-    "acceptedAnswers": [
-      "What time does she do her homework?",
-      "What time does she do her homework",
-      "what time does she do her homework?"
-    ],
     "explanation": "正確英文句子：What time does she do her homework?。",
     "id": "en115-01b-063",
     "subjectId": "english",
@@ -5843,11 +5833,6 @@
     "difficulty": "hard",
     "prompt": "句子重組（請寫出完整正確英文句子，注意大小寫與標點）：\nweekends / you / do / on / do / ? / What ＿＿＿＿＿＿＿＿＿＿＿＿＿ ＿＿＿＿＿＿＿＿＿＿＿＿＿",
     "answer": "What do you do on weekends?",
-    "acceptedAnswers": [
-      "What do you do on weekends?",
-      "What do you do on weekends",
-      "what do you do on weekends?"
-    ],
     "explanation": "正確英文句子：What do you do on weekends?。",
     "id": "en115-02b-064",
     "subjectId": "english",
@@ -5862,11 +5847,6 @@
     "difficulty": "hard",
     "prompt": "句子重組（請寫出完整正確英文句子，注意大小寫與標點）：\nweekends / music / I / to / on / . / listen ＿＿＿＿＿＿＿＿＿＿＿＿＿ ＿＿＿＿＿＿＿＿＿＿＿＿＿",
     "answer": "I listen to music on weekends.",
-    "acceptedAnswers": [
-      "I listen to music on weekends.",
-      "I listen to music on weekends",
-      "i listen to music on weekends."
-    ],
     "explanation": "正確英文句子：I listen to music on weekends.。",
     "id": "en115-02b-065",
     "subjectId": "english",
@@ -5881,11 +5861,6 @@
     "difficulty": "hard",
     "prompt": "句子重組（請寫出完整正確英文句子，注意大小寫與標點）：\n12:30 / lunch / They / . / have / at ＿＿＿＿＿＿＿＿＿＿＿＿＿ ＿＿＿＿＿＿＿＿＿＿＿＿＿",
     "answer": "They have lunch at 12:30.",
-    "acceptedAnswers": [
-      "They have lunch at 12:30.",
-      "They have lunch at 12:30",
-      "they have lunch at 12:30."
-    ],
     "explanation": "正確英文句子：They have lunch at 12:30.。",
     "id": "en115-02b-066",
     "subjectId": "english",
@@ -9508,11 +9483,6 @@
     "difficulty": "hard",
     "prompt": "句子重組（請寫出完整正確英文句子，注意大小寫與標點）：\nten / to / at / o’clock / . / goes / He / bed ＿＿＿＿＿＿＿＿＿＿＿＿＿ ＿＿＿＿＿＿＿＿＿＿＿＿＿",
     "answer": "He goes to bed at ten o’clock.",
-    "acceptedAnswers": [
-      "He goes to bed at ten o’clock.",
-      "He goes to bed at ten o’clock",
-      "he goes to bed at ten o’clock."
-    ],
     "explanation": "正確英文句子：He goes to bed at ten o’clock.。",
     "id": "en115-03b-080",
     "subjectId": "english",
@@ -9527,11 +9497,6 @@
     "difficulty": "hard",
     "prompt": "句子重組（請寫出完整正確英文句子，注意大小寫與標點）：\ntime / he / do / ? / in / free / does / What / his ＿＿＿＿＿＿＿＿＿＿＿＿＿ ＿＿＿＿＿＿＿＿＿＿＿＿＿",
     "answer": "What does he do in his free time?",
-    "acceptedAnswers": [
-      "What does he do in his free time?",
-      "What does he do in his free time",
-      "what does he do in his free time?"
-    ],
     "explanation": "正確英文句子：What does he do in his free time?。",
     "id": "en115-03b-081",
     "subjectId": "english",
@@ -9546,11 +9511,6 @@
     "difficulty": "hard",
     "prompt": "句子重組（請寫出完整正確英文句子，注意大小寫與標點）：\ngo / time / do / ? / school / What / you / to ＿＿＿＿＿＿＿＿＿＿＿＿＿ ＿＿＿＿＿＿＿＿＿＿＿＿＿",
     "answer": "What time do you go to school?",
-    "acceptedAnswers": [
-      "What time do you go to school?",
-      "What time do you go to school",
-      "what time do you go to school?"
-    ],
     "explanation": "正確英文句子：What time do you go to school?。",
     "id": "en115-03b-082",
     "subjectId": "english",

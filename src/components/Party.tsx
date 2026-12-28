@@ -1,3 +1,4 @@
+import type {Formation} from '../types/study';
 import {useId,useState} from 'react';
 import {getLevelInfo} from '../utils/gamification';
 import {useStudy} from '../context/StudyContext';
@@ -16,8 +17,8 @@ function Sprite({slot,index,x=0,y=0,size='100%'}:{slot:Slot;index:number;x?:numb
 
 // Keep the original mount slot and indices so existing claims and teams work unchanged.
 const safeIndex=(slot:Slot,i?:number)=>i!=null&&Number.isInteger(i)&&i>=0&&i<names[slot].length?i:undefined;
-export type TeamProps={hero:Hero;outfit:Outfit;party?:Party};
-export function Team({hero,outfit,party={},guarded=false}:TeamProps&{guarded?:boolean}){
+export type TeamProps={hero:Hero;outfit:Outfit;party?:Party;positions?:Formation};
+export function Team({hero,outfit,party={},positions,guarded=false}:TeamProps&{guarded?:boolean}){
   const glowId='spiritglow'+useId().replace(/\W/g,'');
   const companion=safeIndex('mount',party.mount);
   const pet=safeIndex('pet',party.pet);
@@ -26,10 +27,10 @@ export function Team({hero,outfit,party={},guarded=false}:TeamProps&{guarded?:bo
   const pose=partyLayout(hero,outfit,companion);
   const {companion:layout,cx}=pose;
   const scaled=guarded||!!layout||spirit!=null;
-  const base=scaled?552:512;
+  const base=(scaled?552:512)+(positions?.person??0);
   const size=scaled?pose.size:(group?(outfit.look&&outfit.look!=='base'?386:432):504);
-  const orbit=(back:boolean)=>spirit!=null&&<g transform={'translate('+cx+' '+(base-260)+')'} aria-hidden={back}>
-    <g className={'orbit '+(back?'far':'near')}>
+  const orbit=spirit!=null&&<g transform={'translate('+(cx-289)+' 126)'}>
+    <g className="orbit near">
       <circle r="114" fill={'url(#'+glowId+')'}/>
       <Sprite slot="spirit" index={spirit} {...spiritLayout(spirit)}/>
     </g>
@@ -44,19 +45,20 @@ export function Team({hero,outfit,party={},guarded=false}:TeamProps&{guarded?:bo
         <stop offset="1" stopColor="#a5f3fc" stopOpacity="0"/>
       </radialGradient>
     </defs>
-    {orbit(true)}
-    {layout&&companion!=null&&<g className="companion-arrival">
+
+    {layout&&companion!=null&&<g transform={`translate(0 ${positions?.friend??0})`}><g className="companion-arrival">
       <ellipse cx={layout.shadow} cy="532" rx={layout.radius} ry="20" fill="#04071d" opacity=".54"/>
       <Sprite slot="mount" index={companion} x={layout.x} y={layout.y} size={layout.side}/>
-    </g>}
+    </g></g>}
+    {orbit}
     <svg x={cx-size/2} y={base-size*.94} width={size} height={size}>
       <HeroArt hero={hero} outfit={outfit}/>
     </svg>
     {pet!=null&&<g transform={scaled?'translate('+(cx-406)+' 40)':undefined}>
       <ellipse cx="681" cy="513" rx="69" ry="10" fill="#04071d" opacity=".56"/>
-      <g className="pet-bob"><Sprite slot="pet" index={pet} x={597} y={356} size={168}/></g>
+      <g transform={positions?`translate(0 ${positions.pet})`:undefined}><g className="pet-bob"><Sprite slot="pet" index={pet} x={597} y={356} size={168}/></g></g>
     </g>}
-    {orbit(false)}
+
   </svg>;
 }
 
@@ -88,7 +90,7 @@ export function Companions(){
       <div className="rounded-full h-2 bg-white/15 overflow-hidden"><div className="bg-amber-300 h-full" style={{width:lv.progressPct+'%'}}/></div>
       <p className="text-xs text-indigo-100">開始收集後，新獲得的學習 XP 會累積到夥伴等級。任務跨日累計，舊經驗和舊徽章不列入。</p>
     </div>
-    <p className="text-xs text-indigo-100">同伴在左側同行，神話寵物在右側陪伴，精靈會環繞角色。四個職業共用收藏。</p>
+    <p className="text-xs text-indigo-100">同伴在左側同行，神話寵物在右側陪伴，精靈固定在人物左上方繞小圈。四個職業共用收藏。</p>
     <div className="flex gap-2">{allSlots.map(k=>
       <button key={k} aria-pressed={slot===k} className={'flex-1 rounded-xl py-2 text-sm flex flex-col items-center gap-0.5 sm:flex-row sm:justify-center sm:gap-2 font-bold cursor-pointer '+(slot===k?'bg-amber-200 text-slate-900':'bg-white/10 hover:bg-white/15')}
         onClick={()=>{tab(k);pick(safeIndex(k,j.team[k])??0);fail(false)}}>{labels[k]}<span className="tabular-nums opacity-80">{names[k].filter((_,i)=>available(state,k,i)).length}/{names[k].length}</span></button>)}</div>

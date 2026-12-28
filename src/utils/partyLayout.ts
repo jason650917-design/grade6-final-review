@@ -49,13 +49,13 @@ export function partyLayout(hero:Hero,outfit:Outfit,index?:number){
   const [paintedHero,left]=figures[look][heroIds.indexOf(hero)];
   const size=heroHeight*1030*(look==='base'?1024:627)/(950*paintedHero);
   if(index==null||!Number.isInteger(index)||!names.mount[index]){
-    return {cx:400,width:800,size,companion:undefined};
+    return {cx:420,width:840,size,companion:undefined};
   }
   const [min,max,foot,painted]=animals[index];
   const scale=companionHeight/painted;
   const width=scale*(max-min);
   // Widen the stage for broad shells and wings instead of shrinking one member.
-  const cx=Math.ceil(width+size*left+68);
+  const cx=Math.ceil(width+Math.max(size*left+68,436));
   const start=28;
   const [, ,w,b]=frame('mount',index).box.split(' ').map(Number);
   const side=Math.max(w,b);

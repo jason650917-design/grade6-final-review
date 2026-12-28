@@ -75,6 +75,9 @@ export function checkAnswer(question: Question, userAnswer: string): boolean {
 
   if (question.type === 'fill' && question.subjectId === 'english') {
     const clean = (s: string) => {
+      if (/注意大小寫與標點/.test(question.prompt)) {
+        return toHalfWidth(s).replace(/[‘’]/g, "'").trim().replace(/\s+/g,' ');
+      }
       let t = normalizeAnswer(s);
       if (!/標點/.test(question.prompt)) t = t.replace(/[.!?。]$/, '');
       if (/^\d{1,2}:\d{2}$/.test(question.answer)) t = t.replace(/^0(?=\d:)/, '');
@@ -82,6 +85,11 @@ export function checkAnswer(question: Question, userAnswer: string): boolean {
       return t;
     };
     return [question.answer, ...(question.acceptedAnswers ?? [])].some(a => clean(a) === clean(userAnswer));
+  }
+  if(question.type==='fill' && question.subjectId==='math'){
+    const clean=(s:string)=>normalizeAnswer(s).replace(/\s*([:/])\s*/g,'$1')
+      .replace(/^(\d+)\.0+$/, '$1');
+    return [question.answer,...(question.acceptedAnswers??[])].some(a=>clean(a)===clean(userAnswer));
   }
   const normalizedUser = normalizeAnswer(userAnswer);
   if (normalizedUser === normalizeAnswer(question.answer)) {
