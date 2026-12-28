@@ -57,7 +57,7 @@ it('holds guardian, hero and companion heights at 100:90:110 for every pairing',
       expect(bottom-painted*side/edge).toBeCloseTo(92,5);
       for(const id of ids){
         const back=guardianLayout(id,cx);
-        const painted=[1401,1396,1388,1397,1380,1373][id];
+        const painted=[1401,1396,1388,1397,1380,1373,1262,1402][id];
         expect(back.height*painted/1552).toBeCloseTo(height/.9,5);
         expect(back.width/1302).toBeCloseTo(back.height/1552,5);
       }

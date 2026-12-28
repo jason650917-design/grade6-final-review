@@ -15,9 +15,9 @@ const animals=[
   [31,380,398,382],[15,421,390,340],[18,416,396,370],[17,400,402,396],
   [30,413,400,376],[13,429,402,383],[17,424,400,371],[8,403,401,384]
 ];
-// Top, height, and horizontal face offset in the six 1122 x 1402 renders.
+// Top, height, and horizontal face offset in the 1122 x 1402 scene.
 const guardians=[
-  [0,1401,0],[2,1396,0],[7,1388,17],[0,1397,32],[9,1380,56],[12,1373,-52]
+  [0,1401,0],[2,1396,0],[7,1388,17],[0,1397,32],[9,1380,56],[12,1373,-52],[70,1262,0],[0,1402,64]
 ];
 // One reference height for all four silhouettes, including when the guardian rests.
 const guardianHeight=400;

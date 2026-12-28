@@ -3,9 +3,9 @@ import {Mecha} from './Mecha';
 import {guardians,type Guardian} from '../utils/guardians';
 import './guardian-art.css';
 
-export const models=['日曜','月華','赤焰','碧霄','MSN-04','RX-0'];
-export const traits=['鹿角匯光 · 日輪展開','九尾流光 · 月印甦醒','雙角燃起 · 赤焰獅吼','龍鱗蓄光 · 碧玉環繞','三重光環 · 全身共鳴','感應框架發光 · 盾牌充能'];
-export const bays=['bay sun','bay moon','bay ember','bay jade','bay ember','bay ice'];
+export const models=['日曜','月華','赤焰','碧霄','MSN-04','RX-0','MIGHTY STRIKE FREEDOM','ASTRAY RED FRAME'];
+export const traits=['鹿角匯光 · 日輪展開','九尾流光 · 月印甦醒','雙角燃起 · 赤焰獅吼','龍鱗蓄光 · 碧玉環繞','三重光環 · 全身共鳴','感應框架發光 · 盾牌充能','金翼展光 · 雷光共鳴','武士刀 · 赤刃流光'];
+export const bays=['bay sun','bay moon','bay ember','bay jade','bay ember','bay ice','bay sun','bay ember'];
 const files=['sunlion','moonfox','blacklion','qilin'];
 const tones=['#ffaf30','#cb82ff','#ff3b2f','#23ffcb'];
 // Landmarks on each transparent 1122 × 1402 render, in image coordinates.
@@ -85,6 +85,7 @@ function Power({id,tint}:{id:Guardian;tint:string}){
 
 type ArtProps={id:Guardian;play?:boolean;detail?:boolean;team?:boolean;paint?:number};
 export function GuardianArt(props:ArtProps){
+  if(props.id===6||props.id===7)return <Blade {...props}/>;
   return props.id>=4?<Mecha {...props} id={props.id===4?0:1}/>:<Spirit {...props}/>;
 }
 function Spirit({id,play=false,detail=false,team=false}:{id:Guardian;play?:boolean;detail?:boolean;team?:boolean}){
@@ -111,4 +112,41 @@ function Spirit({id,play=false,detail=false,team=false}:{id:Guardian;play?:boole
       <Power id={id} tint={'url(#'+k+')'}/>
     </>}
   </svg>;
+}
+
+// Light traces use the same coordinate system as each transparent render.
+function Blade({id,play,detail,team}:ArtProps){
+  const wings=id===6;
+  const [loaded,ready]=useState(false);
+  const key='blade'+useId().replace(/\W/g,'');
+  const color=wings?'#85eeff':'#ff364d';
+  const active=play&&loaded;
+  const frame=wings?'translate(-64 70) scale(3.6)':'translate(114 0) scale(3.4)';
+  return <svg role="img" aria-label={guardians[id]} width="100%" height="100%" className="block overflow-hidden"
+    viewBox={detail?(wings?'209 280 704 752':'287 0 678 756'):'-90 -80 1302 1552'}>
+    <defs>
+      <radialGradient id={key}><stop stopColor="#fff"/><stop offset=".28" stopColor={color}/><stop offset="1" stopColor={color} stopOpacity="0"/></radialGradient>
+      <filter id={key+'blur'} x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>
+    </defs>
+    <g transform={frame}>
+      {active&&<g className="blade-halo">
+        <circle cx={wings?174:145} cy="165" r="174" fill={'url(#'+key+')'}/>
+        {[132,148].map(r=><circle key={r} cx={wings?174:145} cy="165" r={r} fill="none" stroke={color} strokeDasharray="51 5 2 5" strokeWidth=".9"/>)}
+      </g>}
+      <image width={wings?347:263} height={wings?350.55:412.35} href={'./assets/'+(wings?'freedom':'astray')+'.webp'} onLoad={()=>ready(true)}/>
+      {active&&<g className="blade-energy" pointerEvents="none" aria-hidden="true">
+        {(wings?[1,-1]:[1]).map(sign=><g key={sign} transform={sign===1?'':'translate(347 0) scale(-1 1)'}>
+          {(wings?['M119 124 L17 133','M132 105 L43 21','M110 137 L43 184','M120 153 L89 236']:['M58 211 L4 337']).map((d,i)=>
+            <g key={i} className="blade-trace" style={after(.12*i)} fill="none" strokeLinecap="round">
+              <path d={d} stroke={wings?'#ffc24c':color} strokeWidth="9" filter={'url(#'+key+'blur)'}/>
+              <path d={d} stroke="#fffde8" strokeWidth="1.7"/>
+            </g>)}
+        </g>)}
+        <ellipse cx={wings?174:145} cy={wings?117:55} rx="17" ry="4" fill={'url(#'+key+')'} className="blade-eyes"/>
+        {!team&&Array.from({length:24},(_,i)=><g key={i} transform={'translate('+(wings?174:145)+' 163) rotate('+15*i+')'}>
+          <path d="M0 -85v-12" stroke={i%2?color:'#ffe5a6'} strokeWidth="1.3" className="blade-spark" style={after(i%5*.13)}/>
+        </g>)}
+      </g>}
+    </g>
+  </svg>
 }

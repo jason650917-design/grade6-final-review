@@ -41,3 +41,14 @@
   padding:0;
   border:1px solid #475569;
 }
+
+.blade-halo,.blade-trace,.blade-eyes,.blade-spark{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .blade-halo{animation:blade-flare 3.4s ease both}
+  .blade-eyes{animation:blade-flare 1.65s ease 2}
+  .blade-trace{stroke-dasharray:40 190;animation:blade-run 1.45s ease-out 2 both}
+  .blade-spark{animation:blade-scatter 1.45s ease-out 2 both}
+}
+@keyframes blade-flare{0%,100%{opacity:0}30%,58%{opacity:.94}}
+@keyframes blade-run{0%{stroke-dashoffset:40;opacity:0}20%,70%{opacity:1}100%{stroke-dashoffset:-153;opacity:0}}
+@keyframes blade-scatter{0%{opacity:0}30%{opacity:1}100%{transform:translateY(-100px);opacity:0}}

@@ -5,7 +5,7 @@ import {GuardianArt,models,traits,bays} from './GuardianArt';
 import {useId,useEffect,useState} from 'react';
 import {useStudy} from '../context/StudyContext';
 import {balance,GUARDIAN_COST} from '../utils/rewards';
-import {palettes,freeChoice,ids,guards,guardians,visibleGuards,type Guardian,type GuardAction} from '../utils/guardians';
+import {price,starter,palettes,freeChoice,ids,guards,guardians,visibleGuards,type Guardian,type GuardAction} from '../utils/guardians';
 
 function useGuardTime(){
   const {state}=useStudy(), g=guards(state);
@@ -96,7 +96,7 @@ export function Guardians(){
   const [error,fail]=useState(false);
   function act(i:Guardian,action:GuardAction){
     if(action==='claim'&&!confirm('免費選擇「'+guardians[i]+'」？每個帳號限領一次，確認後無法重選。'))return;
-    if(action==='buy'&&!confirm('使用 '+GUARDIAN_COST+' 顆星與一張滿分資格，兌換'+guardians[i]+'及一次加抽？'))return;
+    if(action==='buy'&&!confirm('使用 '+price(i)+' 顆星與一張滿分資格，兌換'+guardians[i]+'及一次加抽？'))return;
     if(action==='trial'&&!confirm('每尊只能試用一次，現在開始計時 5 分鐘？'))return;
     if(!guard(i,action))return fail(true);
     fail(false);
@@ -108,11 +108,11 @@ export function Guardians(){
   return <section className="p-4 rounded-2xl bg-gradient-to-br from-[#272343] to-[#081024] border border-amber-200/25 space-y-3">
     <h3 className="text-xl font-black text-amber-200">守護神殿</h3>
     {film!=null?<GuardianFilm id={film} finish={()=>play(undefined)}/>:inspect!=null&&<Showcase id={inspect} close={()=>open(undefined)}/>}
-    <p className="text-sm">每個帳號可免費自選一隻。其餘每隻需 {GUARDIAN_COST} 顆星和一張滿分資格，兌換後可加抽一次。連續 3 次完整測驗都得 100 分即可獲得一張資格。可收藏六隻，每次只有一隻站在角色身後。切換免費，試用時間會繼續計算。</p>
+    <p className="text-sm">原有六隻可免費選一隻，其餘每隻 {GUARDIAN_COST} 顆星。自由鋼彈、紅異端各 500 顆星。每次付費兌換另需一張滿分資格，兌換後可加抽一次。連續 3 次完整測驗都得 100 分即可獲得一張資格。可收藏八隻，每次只有一隻站在角色身後。切換免費，試用時間會繼續計算。</p>
     <p className="text-xs text-indigo-200">純自評與提前只結算部分題目的測驗不計。點圖可免費看動畫，沙薩比和獨角獸鋼彈還能換色。每尊可試用同行 5 分鐘一次，離開頁面仍會計時。</p>
     <p className="text-amber-100 font-bold">連續滿分 {g.streak} / 3　資格 {g.passes} 張　★ {balance(state)}</p>
     {current!=null&&guardianFilms[current]&&<button type="button" className="rounded-xl bg-cyan-100 px-4 py-2 font-bold text-slate-950 cursor-pointer" onClick={()=>play(current)}>重播{guardians[current]}出場動畫</button>}
-    <p className="text-sm text-cyan-100" aria-live="polite">{current!=null?guardians[current]+' 正在守護你':free?'請先選一隻守護神，免星星、免資格。':'守護神休息中'}</p>
+    <p className="text-sm text-cyan-100" aria-live="polite">{current!=null?guardians[current]+' 正在守護你':free?'還可從原有六隻中免費選一隻。':'守護神休息中'}</p>
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">{ids.map(i=>{
       const shown=current===i;
       const seconds=Math.max(0,Math.ceil(((g.trial[i]??0)-now)/1000));
@@ -132,8 +132,8 @@ export function Guardians(){
           {seconds>0&&<button className={button} onClick={()=>act(i,'toggle')}>{shown?'休息':'召喚守護神'}</button>}
           <button className="rounded-lg px-2 text-xs py-2 border border-white/30 hover:bg-white/10 cursor-pointer disabled:opacity-50" disabled={!!g.trial[i]} onClick={()=>act(i,'trial')}>
             {seconds?'試用 '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0'):g.trial[i]?'已試用':'試用 5 分鐘'}</button>
-          {free?<button className={button} onClick={()=>act(i,'claim')}>免費選這隻</button>:
-          <button className={button} disabled={!g.passes||balance(state)<GUARDIAN_COST} onClick={()=>act(i,'buy')}>★ {GUARDIAN_COST} 兌換</button>}</>}</div>
+          {free&&starter(i)?<button className={button} onClick={()=>act(i,'claim')}>免費選這隻</button>:
+          <button className={button} disabled={!g.passes||balance(state)<price(i)} onClick={()=>act(i,'buy')}>★ {price(i)} 兌換</button>}</>}</div>
       </div>
     })}</div>
     {error&&<p role="alert">未能儲存，請重新確認星星與兌換資格。</p>}

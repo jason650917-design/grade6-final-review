@@ -94,3 +94,26 @@ it('can add a mecha to a legacy four-guardian order without another free pick',(
  expect(changeGuard(painted,5,6,87)).toBe(painted);
  expect(changeGuard(painted,0,1,88)).toBe(painted);
 });
+for(const id of [6,7] as const)it('prices premium guardian '+id+' at 500 independently from starter choice',()=>{
+ const s=win({...start,stars:500});
+ expect(changeGuard(s,id,'claim',100)).toBe(s);
+ const poor={...s,stars:499};
+ expect(changeGuard(poor,id,'buy',100)).toBe(poor);
+ expect(changeGuard(start,id,'buy',100)).toBe(start);
+ const trial=changeGuard(s,id,'trial',100);
+ expect(visibleGuards(guards(trial),300099)).toEqual([id]);
+ expect(visibleGuards(guards(trial),300100)).toEqual([]);
+ expect(extraSpins(trial)).toBe(0);
+ const bought=changeGuard(trial,id,'buy',300101);
+ expect(balance(bought)).toBe(0);
+ expect(guards(bought).passes).toBe(0);
+ expect(extraSpins(bought)).toBe(1);
+ expect(changeGuard(bought,id,'buy',300102)).toBe(bought);
+ const starter=changeGuard(bought,1,'claim',300103);
+ expect(visibleGuards(guards(starter),300104)).toEqual([1]);
+ expect(balance(starter)).toBe(0);
+ const second=changeGuard(win({...starter,stars:1000}),id===6?7:6,'buy',300105);
+ expect(balance(second)).toBe(0);
+ expect(extraSpins(second)).toBe(2);
+ expect(visibleGuards(guards(second),300106)).toEqual([id===6?7:6]);
+});

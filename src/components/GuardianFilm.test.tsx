@@ -80,3 +80,12 @@ it('offers manual playback and a retry on error without consuming another trial'
   expect(saved().trial).toEqual(trial);
   expect(saved().owned).toEqual({});
 });
+it('offers two separate 500 star choices and keeps the six starter choices',()=>{
+ open();
+ expect(screen.getAllByText('免費選這隻')).toHaveLength(6);
+ expect(screen.getAllByText('★ 500 兌換')).toHaveLength(2);
+ click('★ 500 兌換',1);
+ expect(saved().costs).toEqual({7:500});
+ expect(screen.getByText('紅異端 正在守護你')).toBeTruthy();
+ expect(screen.getAllByText('免費選這隻')).toHaveLength(6);
+});
