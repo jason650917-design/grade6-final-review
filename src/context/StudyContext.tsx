@@ -1,4 +1,6 @@
 import {changeGuard,grade,type Guardian,type GuardAction} from '../utils/guardians';
+import {useRules} from '../utils/rules';
+import {review,pending} from '../utils/learning';
 import {cloud,profile,saveCloud,switchCloud} from "../utils/cloud";
 import {gain,select,type Slot} from "../utils/party";
 import {answerMission,mockMission,payLevels} from '../utils/missions';
@@ -225,7 +227,8 @@ export interface WeakUnitSuggestion {
 }
 
 interface StudyContextValue {
-  saveStudyTools:(patch:Pick<StudyState,'fixes'|'plan'|'positions'>)=>boolean;
+  rules:ReturnType<typeof useRules>;
+  saveStudyTools:(patch:Pick<StudyState,'fixes'|'plan'|'positions'|'reports'|'draws'>)=>boolean;
   state: StudyState;
   activeProfileId: string;
   profiles: StudentProfileMeta[];
@@ -328,7 +331,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (previous) {
         const saved = JSON.parse(previous);
         if (!saved || typeof saved !== 'object' || Array.isArray(saved)) throw new Error('Invalid profile');
-        if (['starGifts','familyCoupons','prizeList','journey','guardians','positions','fixes','plan'].some(k=>
+        if (['starGifts','familyCoupons','prizeList','journey','guardians','positions','fixes','plan','reports'].some(k=>
           JSON.stringify(saved[k])!==JSON.stringify(loadedSnapshot.current[k as keyof StudyState]))) {
           throw new Error('Profile rewards changed in another tab');
         }
@@ -474,10 +477,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           note: existingMistake?.note,
         };
       } else if (existingMistake) {
-        nextMistakes[questionId] = {
-          ...existingMistake,
-          correctStreak: existingMistake.correctStreak + 1,
-        };
+        nextMistakes[questionId] = review(existingMistake,now);
       }
 
       const nextQuestionStats: Record<string, QuestionAttemptStat> = {
@@ -524,6 +524,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
         const nextState: StudyState = {
           ...prev,
+          plan:attempt.planId?prev.plan?.map(t=>t.id===attempt.planId&&attempt.totalQuestions>=t.count&&!attempt.partial?{...t,done:true}:t):prev.plan,
           guardians:grade(prev,attempt),
           xp: prev.xp + attempt.earnedXp,
           stars: prev.stars + attempt.earnedStars,
@@ -942,18 +943,19 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     [merged.customUnits],
   );
 
+  const rules=useRules();
   const allQuestions = useMemo(
     () => [...merged.customQuestions, ...BUILTIN_QUESTIONS].map(q=>{
-      const fix=state.fixes?.[q.id];
+      const fix=rules.items?.[q.id]?rules.items[q.id].fix:state.fixes?.[q.id];
       return fix?{...q,answer:fix.answer,answers:fix.answers,acceptedAnswers:fix.acceptedAnswers,explanation:fix.explanation,hint:undefined}:q;
     }),
-    [merged.customQuestions,state.fixes],
+    [merged.customQuestions,state.fixes,rules.items],
   );
 
   const activeQuestions = useMemo(() => {
     const hiddenSet = new Set(merged.hiddenBuiltinQuestionIds);
-    return allQuestions.filter((q) => q.source === 'custom' || !hiddenSet.has(q.id));
-  }, [allQuestions, merged.hiddenBuiltinQuestionIds]);
+    return allQuestions.filter(q=>!pending(state,q.id,rules.items??{})&&(q.source==='custom'||!hiddenSet.has(q.id)));
+  }, [allQuestions, merged.hiddenBuiltinQuestionIds,state.reports,rules.items]);
 
   const allFlashcards = useMemo(
     () => [...merged.customFlashcards, ...BUILTIN_FLASHCARDS],
@@ -1123,6 +1125,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const wheel=useSharedWheel();
   const value: StudyContextValue = {
+    rules,
     saveStudyTools:patch=>saveShop({...state,...patch}),
     wheel,
     state,
@@ -1200,7 +1203,8 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     resetAllData,
   };
 
-  return <StudyContext.Provider value={value}>{saveError && <div role="alert" className="bg-red-100 p-3 text-red-900">瀏覽器無法儲存最新紀錄。請先匯出備份，再切換帳號或關閉網頁。</div>}{children}</StudyContext.Provider>;
+  if(!rules.initial)return <div className="p-6">正在同步家庭更正答案。若無法載入，請確認網路後 <button className="underline" onClick={()=>location.reload()}>重新整理</button></div>;
+  return <StudyContext.Provider value={value}>{cloud&&!rules.ready&&<div role="alert">家庭更正暫停同步，使用上次讀取的版本。</div>}{saveError && <div role="alert" className="bg-red-100 p-3 text-red-900">瀏覽器無法儲存最新紀錄。請先匯出備份，再切換帳號或關閉網頁。</div>}{children}</StudyContext.Provider>;
 };
 
 export function useStudy(): StudyContextValue {

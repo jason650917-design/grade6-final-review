@@ -35,6 +35,7 @@ export type Draw = {
   result?:{label:string;icon:string};
   date:number;
   usedAt?:number;
+  requestedAt?:number;
   bonusStars?:number;
 };
 

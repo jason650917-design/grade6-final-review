@@ -68,6 +68,8 @@ export interface Flashcard {
 }
 
 export interface MistakeRecord {
+  reviewStep?:number;
+  reviewedDay?:number;
   questionId: string;
   wrongCount: number;
   correctStreak: number;
@@ -89,6 +91,7 @@ export interface QuestionAttemptStat {
 }
 
 export interface QuizAttempt {
+  planId?:string;
   id: string;
   mode: 'practice' | 'mock' | 'mistake';
   subjectId: SubjectId | 'all';
@@ -148,13 +151,14 @@ export interface ClassContentPayload {
   customPublisherOverrides: Partial<Record<SubjectId, string>>;
 }
 
-export type Formation={person:number;guardian:number;friend:number;pet:number};
+export type Formation={offsets?:Partial<Record<"person"|"guardian"|"friend"|"pet",number>>;person:number;guardian:number;friend:number;pet:number};
 export type KeyFix=Pick<Question,'answer'|'answers'|'acceptedAnswers'|'explanation'>;
 export type PlanItem={id:string;day:string;title:string;subject:SubjectId|'all';count:number;done:boolean};
 export interface StudyState {
   positions?:Partial<Record<import("../utils/gear").Hero,Formation>>;
   fixes?: Record<string,KeyFix>;
   plan?: PlanItem[];
+  reports?:Record<string,{at:number;reason:string}>;
   version: number;
   studentName: string;
   examDate: string;
@@ -204,6 +208,7 @@ export interface StudyState {
 }
 
 export interface QuizLaunchConfig {
+  planId?:string;
   mode: 'practice' | 'mock' | 'mistake';
   subjectId: SubjectId | 'all';
   unitIds?: string[];

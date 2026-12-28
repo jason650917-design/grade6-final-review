@@ -74,3 +74,63 @@ it('imports only active individual planner tasks, not exams or question photos',
  expect(readTasks(raw)).toEqual([{id:'schedule-28',day:task.date,count:10,subject:'math',title:'15:00–16:00 · 數學 · 速率 · 課本',done:false}]);
  expect(()=>readTasks('{}')).toThrow();
 });
+
+import {QuizPage} from '../pages/QuizPage';
+import {dayOf,dueDay,review} from '../utils/learning';
+import {act} from '@testing-library/react';
+it('uses Taiwan calendar dates and advances only once per due date',()=>{
+ const start=Date.parse('2026-12-28T23:58:00+08:00');
+ let m:import('../types/study').MistakeRecord={questionId:'t',wrongCount:1,lastWrongAt:start,correctStreak:0,lastUserAnswer:'no',mastered:false,reviewStep:0};
+ for(const [i,day] of [1,3,7,14].entries()){
+   expect(dueDay(m)).toBe(dayOf(start)+day);
+   const midnight=(dayOf(start)+day)*86400000-28800000;
+   expect(review(m,midnight-1).reviewStep).toBe(i);
+   m=review(m,midnight);
+   expect(m.mastered).toBe(day===14);
+   expect(review(m,midnight+1000).reviewStep).toBe(i+1);
+ }
+});
+for(const skip of [false,true])it('checks plan completion and dispute exclusion, skip='+skip,()=>{
+ vi.stubGlobal('fetch',vi.fn(()=>new Promise(()=>{})));vi.stubGlobal('scrollTo',vi.fn());
+ const qs=bank.filter(q=>q.type==='fill').slice(0,5);
+ const plan=[{id:'p',count:5,day:'2026-12-28',subject:'all',title:'驗收',done:false}];
+ localStorage.setItem(STORAGE_KEY+'_anbo',JSON.stringify({...createInitialState(),plan}));
+ let ctx!:ReturnType<typeof useStudy>;
+ function Start(){
+   ctx=useStudy();
+   return <QuizPage launchConfig={config} onClearLaunchConfig={()=>{}} onBackDashboard={()=>{}}/>
+ }
+ const config={planId:'p',subjectId:'all' as const,mode:'practice' as const,customQuestionIds:qs.map(q=>q.id),preserveOrder:true};
+ render(<StudyProvider><Start/></StudyProvider>);
+ if(skip)fireEvent.click(screen.getByText('回報並跳過'));
+ for(const q of qs.slice(skip?1:0)){
+   fireEvent.change(screen.getByPlaceholderText('輸入答案...'),{target:{value:q.answer}});
+   fireEvent.click(screen.getByText('送出對答案'));
+   fireEvent.click(screen.getByText(q===qs[4]?'查看測驗結果':'下一題'));
+ }
+ expect(ctx.state.plan![0].done).toBe(!skip);
+ expect(ctx.state.totalAnswered).toBe(skip?4:5);
+ expect(ctx.state.quizHistory[0].totalQuestions).toBe(skip?4:5);
+ expect(ctx.activeQuestions.some(q=>q.id===qs[0].id)).toBe(!skip);
+});
+it('resolves reports with a shared key while preserving the second profile',async()=>{
+ vi.stubGlobal('fetch',vi.fn(()=>new Promise(()=>{})));
+ const q=bank.find(q=>q.type==='boolean')!,answer=q.answer==='O'?'X':'O';
+ const second=JSON.stringify({...createInitialState(),totalAnswered:30,totalCorrect:24});
+ localStorage.setItem(STORAGE_KEY+'_anzhu',second);
+ localStorage.setItem(STORAGE_KEY+'_anbo',JSON.stringify({...createInitialState(),reports:{[q.id]:{at:1,reason:'確認'}}}));
+ let ctx!:ReturnType<typeof useStudy>;
+ function Inside(){ctx=useStudy();return <StudyDesk launch={()=>{}}/>}
+ render(<StudyProvider><Inside/></StudyProvider>);
+ fireEvent.change(screen.getByLabelText('家長儀表板密碼'),{target:{value:'1234'}});
+ fireEvent.click(screen.getByText('查看兩人進度'));
+ await screen.findByText(/累計 30 題 · 正確率 80%/);
+ fireEvent.change(screen.getByLabelText('正確選項'),{target:{value:answer}});
+ fireEvent.change(screen.getByPlaceholderText('更正理由與新詳解'),{target:{value:'確認更正'}});
+ fireEvent.change(screen.getByPlaceholderText('管理密碼'),{target:{value:'1234'}});
+ fireEvent.click(screen.getByText('儲存更正'));
+ await screen.findByText(/待確認 0 題/);
+ act(()=>ctx.switchProfile('anzhu'));
+ expect(ctx.activeQuestions.find(a=>a.id===q.id)?.answer).toBe(answer);
+ expect(localStorage.getItem(STORAGE_KEY+'_anzhu')).toBe(second);
+});

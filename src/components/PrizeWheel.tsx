@@ -1,3 +1,4 @@
+import {verifyTeacherPin} from '../utils/githubSync';
 import {extraSpins} from '../utils/guardians';
 import { balance, STAR_SPIN_COST } from '../utils/rewards';
 import { useEffect, useState } from 'react';
@@ -11,7 +12,7 @@ const dateLabel = (time:number) => new Date(time).toLocaleString('zh-TW',{dateSt
 export function groupDraws(records:Draw[]){
   const groups=new Map<string,Draw[]>();
   for (const d of records.slice().reverse()){
-    const status=d.prize==='next'?'miss':d.bonusStars?'bonus':d.usedAt?'used':'available';
+    const status=d.prize==='next'?'miss':d.bonusStars?'bonus':d.usedAt?'used':d.requestedAt?'pending':'available';
     const key=status+':'+findPrize(d).label.trim().replace(/\s+/g,'');
     if(!groups.has(key))groups.set(key,[]);
     groups.get(key)!.push(d);
@@ -20,7 +21,8 @@ export function groupDraws(records:Draw[]){
 }
 
 export function PrizeWheel() {
-  const {state,spin,redeemPrize,wheel} = useStudy();
+  const {state,spin,redeemPrize,wheel,saveStudyTools,effectiveTeacherPinHash} = useStudy();
+  const [pin,enter]=useState(''),[message,say]=useState('');
   const sectors=wheelFor(wheel.items??state.prizeList);
   const gradient='conic-gradient('+sectors.map(p=>p.color+' '+p.start+'% '+p.end+'%').join(',')+')';
   const angleFor=(d:Draw)=>sectors.find(p=>p.id===d.prize)?.angle ?? sectors[0].angle;
@@ -98,15 +100,26 @@ export function PrizeWheel() {
     <div className="bg-white rounded-2xl p-4 text-slate-900">
       <h4 className="font-black">我的抽獎紀錄 · {pending} 份待使用</h4>
       {!shown.length && <p className="text-sm text-slate-600 mt-2">抽獎結果會保存在這台裝置的目前帳號。</p>}
+      <span role="status">{message}</span>
       {groupDraws(shown).map(([d,...rest],i)=><div key={shown.length-i} className="flex items-center justify-between gap-2 flex-wrap border-t border-slate-200 pt-3 mt-3">
         <div><strong>{findPrize(d).icon} {findPrize(d).label}</strong> <b className="text-indigo-700">× {rest.length+1}</b>
           <p className="text-xs text-slate-500">{d.source==='guardian'?'守護神加抽':d.source==='stars' ? '使用 '+d.starCost+' 顆星' : d.source==='xp' ? d.milestone+' XP 獎勵' : '升級 Lv.'+d.level} · {dateLabel(d.date)}</p>{rest.length>0&&<details className="text-xs mt-1"><summary>其他 {rest.length} 筆紀錄</summary>{rest.map((a,n)=><p key={n}>{dateLabel(a.date)} · {a.source==='stars'?'星星':a.source==='xp'?'XP':a.source==='guardian'?'守護神':'升級'}{a.usedAt?' · 已使用 '+dateLabel(a.usedAt):''}</p>)}</details>}</div>
         {d.prize==='next'?<span className="text-sm">未中獎</span>:d.bonusStars?<span className="text-emerald-700 font-bold">已入帳 +{d.bonusStars} ★</span>:d.usedAt?
           <span className="text-sm text-slate-600">已使用 · {dateLabel(d.usedAt)}</span>:
-          <button type="button" className="text-sm bg-indigo-100 text-indigo-900 rounded-xl p-2 font-bold" onClick={()=>{
-            if(isRetry(d.result?.label))return setError(!redeemPrize(d));
-            if (window.confirm('請家長確認已使用「'+findPrize(d).label+'」1 份。確認後會留下使用紀錄。')) setError(!redeemPrize(d));
-          }}>{isRetry(d.result?.label)?'領取 9 顆星':'家長確認已使用'}</button>}
+          isRetry(d.result?.label)?<button onClick={()=>setError(!redeemPrize(d))}>領取 9 顆星</button>:
+          !d.requestedAt?<button className="bg-indigo-100 rounded-xl p-2 font-bold text-indigo-900" onClick={()=>{
+            setError(!saveStudyTools({draws:state.draws?.map(a=>a===d?{...d,requestedAt:Date.now()}:a)}));
+          }}>申請兌換 1 份</button>:
+          <div className="flex gap-2 flex-wrap items-center text-sm">
+            <b className="text-amber-800">待家長確認</b>
+            <button onClick={()=>setError(!saveStudyTools({draws:state.draws?.map(a=>a===d?{...d,requestedAt:undefined}:a)}))}>撤回 1 份</button>
+            <input className="border rounded p-2 w-28" placeholder="家長密碼" type="password" value={pin} onChange={e=>enter(e.target.value)}/>
+            <button className="rounded-xl bg-indigo-700 text-white p-2" disabled={!pin} onClick={async()=>{
+              enter('');
+              if(!await verifyTeacherPin(pin,effectiveTeacherPinHash))return say('家長密碼錯誤。');
+              say(redeemPrize(d)?'已確認使用 1 份。':'未核銷，請重整。');
+            }}>確認使用 1 份</button>
+          </div>}
       </div>)}
     </div>
   </section>;

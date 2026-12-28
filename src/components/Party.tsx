@@ -26,10 +26,11 @@ export function Team({hero,outfit,party={},positions,guarded=false}:TeamProps&{g
   const group=companion!=null||pet!=null;
   const pose=partyLayout(hero,outfit,companion);
   const {companion:layout,cx}=pose;
+  const dx=positions?.offsets??{};
   const scaled=guarded||!!layout||spirit!=null;
   const base=(scaled?552:512)+(positions?.person??0);
   const size=scaled?pose.size:(group?(outfit.look&&outfit.look!=='base'?386:432):504);
-  const orbit=spirit!=null&&<g transform={'translate('+(cx-289)+' 126)'}>
+  const orbit=spirit!=null&&<g transform={'translate('+(cx-289+(dx.person??0))+' 126)'}>
     <g className="orbit near">
       <circle r="114" fill={'url(#'+glowId+')'}/>
       <Sprite slot="spirit" index={spirit} {...spiritLayout(spirit)}/>
@@ -46,17 +47,17 @@ export function Team({hero,outfit,party={},positions,guarded=false}:TeamProps&{g
       </radialGradient>
     </defs>
 
-    {layout&&companion!=null&&<g transform={`translate(0 ${positions?.friend??0})`}><g className="companion-arrival">
+    {layout&&companion!=null&&<g data-member="friend" transform={`translate(${dx.friend??0} ${positions?.friend??0})`}><g className="companion-arrival">
       <ellipse cx={layout.shadow} cy="532" rx={layout.radius} ry="20" fill="#04071d" opacity=".54"/>
       <Sprite slot="mount" index={companion} x={layout.x} y={layout.y} size={layout.side}/>
     </g></g>}
     {orbit}
-    <svg x={cx-size/2} y={base-size*.94} width={size} height={size}>
+    <svg data-member="person" x={cx-size/2+(dx.person??0)} y={base-size*.94} width={size} height={size}>
       <HeroArt hero={hero} outfit={outfit}/>
     </svg>
     {pet!=null&&<g transform={scaled?'translate('+(cx-406)+' 40)':undefined}>
       <ellipse cx="681" cy="513" rx="69" ry="10" fill="#04071d" opacity=".56"/>
-      <g transform={positions?`translate(0 ${positions.pet})`:undefined}><g className="pet-bob"><Sprite slot="pet" index={pet} x={597} y={356} size={168}/></g></g>
+      <g data-member="pet" transform={positions?`translate(${dx.pet??0} ${positions.pet})`:undefined}><g className="pet-bob"><Sprite slot="pet" index={pet} x={597} y={356} size={168}/></g></g>
     </g>}
 
   </svg>;

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import {verifyTeacherPin} from '../utils/githubSync';
 import { useStudy } from '../context/StudyContext';
 import { getLevelInfo } from '../utils/gamification';
 import { balance, gifts, avatar, shopItems } from '../utils/rewards';
@@ -23,7 +24,8 @@ export function Timer({show}: {show:boolean}) {
 }
 
 export function RewardShop() {
-  const {state,reward} = useStudy();
+  const {state,reward,effectiveTeacherPinHash} = useStudy();
+  const [approval,enter]=useState('');
   const log = state.redemptions ?? [];
   const level = getLevelInfo(state.xp).level;
   const available = balance(state);
@@ -61,7 +63,8 @@ export function RewardShop() {
       {log.map((r,index)=><div key={index} className="flex flex-wrap gap-3 items-center text-sm py-2 border-b border-amber-200">
         <span>{new Date(r.date).toLocaleDateString('zh-TW')}　{r.name ?? gifts.find(g=>g.id===r.id)?.name}　★ {r.cost}</span>
         {r.status==='pending' ? <>
-          <button className="text-indigo-800 underline" onClick={()=>{if(window.confirm('請家長確認已使用這張家庭券。'))reward({type:'used',index})}}>家長確認已使用</button>
+          <input className="rounded border w-32 p-2" type="password" placeholder="家庭券家長密碼" value={approval} onChange={e=>enter(e.target.value)}/>
+          <button disabled={!approval} className="text-indigo-800 underline" onClick={async()=>{enter('');if(await verifyTeacherPin(approval,effectiveTeacherPinHash))reward({type:'used',index});else alert('家長密碼錯誤。')}}>家長確認已使用</button>
           <button className="underline" onClick={()=>reward({type:'cancelled',index})}>取消並退星</button></> :
           r.status==='cancelled'?'已退星':'已兌換'}
       </div>).reverse()}

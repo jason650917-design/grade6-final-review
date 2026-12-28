@@ -87,3 +87,18 @@ it('declining a purchase or failed storage leaves the previous account unchanged
   expect(screen.getByRole('alert').textContent).toContain('未儲存');
   expect(localStorage.getItem(a)).toBe(JSON.stringify(before));
 });
+it('drags the character, saves bounded offsets and preserves the other profile',()=>{
+ const view=setup();
+ const second=localStorage.getItem(b);
+ click('欣賞角色與換裝 →');
+ const hero=view.container.querySelector('[data-member="person"]')!;
+ const stage=hero.closest('div')!;
+ const svg=stage.querySelector('svg')!;
+ Object.assign(svg,{getScreenCTM:()=>({a:1})});
+ Object.assign(stage,{setPointerCapture:vi.fn()});
+ const pointer=(event:string,x:number,y:number)=>fireEvent(hero,Object.assign(new MouseEvent(event,{bubbles:true,clientX:x,clientY:y}),{isPrimary:true,pointerId:3}));
+ pointer('pointerdown',10,10);pointer('pointermove',120,120);pointer('pointerup',120,120);
+ click('儲存站位');
+ expect(JSON.parse(localStorage.getItem(a)!).positions.warrior).toMatchObject({person:8,offsets:{person:12}});
+ expect(localStorage.getItem(b)).toBe(second);
+});

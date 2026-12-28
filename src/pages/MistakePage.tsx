@@ -1,4 +1,4 @@
-import {AnswerFix,StudyDesk} from '../components/StudyTools';
+import {AnswerFix,StudyDesk,Report} from '../components/StudyTools';
 import { ListeningAudio } from '../components/ListeningAudio';
 import React, { useMemo, useState } from 'react';
 import {
@@ -22,7 +22,7 @@ interface MistakePageProps {
 export const MistakePage: React.FC<MistakePageProps> = ({ onStartMistakeDrill }) => {
   const {
     state,
-    allQuestions,
+    allQuestions,activeQuestions,
     allUnits,
     subjectsWithOverrides,
     updateMistakeNote,
@@ -68,8 +68,9 @@ export const MistakePage: React.FC<MistakePageProps> = ({ onStartMistakeDrill })
       });
   }, [enrichedMistakes, subjectFilter, statusFilter, sortBy]);
 
+  const available=new Set(activeQuestions.map(q=>q.id));
   const activeIdsInFilter = filteredMistakes
-    .filter((m) => !m.record.mastered)
+    .filter((m) => !m.record.mastered&&available.has(m.question.id))
     .map((m) => m.question.id);
 
   return (
@@ -327,7 +328,7 @@ export const MistakePage: React.FC<MistakePageProps> = ({ onStartMistakeDrill })
                   <strong className="text-slate-900">解析：</strong>
                   {question.explanation}
                 </div>
-                <AnswerFix q={question}/>
+                <Report q={question}/><AnswerFix q={question}/>
 
                 <div className="space-y-1.5">
                   <label className="flex items-center gap-1.5 text-xs font-bold text-slate-600">

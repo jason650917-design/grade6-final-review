@@ -14,6 +14,16 @@ function TestShop(){
   ctx=useStudy();
   return <PrizeWheel key={ctx.activeProfileId}/>;
 }
+async function requestOne(){
+  fireEvent.click(screen.getAllByText('申請兌換 1 份')[0]);
+  const row=ctx.state.draws!.find(d=>d.requestedAt)!;
+  expect(row.usedAt).toBeUndefined();
+  for(const password of ['wrong','1234']){
+    fireEvent.change(screen.getByPlaceholderText('家長密碼'),{target:{value:password}});
+    await act(async()=>{fireEvent.click(screen.getByText('確認使用 1 份'))});
+    if(password==='wrong')expect(screen.getByText('家長密碼錯誤。')).toBeTruthy();
+  }
+}
 function open(...tickets:number[]){
   vi.stubGlobal('fetch',vi.fn(()=>new Promise(()=>{})));
   vi.stubGlobal('crypto',{getRandomValues:(buffer:Uint8Array)=>{buffer[0]=tickets.shift()??99;return buffer}});
@@ -32,7 +42,7 @@ it('grants once per level including old XP, multi-level jumps and extended level
   expect(ctx.spin()).toBeUndefined();
   expect(screen.getByText(/升級還需 150 XP/).hasAttribute('disabled')).toBe(true);
 });
-it('saves before animation, handles repeated clicks, switches, reloads, prize usage and backups',()=>{
+it('saves before animation, handles repeated clicks, switches, reloads, prize usage and backups',async()=>{
   vi.useFakeTimers();
   vi.stubGlobal('confirm',()=>true);
   localStorage.setItem(key,JSON.stringify({...createInitialState(),xp:400,stars:14,totalAnswered:20}));
@@ -44,7 +54,7 @@ it('saves before animation, handles repeated clicks, switches, reloads, prize us
   view.unmount();
   open(99);
   expect(ctx.state.draws?.[0].prize).toBe('restaurant');
-  fireEvent.click(screen.getByText('家長確認已使用'));
+  await requestOne();
   expect(ctx.state.draws?.[0].usedAt).toBeTruthy();
   expect(usePrize(ctx.state,ctx.state.draws![0],99)).toBe(ctx.state);
   fireEvent.click(screen.getByText(/開始抽獎/));
@@ -94,7 +104,7 @@ it('credits accumulated XP milestones independently of old level tickets',()=>{
   expect(xpChances({...ctx.state,xp:6000})).toBe(1);
 });
 
-it('charges only confirmed star draws from available stars and keeps prizes distinct',()=>{
+it('charges only confirmed star draws from available stars and keeps prizes distinct',async()=>{
   vi.useFakeTimers();
   const confirm=vi.fn().mockReturnValueOnce(false).mockReturnValue(true);
   vi.stubGlobal('confirm',confirm);
@@ -110,7 +120,7 @@ it('charges only confirmed star draws from available stars and keeps prizes dist
   }
   expect(ctx.spin('stars')).toBeUndefined();
   expect(ctx.state.stars).toBe(26);
-  fireEvent.click(screen.getAllByText('家長確認已使用')[0]);
+  await requestOne();
   expect(ctx.state.draws![1].usedAt).toBeTruthy();
   expect(ctx.state.draws![0].usedAt).toBeUndefined();
   view.unmount();

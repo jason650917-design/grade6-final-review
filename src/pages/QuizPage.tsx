@@ -1,4 +1,4 @@
-import {AnswerFix} from '../components/StudyTools';
+import {AnswerFix,Report} from '../components/StudyTools';
 import { ListeningAudio } from '../components/ListeningAudio';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -79,7 +79,7 @@ export const QuizPage: React.FC<QuizPageProps> = ({
     activeQuestions,
     recordAnswer,
     completeQuizSession,
-    toggleMistakeMastered,
+
   } = useStudy();
 
   // Setup state
@@ -120,6 +120,8 @@ export const QuizPage: React.FC<QuizPageProps> = ({
   const [reviewFilter, setReviewFilter] = useState<'all' | 'wrong'>('all');
 
   const submitted = useRef(false);
+  const planRef=useRef<string|undefined>(undefined);
+  const omitted=useRef(false);
   const startStars = useRef(0);
   const fillInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -156,9 +158,10 @@ export const QuizPage: React.FC<QuizPageProps> = ({
           launchConfig.mode,
           launchConfig.paperTitle ?? null,
           launchConfig.paperId ?? null,
-          Boolean(launchConfig.isFullPaperRun),
+          Boolean(launchConfig.isFullPaperRun)&&picked.length===launchConfig.customQuestionIds.length,
         );
-      }
+        omitted.current=picked.length!==launchConfig.customQuestionIds.length;
+      }else window.alert('目前沒有可出題的題目，請到錯題本查看待確認回報。');
     } else if (launchConfig.autoStart) {
       const picked = selectQuestions(activeQuestions, {
         subjectId: launchConfig.subjectId,
@@ -213,6 +216,8 @@ export const QuizPage: React.FC<QuizPageProps> = ({
     isFullPaperRun = false,
   ) => {
     submitted.current=false;
+    planRef.current=launchConfig?.planId;
+    omitted.current=false;
     startStars.current=state.stars;
     setSessionTitle(title);
     setSessionPaperId(paperId);
@@ -303,7 +308,7 @@ export const QuizPage: React.FC<QuizPageProps> = ({
 
     const wrongCount = targetQuestions.length - correctCount;
     const isPerfectSinglePass =
-      wrongCount === 0 && targetQuestions.length === sessionQuestions.length;
+      !omitted.current && wrongCount === 0 && targetQuestions.length === sessionQuestions.length;
 
     const rewards = calculateQuizRewards({
       mode,
@@ -314,7 +319,8 @@ export const QuizPage: React.FC<QuizPageProps> = ({
 
     const graded = new Map(targetQuestions.filter(q=>q.type!=='selfcheck').map(q=>[q.id,checkAnswer(q,answers[q.id]??'')]));
     const attempt: QuizAttempt = {
-      partial:targetQuestions.length!==sessionQuestions.length,
+      planId:!onlyChecked&&!omitted.current&&targetQuestions.every(q=>answers[q.id]?.trim())?planRef.current:undefined,
+      partial:omitted.current||targetQuestions.length!==sessionQuestions.length,
       gradedCount:graded.size,
       gradedCorrect:[...graded.values()].filter(Boolean).length,
       id: `quiz-${Date.now()}`,
@@ -334,7 +340,7 @@ export const QuizPage: React.FC<QuizPageProps> = ({
       paperTitle: sessionTitle ?? undefined,
       firstTryCorrectCount,
       wrongCount,
-      isFullPaperRun: sessionIsFullPaper && !onlyChecked,
+      isFullPaperRun: sessionIsFullPaper && !onlyChecked && !omitted.current,
       isPerfectSinglePass,
     };
 
@@ -408,9 +414,7 @@ export const QuizPage: React.FC<QuizPageProps> = ({
           setMaxCombo((m) => Math.max(m, next));
           return next;
         });
-        if (mode === 'mistake' && state.mistakes[currentQuestion.id]) {
-          toggleMistakeMastered(currentQuestion.id, true);
-        }
+
       } else {
         setCurrentCombo(0);
       }
@@ -429,10 +433,7 @@ export const QuizPage: React.FC<QuizPageProps> = ({
         setMaxCombo((m) => Math.max(m, next));
         return next;
       });
-      if (mode === 'mistake' && state.mistakes[currentQuestion.id]) {
-        // Auto-mark mastered when solved in mistake drill!
-        toggleMistakeMastered(currentQuestion.id, true);
-      }
+
     } else {
       setCurrentCombo(0);
     }
@@ -973,7 +974,7 @@ export const QuizPage: React.FC<QuizPageProps> = ({
                       <strong className="text-slate-900">詳解：</strong>
                       {q.explanation}
                     </div>
-                    <AnswerFix q={q}/>
+                    <Report q={q}/><AnswerFix q={q}/>
                   </div>
                 );
               })}
@@ -1276,6 +1277,14 @@ export const QuizPage: React.FC<QuizPageProps> = ({
           {currentQuestion.prompt}
         </h3>
 
+        <Report key={'report-'+currentQuestion.id} q={currentQuestion} skip={mode!=='mock'&&isCurrentChecked?undefined:()=>{
+          omitted.current=true;
+          const rest=sessionQuestions.filter(q=>q.id!==currentQuestion.id);
+          setSessionQuestions(rest);
+          setShowHint(false);
+          if(!rest.length){setPhase('setup');setCurrentIndex(0)}
+          else setCurrentIndex(Math.min(currentIndex,rest.length-1));
+        }}/>
         {showHint && currentQuestion.hint && (
           <div className="animate-pop-in p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-sm text-amber-900 flex items-start gap-2.5">
             <HelpCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
@@ -1560,7 +1569,7 @@ export const QuizPage: React.FC<QuizPageProps> = ({
                   <span className="text-emerald-800">答對了！表現很棒！</span>
                   {mode === 'mistake' && (
                     <span className="ml-auto text-xs bg-emerald-600 text-white px-2.5 py-0.5 rounded-full">
-                      已標記為學會 +10 XP
+                      {state.mistakes[currentQuestion.id]?.mastered?'已完成複習':'複習進度 '+(state.mistakes[currentQuestion.id]?.reviewStep??0)+' / 4'}
                     </span>
                   )}
                 </>

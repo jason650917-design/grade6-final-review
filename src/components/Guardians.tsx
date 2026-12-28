@@ -35,7 +35,7 @@ export function ProtectedTeam(props:TeamProps){
     </defs>
     <ellipse cx={width/2} cy={frontY+474} rx={width*.49} ry="98" fill={'url(#'+key+')'}/>
     {[.47,.45,.39].map((r,n)=><ellipse key={r} cx={width/2} cy={frontY+474} rx={r*width} ry={r*190} fill="none" stroke="#fde6b1" opacity=".34" strokeWidth={n===1?3.2:1.4} strokeDasharray={n===1?'2 10':undefined}/>)}
-    <g transform={`translate(0 ${props.positions?.guardian??0})`}>
+    <g data-member="guardian" transform={`translate(${props.positions?.offsets?.guardian??0} ${props.positions?.guardian??0})`}>
     <ellipse cx={cx} cy={guardianFloor-8} rx="192" ry="26" fill={'url(#'+key+')'}/>
     <ellipse cx={cx} cy={guardianFloor-8} rx="165" ry="19" fill="none" stroke="#c3dcff" opacity=".24"/>
     <svg key={id} {...unit} overflow="visible">
