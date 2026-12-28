@@ -19,13 +19,27 @@ const animals=[
 const guardians=[
   [0,1401,0],[2,1396,0],[7,1388,17],[0,1397,32],[9,1380,56],[12,1373,-52]
 ];
-const heroHeight=340;
+// One reference height for all four silhouettes, including when the guardian rests.
+const guardianHeight=400;
+const heroHeight=guardianHeight*.9;
+const companionHeight=guardianHeight*1.1;
+const spiritHeight=guardianHeight*.5;
+
+// Visible bounds in each 627 px spirit cell (left, right, top, bottom).
+const spirits=[[71,586,33,585],[61,533,20,578],[34,597,5,577],[33,583,6,563]];
+export function spiritLayout(index:number){
+  const [l,r,t,b]=spirits[index];
+  const scale=spiritHeight/(b-t);
+  return {x:-(l+r)*scale/2,y:-(t+b)*scale/2,size:627*scale};
+}
+
+export const guardianFloor=24+guardianHeight;
 export const frontHeight=580;
-export const frontY=320;
+export const frontY=56;
 
 export function guardianLayout(id:Guardian,cx:number){
   const [top,painted,offset]=guardians[id];
-  const scale=2*heroHeight/painted;
+  const scale=guardianHeight/painted;
   // Match the shared full-length GuardianArt and Mecha viewBox.
   return {x:cx-(651+offset)*scale,y:24-(80+top)*scale,width:1302*scale,height:1552*scale};
 }
@@ -38,7 +52,7 @@ export function partyLayout(hero:Hero,outfit:Outfit,index?:number){
     return {cx:400,width:800,size,companion:undefined};
   }
   const [min,max,foot,painted]=animals[index];
-  const scale=heroHeight*1.4/painted;
+  const scale=companionHeight/painted;
   const width=scale*(max-min);
   // Widen the stage for broad shells and wings instead of shrinking one member.
   const cx=Math.ceil(width+size*left+68);

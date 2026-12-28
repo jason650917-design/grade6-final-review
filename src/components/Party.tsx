@@ -3,7 +3,7 @@ import {getLevelInfo} from '../utils/gamification';
 import {useStudy} from '../context/StudyContext';
 import {available,journey,requirement,names,frame,type Party,type Slot} from '../utils/party';
 
-import {partyLayout,frontHeight,frontY} from '../utils/partyLayout';
+import {partyLayout,spiritLayout,frontHeight,frontY} from '../utils/partyLayout';
 import {HeroArt} from './HeroArt';
 import {heroes,type Hero,type Outfit} from '../utils/gear';
 
@@ -25,13 +25,13 @@ export function Team({hero,outfit,party={},guarded=false}:TeamProps&{guarded?:bo
   const group=companion!=null||pet!=null;
   const pose=partyLayout(hero,outfit,companion);
   const {companion:layout,cx}=pose;
-  const scaled=guarded||!!layout;
+  const scaled=guarded||!!layout||spirit!=null;
   const base=scaled?552:512;
   const size=scaled?pose.size:(group?(outfit.look&&outfit.look!=='base'?386:432):504);
-  const orbit=(back:boolean)=>spirit!=null&&<g transform={'translate('+cx+' '+(base-272)+')'} aria-hidden={back}>
+  const orbit=(back:boolean)=>spirit!=null&&<g transform={'translate('+cx+' '+(base-260)+')'} aria-hidden={back}>
     <g className={'orbit '+(back?'far':'near')}>
-      <circle r="62" fill={'url(#'+glowId+')'}/>
-      <Sprite slot="spirit" index={spirit} x={-62} y={-62} size={124}/>
+      <circle r="114" fill={'url(#'+glowId+')'}/>
+      <Sprite slot="spirit" index={spirit} {...spiritLayout(spirit)}/>
     </g>
   </g>;
   const members=[heroes[hero].name,companion!=null&&names.mount[companion],pet!=null&&names.pet[pet],spirit!=null&&names.spirit[spirit]].filter(Boolean);

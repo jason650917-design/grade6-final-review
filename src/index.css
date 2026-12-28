@@ -105,21 +105,21 @@ body {
   .orbit.far {animation-name:revolutions,background-pass}
   @keyframes foreground {0%,49.99% {opacity:0} 50%,100% {opacity:1}}
   @keyframes background-pass {0%,49.99% {opacity:1} 50%,100% {opacity:0}}
+  /* Circle behind the shoulders and pass below the face. Keep the painted height constant. */
   @keyframes revolutions {
-    0% {transform:translate(210px,-92px)}
-    12% {transform:translate(151px,-111px) scale(.86)}
-    25% {transform:translate(0px,-118px) scale(.7)}
-    38% {transform:translate(-151px,-111px) scale(.86)}
-    50% {transform:translate(-210px,-92px)}
-    57% {transform:translate(-224px,18px)}
-    64% {transform:translate(-175px,87px) scale(1.04)}
-    75% {transform:translate(0px,115px) scale(1.08)}
-    86% {transform:translate(175px,87px) scale(1.04)}
-    93% {transform:translate(224px,18px)}
-    100% {transform:translate(210px,-92px)}
+    0%,100% {transform:translate(276px,-50px)}
+    12% {transform:translate(186px,-70px)}
+    25% {transform:translate(0,-78px)}
+    38% {transform:translate(-186px,-70px)}
+    50% {transform:translate(-276px,-50px)}
+    57% {transform:translate(-274px,35px)}
+    64% {transform:translate(-201px,103px)}
+    75% {transform:translate(0,139px)}
+    86% {transform:translate(201px,103px)}
+    93% {transform:translate(274px,35px)}
   }
 }
 @media (prefers-reduced-motion: reduce){
   .orbit.far{display:none}
-  .orbit.near{transform:translate(210px,-92px)}
+  .orbit.near{transform:translate(276px,-50px)}
 }

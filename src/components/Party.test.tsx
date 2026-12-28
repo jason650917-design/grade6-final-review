@@ -1,4 +1,4 @@
-import {partyLayout,guardianLayout} from '../utils/partyLayout';
+import {partyLayout,guardianLayout,spiritLayout} from '../utils/partyLayout';
 import {ids} from '../utils/guardians';
 import {it,expect} from 'vitest';
 import {render} from '@testing-library/react';
@@ -37,7 +37,7 @@ it('keeps standing art in front of the guardian, companion left and zodiac pet r
     scene.unmount();i++;
   }
 });
-it('holds guardian, hero and companion heights at 100:50:70 for every pairing',()=>{
+it('holds guardian, hero and companion heights at 100:90:110 for every pairing',()=>{
   // Visible painted heights in pixels, in slot order, excluding transparent margins.
   const animals=[382,340,370,396,376,383,371,384];
   const heroes=[[911,935,858,914],[613,615,622,617],[603,611,612,623],[605,608,616,618]];
@@ -47,18 +47,18 @@ it('holds guardian, hero and companion heights at 100:50:70 for every pairing',(
       const {side,x,y}=companion!;
       const height=size*950/1030*heroes[row][i]/(row===0?1024:627);
       const cell=frame('mount',mount).box.split(' ').map(Number);
-      expect(side*painted/Math.max(cell[2],cell[3])/height).toBeCloseTo(1.4,5);
+      expect(side*painted/Math.max(cell[2],cell[3])/height).toBeCloseTo(110/90,5);
       expect(x+side/2).toBeLessThan(cx-size/2);
       // Transparent cell padding may extend outside the viewport. Check the art itself.
       const edge=Math.max(cell[2],cell[3]);
       const foot=[398,390,396,402,400,402,400,401][mount];
       const bottom=y+(foot+(edge-cell[3])/2)*side/edge;
       expect(bottom).toBeCloseTo(532,5);
-      expect(bottom-painted*side/edge).toBeCloseTo(56,5);
+      expect(bottom-painted*side/edge).toBeCloseTo(92,5);
       for(const id of ids){
         const back=guardianLayout(id,cx);
         const painted=[1401,1396,1388,1397,1380,1373][id];
-        expect(back.height*painted/1552).toBeCloseTo(2*height,5);
+        expect(back.height*painted/1552).toBeCloseTo(height/.9,5);
         expect(back.width/1302).toBeCloseTo(back.height/1552,5);
       }
     }
@@ -70,5 +70,30 @@ it('keeps the same hero height when a companion rests or leaves the stage',()=>{
     expect(alone.companion).toBeUndefined();
     expect(alone.cx).toBe(alone.width/2);
     expect(alone.size).toBe(partyLayout(hero,{look},1).size);
+  }
+});
+
+it('centres all four spirits and keeps their visible height at 50% with or without a companion',()=>{
+  for(const [index,painted] of [552,558,572,557].entries()){
+    const {size,x,y}=spiritLayout(index);
+    const back=guardianLayout(0,400);
+    expect(size*painted/627).toBeCloseTo(back.height*1401/1552*.5,5);
+    const halfWidth=[515,472,563,550][index]*size/627/2;
+    // At the outermost point, keep the painted wings inside the stage.
+    expect(276+halfWidth).toBeLessThan(390);
+    for(const mount of [undefined,1,7]) {
+      const party={mount,spirit:index};
+      const scene=render(<Team hero="wizard" outfit={{}} party={party}/>);
+      const svg=scene.container.querySelector('svg')!;
+      const pose=partyLayout('wizard',{},mount);
+      expect(svg.getAttribute('viewBox')).toBe('0 0 '+pose.width+' 580');
+      for(const layer of ['far','near']){
+        const art=svg.querySelector('.orbit.'+layer+' svg')!;
+        expect(Number(art.getAttribute('width'))).toBeCloseTo(size);
+        expect(Number(art.getAttribute('x'))).toBeCloseTo(x);
+        expect(Number(art.getAttribute('y'))).toBeCloseTo(y);
+      }
+      scene.unmount();
+    }
   }
 });
