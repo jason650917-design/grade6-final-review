@@ -23,6 +23,7 @@ export interface SubjectMeta {
 }
 
 export interface Question {
+  scan?: {key:string;page:number;start:number;end:number};
   id: string;
   subjectId: SubjectId;
   unitId: string;
@@ -214,6 +215,7 @@ export interface StudyState {
 }
 
 export interface QuizLaunchConfig {
+  minutes?: number;
   planId?:string;
   mode: 'practice' | 'mock' | 'mistake';
   subjectId: SubjectId | 'all';

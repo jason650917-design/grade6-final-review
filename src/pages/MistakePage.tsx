@@ -1,3 +1,4 @@
+import {Sheet} from '../components/Sheet';
 import {AnswerFix,StudyDesk,Report} from '../components/StudyTools';
 import { ListeningAudio } from '../components/ListeningAudio';
 import React, { useMemo, useState } from 'react';
@@ -256,6 +257,7 @@ export const MistakePage: React.FC<MistakePageProps> = ({ onStartMistakeDrill })
                   )}
                 </div>
 
+                {question.scan && <Sheet key={question.id} scan={question.scan} fold/>}
                 {question.passage && (
                   <div className="p-3.5 rounded-xl bg-[#FAF8F4] border-l-4 border-amber-400 text-xs text-slate-700 whitespace-pre-line leading-relaxed">
                     {question.passage}

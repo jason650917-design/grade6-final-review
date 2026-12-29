@@ -21,6 +21,7 @@ import { getLevelInfo } from '../utils/gamification';
 export type NavTab =
   | 'dashboard'
   | 'plan'
+  | 'prep'
   | 'papers'
   | 'quiz'
   | 'mistakes'
@@ -66,6 +67,9 @@ export const Layout: React.FC<LayoutProps> = ({ activeTab, onSelectTab, children
       label: '學習計畫',
       shortLabel: '計畫',
       icon: <CalendarDays className="w-5 h-5" />,
+    },
+    {
+      id: 'prep', label: '升私中衝刺', shortLabel: '私中', icon: <FileText className="w-5 h-5" />,
     },
     {
       id: 'papers',

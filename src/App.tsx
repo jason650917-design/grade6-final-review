@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { Download, Sparkles, X } from 'lucide-react';
 import {StudyDesk} from './components/StudyTools';
 import { StudyProvider, useStudy } from './context/StudyContext';
+import { Admission } from './pages/Admission';
 import { Layout, NavTab } from './components/Layout';
 import { BadgeToastContainer } from './components/BadgeToast';
 import { DashboardPage } from './pages/DashboardPage';
@@ -122,6 +123,7 @@ const Session: React.FC = () => {
           />
         )}
         {activeTab === 'plan' && <StudyDesk standalone launch={handleStartQuiz}/>}
+        {activeTab === 'prep' && <Admission onStartQuiz={handleStartQuiz} />}
         {activeTab === 'papers' && <PapersPage onStartQuiz={handleStartQuiz} />}
         {activeTab === 'quiz' && (
           <QuizPage

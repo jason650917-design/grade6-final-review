@@ -63,7 +63,7 @@ export function StudyDesk({launch,standalone=false}:{standalone?:boolean;launch:
   const plan=state.plan??[];
   const save=(next:PlanItem[])=>{const ok=saveStudyTools({plan:next});fail(!ok);return ok};
   const start=(row:PlanItem)=>{
-    const pool=activeQuestions.filter(q=>row.subject==='all'||q.subjectId===row.subject);
+    const pool=activeQuestions.filter(q=>!q.scan&&(row.subject==='all'||q.subjectId===row.subject));
     const ready=new Set(dueIds(state,pool,Date.now()));
     const priority=(q:Question)=>ready.has(q.id)?-1:state.mistakes[q.id]&&!state.mistakes[q.id].mastered?0:state.questionStats[q.id]?2:1;
     const ids=pool.sort((a,b)=>priority(a)-priority(b)||(state.questionStats[a.id]?.lastAttemptAt??0)-(state.questionStats[b.id]?.lastAttemptAt??0)).slice(0,row.count).map(q=>q.id);

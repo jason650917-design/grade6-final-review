@@ -1,3 +1,4 @@
+import {Sheet} from '../components/Sheet';
 import {AnswerFix,Report} from '../components/StudyTools';
 import { ListeningAudio } from '../components/ListeningAudio';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -129,8 +130,8 @@ export const QuizPage: React.FC<QuizPageProps> = ({
   const fillInputRef = useRef<HTMLInputElement | null>(null);
 
   const availableUnits = useMemo(() => {
-    if (subjectId === 'all') return allUnits;
-    return allUnits.filter((u) => u.subjectId === subjectId);
+    if (subjectId === 'all') return allUnits.filter(u=>!u.id.startsWith('prep-'));
+    return allUnits.filter((u) => !u.id.startsWith('prep-') && u.subjectId === subjectId);
   }, [allUnits, subjectId]);
 
   // Apply external launchConfig
@@ -144,7 +145,7 @@ export const QuizPage: React.FC<QuizPageProps> = ({
       setSelectedUnitIds([]);
     } else {
       setSelectedUnitIds(
-        allUnits.filter((u) => u.subjectId === launchConfig.subjectId).map((u) => u.id),
+        allUnits.filter((u) => !u.id.startsWith('prep-') && u.subjectId === launchConfig.subjectId).map((u) => u.id),
       );
     }
 
@@ -166,7 +167,7 @@ export const QuizPage: React.FC<QuizPageProps> = ({
         omitted.current=picked.length!==launchConfig.customQuestionIds.length;
       }else window.alert('目前沒有可出題的題目，請到錯題本查看待確認回報。');
     } else if (launchConfig.autoStart) {
-      const picked = selectQuestions(activeQuestions, {
+      const picked = selectQuestions(activeQuestions.filter(q=>!q.scan), {
         subjectId: launchConfig.subjectId,
         unitIds: launchConfig.unitIds,
         types:launchConfig.mission?['single','multi','boolean','fill']:undefined,
@@ -197,13 +198,13 @@ export const QuizPage: React.FC<QuizPageProps> = ({
       setSelectedUnitIds([]);
     } else {
       setSelectedUnitIds(
-        allUnits.filter((u) => u.subjectId === nextSubject).map((u) => u.id),
+        allUnits.filter((u) => !u.id.startsWith('prep-') && u.subjectId === nextSubject).map((u) => u.id),
       );
     }
   };
 
   const matchingPoolCount = useMemo(() => {
-    return selectQuestions(activeQuestions, {
+    return selectQuestions(activeQuestions.filter(q=>!q.scan), {
       subjectId,
       unitIds: subjectId === 'all' ? undefined : selectedUnitIds,
       types: selectedTypes,
@@ -241,14 +242,14 @@ export const QuizPage: React.FC<QuizPageProps> = ({
     setCurrentCombo(0);
     setMaxCombo(0);
     setElapsedSeconds(0);
-    setSecondsLeft(targetMode === 'mock' ? mockMinutes * 60 : 0);
+    setSecondsLeft(targetMode === 'mock' ? (launchConfig?.minutes ?? mockMinutes) * 60 : 0);
     setLastResult(null);
     setReviewFilter('all');
     setPhase('active');
   };
 
   const handleStartFromSetup = () => {
-    const picked = selectQuestions(activeQuestions, {
+    const picked = selectQuestions(activeQuestions.filter(q=>!q.scan), {
       subjectId,
       unitIds: subjectId === 'all' ? undefined : selectedUnitIds,
       types: selectedTypes,
@@ -953,6 +954,7 @@ export const QuizPage: React.FC<QuizPageProps> = ({
                         </span>
                       )}
                     </div>
+                    {q.scan && <Sheet key={q.id} scan={q.scan} fold/>}
                     {q.passage && (
                       <div className="mt-2.5 p-3 rounded-xl bg-white/80 border border-slate-200 text-xs text-slate-700 whitespace-pre-line leading-relaxed">
                         {q.passage}
@@ -1285,6 +1287,7 @@ export const QuizPage: React.FC<QuizPageProps> = ({
           {currentQuestion.prompt}
         </h3>
 
+        {currentQuestion.scan && <Sheet key={currentQuestion.id} scan={currentQuestion.scan} />}
         <Report key={'report-'+currentQuestion.id} q={currentQuestion} skip={mode!=='mock'&&isCurrentChecked?undefined:()=>{
           omitted.current=true;
           const rest=sessionQuestions.filter(q=>q.id!==currentQuestion.id);
@@ -1305,10 +1308,10 @@ export const QuizPage: React.FC<QuizPageProps> = ({
 
         {/* Answer Input Area */}
         {currentQuestion.type === 'single' && currentQuestion.options && (
-          <div className="space-y-2.5">
+          <div className={currentQuestion.scan?"grid grid-cols-2 sm:grid-cols-3 gap-2":"space-y-2.5"}>
             {currentQuestion.options.map((opt, idx) => {
               const selected = currentAnswer === opt;
-              const letter = ['A', 'B', 'C', 'D'][idx] ?? String(idx + 1);
+              const letter = ['A', 'B', 'C', 'D', 'E'][idx] ?? String(idx + 1);
               let optionClass =
                 'border-[#E7E2D8] bg-[#FAF8F4]/50 hover:border-blue-400 hover:bg-blue-50/40 text-slate-800';
 
@@ -1342,7 +1345,7 @@ export const QuizPage: React.FC<QuizPageProps> = ({
                   >
                     {letter}
                   </span>
-                  <span className="text-base leading-snug">{opt}</span>
+                  <span className="text-base leading-snug">{currentQuestion.scan ? "選項 "+opt : opt}</span>
                 </button>
               );
             })}
@@ -1453,7 +1456,7 @@ export const QuizPage: React.FC<QuizPageProps> = ({
                   >
                     {selected ? '✓' : letter}
                   </span>
-                  <span className="text-base leading-snug">{opt}</span>
+                  <span className="text-base leading-snug">{currentQuestion.scan ? "選項 "+opt : opt}</span>
                 </button>
               );
             })}

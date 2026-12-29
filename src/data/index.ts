@@ -1,4 +1,5 @@
-import { BUILTIN_UNITS, SUBJECTS, SUBJECT_MAP } from './subjects';
+import {prep,prepUnits} from './admission';
+import { BUILTIN_UNITS as coreUnits, SUBJECTS, SUBJECT_MAP } from './subjects';
 import { BADGES, LEVELS } from './badges';
 import { CHINESE_FLASHCARDS, CHINESE_QUESTIONS } from './chinese';
 import { MATH_FLASHCARDS, MATH_QUESTIONS } from './math';
@@ -13,6 +14,7 @@ import paperSocialJson from './papers/social.json';
 import paperEnglishJson from './papers/english.json';
 import { ExamPaper, Flashcard, Question } from '../types/study';
 
+const BUILTIN_UNITS=[...coreUnits,...prepUnits];
 export const EXAM_PAPERS: ExamPaper[] = paperManifestJson as ExamPaper[];
 
 export const PAPER_QUESTIONS: Question[] = [
@@ -42,6 +44,7 @@ const balancedSeeds = seedQuestions.map((q) => {
 export const BUILTIN_QUESTIONS: Question[] = [
   ...PAPER_QUESTIONS,
   ...balancedSeeds,
+  ...prep.questions,
 ];
 
 export const BUILTIN_FLASHCARDS: Flashcard[] = [
