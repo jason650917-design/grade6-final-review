@@ -81,6 +81,7 @@ export interface MistakeRecord {
 }
 
 export interface QuestionAttemptStat {
+  ungraded?:boolean;
   attempts: number;
   correctCount: number;
   wrongCount: number;
@@ -187,6 +188,9 @@ export interface StudyState {
   rewardAudit?:import("../utils/reconcile").Audit;
   masteryBonuses?: string[];
   starGifts?: import('../utils/family').Gift[];
+  paidAnswers?:string[];
+  paidSessions?:string[];
+  completedMocks?:string[];
   draws?: import('../utils/wheel').Draw[];
   redemptions?: import('../utils/rewards').Redemption[];
   dailyStreak: number;

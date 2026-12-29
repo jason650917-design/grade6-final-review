@@ -3,7 +3,8 @@ import {LockKeyhole} from 'lucide-react';
 import {useStudy} from '../context/StudyContext';
 import {pinKey,unlock,validPrizes,validCoupons,type FamilyAction} from '../utils/family';
 import {balance,gifts} from '../utils/rewards';
-import {isRetry,prizes} from '../utils/wheel';
+import {limits,policy,restaurant,isMeal,type Policy} from '../utils/legend';
+import {isRetry,prizes,settings} from '../utils/wheel';
 
 const field='min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2 text-base text-slate-900';
 const primary='rounded-xl bg-indigo-700 px-4 py-2 text-white font-bold disabled:opacity-40';
@@ -81,7 +82,9 @@ function Editor(){
   const [note,reason]=useState('');
   const [draft,setDraft]=useState<{rows:typeof prizes;revision:number}>();
   const [saving,wait]=useState(false);
-  const rows=draft?.rows??wheel.items??state.prizeList??prizes;
+  const rows=draft?.rows??settings(wheel.items??state.prizeList);
+  const meal=rows.find(restaurant);
+  const config=meal?.policy??policy;
   const conflict=draft&&draft.revision!==wheel.revision;
   function edit(next:typeof prizes){setDraft({rows:next,revision:draft?.revision??wheel.revision})}
   async function saveWheel(){
@@ -96,7 +99,7 @@ function Editor(){
   const [message,notify]=useState('');
   const name=profiles.find(p=>p.id===activeProfileId)?.name??state.studentName;
   const total=rows.reduce((sum,p)=>sum+(p.weight||0),0);
-  const valid=validPrizes(rows);
+  const valid=validPrizes(rows)&&(!meal||meal.weight<=1);
   const okCoupons=validCoupons(coupons)&&!coupons.some(c=>gifts.some(g=>g.name===c.name.trim()));
   const n=Number(amount);
   const canGive=/^[1-9]\d*$/.test(amount)&&Number.isSafeInteger(state.stars+n);
@@ -130,22 +133,29 @@ function Editor(){
       {!wheel.ready&&<p role="alert">尚未讀取共用設定，請確認連線。</p>}
       {conflict&&<p role="alert">其他地方已更新。<button className={secondary} onClick={()=>{setDraft(undefined);notify('')}}>捨棄草稿並讀取最新設定</button></p>}
       <fieldset disabled={saving||!wheel.ready} className="min-w-0 space-y-3">
+      <p>{name} · 共抽 {state.draws?.filter(d=>d.source!=='legend').length??0} 次，餐廳券 {state.draws?.filter(isMeal).length??0} 張（含成就）。</p>
+      {meal&&<details className="bg-amber-50 p-3 rounded-xl"><summary className="font-bold cursor-pointer">餐廳券挑戰條件 · 轉盤限 1% 或暫停</summary>
+        <p>每人每段冷卻期一張。預設每抽中券率 1% × 30% ＝ 0.3%。挑戰失敗改送 9 星，未達標算下次再抽。</p>
+        {(['days','count','accuracy','cooldown','odds'] as (keyof Policy)[]).map((k,i)=><label className="flex items-center justify-between py-1" key={k}>
+          {['連續學習天數（1–7）','近 7 天新題數','首答正確率 %','領券間隔天數','挑戰成功率 %'][i]}
+          <input className={field+' w-20'} type="number" min={1} max={limits[k]} value={Number.isNaN(config[k])?'':config[k]} onChange={e=>edit(rows.map(p=>p===meal?{...p,policy:{...config,[k]:e.target.valueAsNumber}}:p))}/></label>)}
+      </details>}
       {rows.map((p,i)=><div key={p.id} className="flex items-center gap-1 sm:gap-2">
         <span className="text-lg">{p.icon}</span>
         <input className={field+' flex-1 w-0'} aria-label={'獎項名稱 '+(i+1)} value={p.label} maxLength={30} placeholder="新獎項" readOnly={!p.id.startsWith('custom-')} onChange={e=>{edit(rows.map(q=>q===p?{...p,label:e.target.value}:q));notify('')}}/>
-        <input className={field+' w-20'} type="number" min={0} max={100} step={1} inputMode="numeric" aria-label={p.label+'機率'} value={Number.isNaN(p.weight)?'':p.weight} onChange={e=>{edit(rows.map(q=>q===p?{...p,weight:e.target.valueAsNumber}:q));notify('')}}/>%
+        <input className={field+' w-20'} type="number" min={0} max={restaurant(p)?1:100} step={1} inputMode="numeric" aria-label={p.label+'機率'} value={Number.isNaN(p.weight)?'':p.weight} onChange={e=>{edit(rows.map(q=>q===p?{...p,weight:e.target.valueAsNumber}:q));notify('')}}/>%
         {p.id.startsWith('custom-')&&<button className="text-rose-700" onClick={()=>{edit(rows.filter(q=>q!==p));notify('')}}>移除</button>}
       </div>)}
-      <p className={valid?'text-emerald-800 font-bold':'text-rose-700 font-bold'}>合計 {total}%　{total<100?'還差 '+(100-total)+'%':total>100?'超過 '+(total-100)+'%':valid?'可儲存':'請檢查名稱是否空白、重複，及機率是否為非負整數。'}</p>
+      <p className={valid?'text-emerald-800 font-bold':'text-rose-700 font-bold'}>合計 {total}%　{total<100?'還差 '+(100-total)+'%':total>100?'超過 '+(total-100)+'%':valid?'可儲存':'請檢查名稱、整數機率與挑戰條件，餐廳券挑戰最多 1%。'}</p>
       <div className="flex flex-wrap gap-2">
         <button className={secondary} onClick={()=>{
-          const i=rows.length-prizes.length;
+          const i=rows.length;
           edit([...rows,{id:'custom-'+crypto.randomUUID(),label:'',weight:0,icon:icons[i%icons.length],color:colors[i%colors.length]}]);notify('');
         }}>＋ 新增獎項</button>
         {!rows.some(p=>isRetry(p.label))&&<button className={secondary} onClick={()=>{
           edit([...rows,{id:'custom-'+crypto.randomUUID(),label:'再抽一次',weight:0,icon:'🎡',color:'#FDE68A'}]);notify('請設定機率，並將合計調整為 100%。');
         }}>＋ 再抽一次（送 9 顆星）</button>}
-        <button className={secondary} onClick={()=>{if(window.confirm('還原六項預設機率並移除自訂獎項？按儲存後才生效。')){edit(prizes);notify('尚未儲存。')}}}>還原預設</button>
+        <button className={secondary} onClick={()=>{if(window.confirm('還原八項預設機率並移除自訂獎項？按儲存後才生效。')){edit(prizes);notify('尚未儲存。')}}}>還原預設</button>
         <button disabled={!valid||conflict} className={primary} onClick={saveWheel}>{saving?'儲存中…':'儲存轉盤設定'}</button>
       </div></fieldset>
     </div>}

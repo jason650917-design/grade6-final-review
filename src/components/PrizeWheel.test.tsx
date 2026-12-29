@@ -31,7 +31,7 @@ function open(...tickets:number[]){
 }
 it('allocates the 100 tickets exactly and lands inside the matching slice',()=>{
   const hits = Array.from({length:100},(_,i)=>pickPrize(i).id);
-  expect(sectors.map(p=>hits.filter(id=>id===p.id).length)).toEqual([5,10,10,35,15,25]);
+  expect(sectors.map(p=>hits.filter(id=>id===p.id).length)).toEqual([1,3,2,25,10,20,9,30]);
   for(const p of sectors) expect(pickPrize(Math.floor(p.angle/3.6)).id).toBe(p.id);
 });
 it('grants once per level including old XP, multi-level jumps and extended levels',()=>{
@@ -46,14 +46,14 @@ it('saves before animation, handles repeated clicks, switches, reloads, prize us
   vi.useFakeTimers();
   vi.stubGlobal('confirm',()=>true);
   localStorage.setItem(key,JSON.stringify({...createInitialState(),xp:400,stars:14,totalAnswered:20}));
-  const view=open(255,0,99);
+  const view=open(255,1,99);
   const button=screen.getByText(/開始抽獎/);
   fireEvent.click(button);
   fireEvent.click(button);
   expect(JSON.parse(localStorage.getItem(key)!).draws).toHaveLength(1);
   view.unmount();
   open(99);
-  expect(ctx.state.draws?.[0].prize).toBe('restaurant');
+  expect(ctx.state.draws?.[0].prize).toBe('drink');
   await requestOne();
   expect(ctx.state.draws?.[0].usedAt).toBeTruthy();
   expect(usePrize(ctx.state,ctx.state.draws![0],99)).toBe(ctx.state);
@@ -90,7 +90,7 @@ it('credits accumulated XP milestones independently of old level tickets',()=>{
   expect(xpChances({...createInitialState(),xp:2000})).toBe(1);
   const legacy={level:2,prize:'next',date:4};
   localStorage.setItem(key,JSON.stringify({...createInitialState(),xp:4000,stars:9,draws:[legacy]}));
-  const view=open(74,75);
+  const view=open(40,70);
   act(()=>{ctx.spin('xp')});
   act(()=>{ctx.spin('xp')});
   expect(ctx.spin('xp')).toBeUndefined();
@@ -110,7 +110,7 @@ it('charges only confirmed star draws from available stars and keeps prizes dist
   vi.stubGlobal('confirm',confirm);
   localStorage.setItem(key,JSON.stringify({...createInitialState(),stars:26,
     redemptions:[{id:'game',cost:8,status:'pending',date:1}]}));
-  const view=open(0,0);
+  const view=open(1,1);
   fireEvent.click(screen.getByText(/用 9 顆星抽獎/));
   expect(balance(ctx.state)).toBe(18);
   for(const remaining of [9,0]){

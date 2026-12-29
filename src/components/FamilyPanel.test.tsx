@@ -70,11 +70,11 @@ it('uses saved percentages for all 100 tickets and keeps awards after removal',(
 it('checks total, updates the wheel and persists a new shop coupon',async()=>{
   localStorage.setItem(a,JSON.stringify(base));
   open();await enter();click('轉盤獎項與機率');click('＋ 新增獎項');
-  input('獎項名稱 7','看球賽');input('看球賽機率','10');
+  input('獎項名稱 9','看球賽');input('看球賽機率','10');
   expect(screen.getByText('儲存轉盤設定').hasAttribute('disabled')).toBe(true);
-  input('下次再抽機率','15');click('儲存轉盤設定');
+  input('下次再抽機率','20');click('儲存轉盤設定');
   await screen.findByText('已更新全家共用的轉盤獎項與機率。');
-  expect(ctx.wheel.items?.[6].label).toBe('看球賽');
+  expect(ctx.wheel.items?.[8].label).toBe('看球賽');
   click('商店家庭券');click('＋ 新增家庭券');input('家庭券名稱 1','選電影');input('家庭券星價 1','12');
   click('儲存家庭券');click('完成並上鎖');
   expect(screen.getByText('選電影')).toBeTruthy();
@@ -89,13 +89,13 @@ it('checks total, updates the wheel and persists a new shop coupon',async()=>{
 it('saves the retry option once, shares across children and never shares their stars',async()=>{
   localStorage.setItem(a,JSON.stringify(base));
   localStorage.setItem(b,JSON.stringify({...base,stars:12,prizeList:prizes}));
-  open();await enter();click('轉盤獎項與機率');click('＋ 再抽一次（送 9 顆星）');
-  input('下次再抽機率','15');input('再抽一次機率','10');click('儲存轉盤設定');
+  vi.stubGlobal('matchMedia',()=>({matches:true}));open();await enter();click('轉盤獎項與機率');expect(screen.queryByText('＋ 再抽一次（送 9 顆星）')).toBeNull();
+  input('下次再抽機率','29');input('再抽一次機率','10');click('儲存轉盤設定');
   await screen.findByText('已更新全家共用的轉盤獎項與機率。');
-  expect(ctx.wheel.items?.at(-1)?.weight).toBe(10);
+  expect(ctx.wheel.items?.find(p=>p.id==="retry")?.weight).toBe(10);
   act(()=>ctx.switchProfile('anzhu'));
   expect(screen.getByText(/再抽一次（自動加 9 顆星）/)).toBeTruthy();
-  vi.stubGlobal('crypto',{getRandomValues:(buffer:Uint8Array)=>{buffer[0]=99;return buffer}});
+  vi.stubGlobal('crypto',{getRandomValues:(buffer:Uint8Array)=>{buffer[0]=70;return buffer}});
   act(()=>{ctx.spin('level')});
   expect(balance(ctx.state)).toBe(21);
   expect(ctx.state.draws?.at(-1)).toMatchObject({bonusStars:9,usedAt:expect.any(Number)});
@@ -104,5 +104,5 @@ it('saves the retry option once, shares across children and never shares their s
   expect(balance(ctx.state)).toBe(18);
   expect(ctx.state.draws?.length??0).toBe(0);
   cleanup();open();
-  expect(ctx.wheel.items?.at(-1)?.label).toBe('再抽一次');
+  expect(ctx.wheel.items?.find(p=>p.id==="retry")?.label).toBe('再抽一次');
 });

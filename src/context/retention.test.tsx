@@ -106,3 +106,19 @@ it('settles individual missions, level bonuses and normal quiz earnings across r
   act(()=>ctx.switchProfile('anbo'));
   expect(ctx.state.bonusHistory).toHaveLength(5);
 });
+it('never pays a new attempt ID for an already credited question after 60 more quizzes and reload',()=>{
+ localStorage.setItem(STORAGE_KEY+'_anbo',JSON.stringify(createInitialState()));
+ openSite();
+ const a={id:'once',mode:'practice' as const,subjectId:'all' as const,unitIds:[],totalQuestions:1,correctCount:1,gradedCount:1,gradedCorrect:1,score:100,durationSeconds:60,earnedXp:10,earnedStars:1,maxCombo:1,completedAt:Date.now(),unitBreakdown:{},credits:['one'],correctIds:['one'],questionIds:['one']};
+ act(()=>{ctx.recordAnswer('one','A',true);ctx.completeQuizSession(a)});
+ act(()=>{for(let i=0;i<61;i++)ctx.completeQuizSession({...a,id:'repeat'+i})});
+ expect(ctx.state.quizHistory).toHaveLength(60);
+ expect(ctx.state.xp).toBe(10);
+ const stars=ctx.state.stars;
+ cleanup();openSite();
+ act(()=>{ctx.completeQuizSession(a);ctx.completeQuizSession({...a,id:'repeat-other'})});
+ expect(ctx.state.xp).toBe(10);
+ expect(ctx.state.stars).toBe(stars);
+ expect(ctx.state.paidAnswers).toEqual(['one']);
+ expect(ctx.state.guardians?.passes).toBe(0);
+});

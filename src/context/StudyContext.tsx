@@ -1,9 +1,10 @@
 import {changeGuard,grade,type Guardian,type GuardAction} from '../utils/guardians';
 import {useRules} from '../utils/rules';
 import {review,pending} from '../utils/learning';
-import {cloud,profile,saveCloud,switchCloud} from "../utils/cloud";
+import {cloud,profile,settleWheel,saveCloud,switchCloud} from "../utils/cloud";
 import {gain,select,type Slot} from "../utils/party";
-import {cutoff,reconcile} from '../utils/reconcile';
+import {prepMock} from '../utils/legend';
+import {cutoff,reconcile,newRewards} from '../utils/reconcile';
 import {answerMission,mockMission,payLevels} from '../utils/missions';
 import { familyUpdate, type FamilyAction } from '../utils/family';
 import { changeGear, type GearId, type Hero, heroIds } from '../utils/gear';
@@ -239,7 +240,8 @@ interface StudyContextValue {
   follow: (slot:Slot,index?:number)=>boolean;
   selectHero: (hero:Hero)=>boolean;
   equip: (id:GearId,action:'buy'|'wear'|'remove')=>boolean;
-  spin: (source?:SpinSource) => Draw | undefined;
+  spin: (source?:SpinSource|'legend') => Draw | undefined;
+  wheelCommit:(action:{source?:SpinSource|'legend';redeem?:Draw})=>Promise<boolean>;
   redeemPrize: (record:Draw) => boolean;
   reward: (action: RewardAction) => void;
   switchProfile: (profileId: string) => void;
@@ -493,6 +495,8 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         [questionId]: updateQuestionAttemptStat(prev.questionStats?.[questionId], isCorrect, now),
       };
 
+      if(!prev.questionStats?.[questionId]&&(selfCheck||!userAnswer.trim()))nextQuestionStats[questionId].ungraded=true;
+      if(prev.questionStats?.[questionId]?.ungraded)nextQuestionStats[questionId].ungraded=true;
       const nextMasteredQuestions = isCorrect
         ? prev.masteredQuestionIds.includes(questionId)
           ? prev.masteredQuestionIds
@@ -524,7 +528,20 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     (attempt: QuizAttempt) => {
       setState((prev) => {
         const today = getTodayDateString();
-        if(prev.quizHistory.some(q=>q.id===attempt.id))return prev;
+        if(prev.paidSessions?.includes(attempt.id)||prev.quizHistory.some(q=>q.id===attempt.id))return prev;
+        const paid=new Set(prev.paidAnswers??prev.quizHistory.flatMap(q=>q.credits??[]));
+        let result=attempt;
+        if(attempt.credits&&attempt.questionIds){
+          const correct=new Set(attempt.correctIds),claimed=new Set(attempt.credits),credits:string[]=[];
+          const reward=newRewards(attempt.mode,attempt.questionIds.map(id=>{
+            if(!claimed.has(id)||!correct.has(id)||paid.has(id)||!prev.questionStats[id]?.correctCount)return false;
+            credits.push(id);paid.add(id);return true;
+          }));
+          result={...attempt,credits,earnedXp:reward.earnedXp,earnedStars:reward.earnedStars};
+        }
+        const payable=!result.credits||result.credits.length===result.gradedCorrect;
+        const completedMocks=new Set(prev.completedMocks??prev.quizHistory.filter(prepMock).map(a=>a.paperId!));
+        if(prepMock(result))completedMocks.add(result.paperId!);
         const streakUpdate = updateDailyStreak(prev.lastStudyDate, prev.dailyStreak, today);
         const prevPerfectPapers = prev.perfectPaperIds ?? [];
         const nextPerfectPapers =
@@ -538,17 +555,19 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         const nextState: StudyState = {
           ...prev,
           plan:attempt.planId?prev.plan?.map(t=>t.id===attempt.planId&&attempt.totalQuestions>=t.count&&!attempt.partial?{...t,done:true}:t):prev.plan,
-          guardians:grade(prev,attempt),
-          xp: prev.xp + attempt.earnedXp,
-          stars: prev.stars + attempt.earnedStars,
+          paidSessions:[...new Set([...(prev.paidSessions??prev.quizHistory.map(q=>q.id)),attempt.id])],
+          paidAnswers:[...paid],completedMocks:[...completedMocks],
+          guardians:payable?grade(prev,result):prev.guardians,
+          xp: prev.xp + result.earnedXp,
+          stars: prev.stars + result.earnedStars,
           bestCombo: Math.max(prev.bestCombo, attempt.maxCombo),
           dailyStreak: streakUpdate.dailyStreak,
           lastStudyDate: streakUpdate.lastStudyDate,
           perfectPaperIds: nextPerfectPapers,
-          quizHistory: [attempt, ...prev.quizHistory].slice(0, 60),
+          quizHistory: [result, ...prev.quizHistory].slice(0, 60),
         };
-        const settled=attempt.mode==='mock'&&!attempt.partial&&(!attempt.credits||attempt.credits.length===attempt.gradedCorrect)?mockMission(nextState,attempt.gradedCount??0,attempt.gradedCorrect??0,today):nextState;
-        return applyBadgeAndLevelCheck(prev.xp, settled, attempt);
+        const settled=attempt.mode==='mock'&&!attempt.partial&&payable?mockMission(nextState,attempt.gradedCount??0,attempt.gradedCorrect??0,today):nextState;
+        return applyBadgeAndLevelCheck(prev.xp, settled, result);
       });
     },
     [applyBadgeAndLevelCheck],
@@ -1150,12 +1169,35 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     follow: (slot,index) => saveShop(select(state,slot,index)),
     selectHero: hero => heroIds.includes(hero) && saveShop({...state,hero}),
     equip: (id,action) => saveShop(changeGear(state,id,action,Date.now())),
+    wheelCommit:async action=>{
+      if(!cloud||state!==loadedSnapshot.current||!wheel.current())return false;
+      const key=getProfileStorageKey(activeProfileId);
+      if(localStorage.getItem(key)!==lastSavedRaw.current)return false;
+      const index=action.redeem?state.draws?.indexOf(action.redeem):-1;
+      if(action.redeem&&(index==null||index<0))return false;
+      const next=await settleWheel({source:action.source,index,wheelRevision:wheel.revision});
+      if(!next||state!==loadedSnapshot.current||localStorage.getItem(key)!==lastSavedRaw.current)return false;
+      try{
+        const merged={...state,draws:next.draws,stars:next.stars};
+        const serialized=JSON.stringify(merged);
+        localStorage.setItem(key,serialized);
+        lastSavedRaw.current=serialized;
+        loadedSnapshot.current=merged;
+        setState(merged);
+        return true;
+      }catch{return false}
+    },
     spin: source => {
+      if(cloud)return;
       if(!wheel.current())return;
       const draw = newDraw({...state,prizeList:wheel.items??state.prizeList},source);
-      if (draw && saveShop(recordDraw(state,draw))) return draw;
+      if(draw){
+        const input={...state,prizeList:wheel.items??state.prizeList};
+        const next=recordDraw(input,draw);
+        if(next!==input&&saveShop({...next,prizeList:state.prizeList}))return draw;
+      }
     },
-    redeemPrize: record => saveShop(usePrize(state,record,Date.now())),
+    redeemPrize: record => !cloud&&saveShop(usePrize(state,record,Date.now())),
     reward: action => {
       const now = Date.now();
       setState(prev=>applyReward(prev,action,now));

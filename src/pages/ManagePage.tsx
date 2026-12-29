@@ -1,3 +1,4 @@
+import {intact} from '../utils/settlement';
 import {cloud} from "../utils/cloud";
 import React, { useMemo, useState } from 'react';
 import {
@@ -592,6 +593,7 @@ export const ManagePage: React.FC = () => {
       setBackupError(error ?? '還原失敗');
       return;
     }
+    if(cloud&&!intact(state,parsed)){setBackupError('這份備份會覆蓋已領獎紀錄，已停止還原。');return}
     if(cloud && (parsed.studentName!==state.studentName || (parsed.totalAnswered===0 && state.totalAnswered>0))){setBackupError("孩子不符或備份是空白，已停止還原。");return}
     const summary=(s:typeof state)=>s.studentName+' · '+s.totalAnswered+' 題 · '+s.xp+' XP';
     if(!window.confirm('還原將覆蓋目前紀錄，無法合併。\\n目前　'+summary(state)+'\\n備份　'+summary(parsed)+'\\n確定要覆蓋嗎？'))return;
@@ -1588,6 +1590,7 @@ export const ManagePage: React.FC = () => {
                     if (
                       window.confirm('確定要清除經驗值、錯題本與測驗紀錄嗎？（自訂題庫會保留）')
                     ) {
+                      if(cloud&&!intact(state,{...state,quizHistory:[],draws:[],paidAnswers:[],paidSessions:[],completedMocks:[]}))return alert('私人站保留領獎紀錄，已停止清除。');
                       resetProgressOnly();
                       pushInfoToast('已重設學習進度', '經驗值與測驗紀錄已歸零，自訂題庫已保留。');
                     }
@@ -1604,6 +1607,7 @@ export const ManagePage: React.FC = () => {
                     if (
                       window.confirm('確定要清除所有資料（包含本機草稿）並恢復預設嗎？此動作無法復原。')
                     ) {
+                      if(cloud&&!intact(state,{...state,quizHistory:[],draws:[],paidAnswers:[],paidSessions:[],completedMocks:[]}))return alert('私人站保留領獎紀錄，已停止重置。');
                       resetAllData();
                       pushInfoToast('已恢復原廠設定', '本機資料已重置為初始狀態。');
                     }

@@ -1,3 +1,4 @@
+import {isMeal} from '../utils/legend';
 import {pending,dueIds,progress} from '../utils/learning';
 import {STORAGE_KEY} from '../context/StudyContext';
 import type {StudyState} from '../types/study';
@@ -209,6 +210,8 @@ function Overview(){
           <b className="text-lg">{s.studentName}</b>
           <p>累計 {s.totalAnswered} 題 · 正確率 {s.totalAnswered?Math.round(s.totalCorrect/s.totalAnswered*100)+'%':'—'}</p>
           <p>計畫完成 {plan.filter(t=>t.done).length} / {plan.length} {plan.length?'（'+Math.round(plan.filter(t=>t.done).length/plan.length*100)+'%）':''}</p>
+          <p>抽獎 {s.draws?.filter(d=>d.source!=='legend').length??0} 次 · 餐廳券 {s.draws?.filter(isMeal).length??0} 張（含成就）</p>
+          <details><summary>獲獎明細</summary>{s.draws?.filter(d=>d.prize!=='next').slice().reverse().map((d,i)=><p key={d.receipt??i}>{new Date(d.date).toLocaleString('zh-TW')} · {d.result?.label??(isMeal(d)?'餐廳券':d.prize)} · {d.bonusStars?'已入帳':d.usedAt?'已核銷':d.requestedAt?'待確認':'未使用'}</p>)}</details>
           <p>疑題 {Object.keys(s.reports??{}).filter(id=>pending(s,id,rules.items??{})).length} · 待兌換 {(s.draws?.filter(d=>d.requestedAt&&!d.usedAt).length??0)+(s.redemptions?.filter(d=>d.status==='pending').length??0)}</p>
           {subjects.map(([id,g],i)=><div key={id}>
             {i===0?'優先複習 · ':''}{subjectsWithOverrides.find(a=>a.id===id)?.name??id} {g.correct}/{g.total}（{Math.round(g.correct/g.total*100)}%）

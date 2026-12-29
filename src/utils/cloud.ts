@@ -70,3 +70,24 @@ export async function checkRemote(){
     }else if(result.revision===revision&&!busy&&!queued)show("已同步 · 第 "+revision+" 版");
   }catch{if(!busy)show('無法檢查進度，請確認網路。')}
 }
+
+// Commit a draw or a redemption against the exact last acknowledged snapshot.
+let settling=false;
+export async function settleWheel(action:object){
+  if(!cloud||busy||settling||queued||revision<1||localStorage.getItem(pendingKey))return;
+  settling=true;
+  busy=true;
+  show('雲端確認獎勵中');
+  try{
+    const r=await fetch('/api/wheel/'+profile,{method:'POST',headers:{'x-study':'1','Content-Type':'application/json'},
+      body:JSON.stringify({...action,revision}),cache:'no-store',redirect:'error',signal:AbortSignal.timeout(16000)});
+    if(!r.ok)throw Error();
+    const ack=await r.json();
+    if(ack.revision!==revision+1||!ack.state||queued||localStorage.getItem(pendingKey))throw Error();
+    revision=ack.revision;
+    show('已同步 · 第 '+revision+' 版');
+    return ack.state as StudyState;
+  }catch{
+    show('獎勵狀態待確認，請重新整理查看雲端紀錄。');
+  }finally{busy=false;settling=false}
+}

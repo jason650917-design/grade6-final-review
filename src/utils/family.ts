@@ -1,5 +1,6 @@
 import type { StudyState } from '../types/study';
-export type Prize = {id:string; label:string; icon:string; weight:number; color:string};
+import {restaurant,validPolicy,type Policy} from './legend';
+export type Prize = {policy?:Policy; id:string; label:string; icon:string; weight:number; color:string};
 export type Coupon = {id:string; name:string; cost:number};
 export type Gift = {date:number; amount:number; note:string};
 export type FamilyAction =
@@ -11,8 +12,8 @@ export function validPrizes(rows:readonly Prize[]) {
   return Array.isArray(rows) && rows.every(p=>p && typeof p.label==='string' &&
     p.label.trim() && p.label.length<=30 && typeof p.id==='string' && p.id &&
     (p.id==='next' ? p.label==='下次再抽' : p.label.trim()!=='下次再抽') &&
-    Number.isInteger(p.weight) && p.weight>=0 && p.weight<=100) &&
-    new Set(rows.map(p=>p.id)).size===rows.length &&
+    (!p.policy||validPolicy(p.policy)) && Number.isInteger(p.weight) && p.weight>=0 && p.weight<=100) &&
+    rows.filter(restaurant).length<=1 && new Set(rows.map(p=>p.id)).size===rows.length &&
     new Set(rows.map(p=>p.label.trim())).size===rows.length &&
     rows.reduce((n,p)=>n+p.weight,0)===100;
 }
